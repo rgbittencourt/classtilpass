@@ -1,5 +1,6 @@
 # Rascunho. Esquema provisório, sujeito a mudança.
-# niveis: forte | moderado | preliminar | pratica_normativa | sem_respaldo
+# nivel_evidencia: forte | moderado | preliminar | pratica_normativa | sem_respaldo
+# aplicabilidade: direta | indireta (ver docs/evidence/POLITICA.md)
 
 - id: R-001
   status: rascunho
@@ -9,6 +10,7 @@
     (visual, auditivo, cinestésico). Formatos variados podem ser
     oferecidos a todos.
   nivel_evidencia: sem_respaldo
+  aplicabilidade: direta
   fontes: [pashler2008, aslaksen2018]
   limitacoes: >
     Sustenta apenas que o pareamento por estilo não melhora a aprendizagem.
@@ -16,14 +18,39 @@
   ultima_revisao: 2026-12-05
 
 - id: R-002
-  status: rascunho_pendente_revisao
+  status: rascunho
   eixo: acessibilidade
-  adaptacao: Incluir apoios visuais que acompanhem instruções e etapas da tarefa.
+  adaptacao: >
+    Incluir apoios visuais que sustentem a realização da tarefa:
+    organizadores gráficos, instruções em formato visual e sequência
+    visual das etapas.
   barreiras_sugeridas: [dificuldade_de_sequenciar_etapas, sobrecarga_de_instrucao_textual]
-  nivel_evidencia: forte  # para a prática em autismo, segundo o NCAEP
-  fontes: [steinbrenner2020, hume2021ncaep]
+  nivel_evidencia: forte
+  aplicabilidade: indireta
+  fontes: [steinbrenner2020, hume2021ncaep, afirm_vs_brief]
   limitacoes: >
-    Evidência refere-se a intervenções com pessoas autistas, não a documentos
-    adaptados por IA. Ler a definição de apoio visual no relatório antes de
-    aprovar. A eficácia da ferramenta não foi testada.
+    O NCAEP classifica apoios visuais como prática baseada em evidência para
+    pessoas autistas (a maioria dos estudos é de caso único, com crianças
+    pequenas). Não há teste de apoios visuais inseridos automaticamente em
+    documentos adaptados por IA. O nível vale para a prática, não para a
+    ferramenta. Para outras condições (TDAH, dislexia), a evidência
+    não foi levantada.
+  ultima_revisao: 2026-12-05
+
+- id: R-003
+  status: rascunho
+  eixo: instrucao
+  adaptacao: >
+    Dividir tarefas com várias etapas em passos curtos e numerados,
+    com uma ação por passo.
+  barreiras_sugeridas: [dificuldade_de_sequenciar_etapas, perda_do_fio_em_tarefas_longas]
+  nivel_evidencia: forte
+  aplicabilidade: indireta
+  fontes: [steinbrenner2020, hume2021ncaep, afirm_ta]
+  limitacoes: >
+    A análise de tarefa do NCAEP é um procedimento de ensino (dividir a
+    habilidade em passos e ensiná-los), não a reformatação de um enunciado.
+    A contagem de estudos encontrada é de material de 2016. A transferência
+    para enunciados numerados é uma analogia. Para TDAH, há estudos
+    de intervenções em sala, ainda não revisados.
   ultima_revisao: 2026-12-05
