@@ -1,0 +1,85 @@
+{
+  "versao_modelo": "0.1",
+  "id": "exemplo-atividade-fracoes",
+  "origem": {
+    "tipo": "pdf",
+    "nome_arquivo": "atividade-fracoes.pdf",
+    "paginas": 2
+  },
+  "tipo": "atividade",
+  "nivel_ensino": "fundamental",
+  "disciplina": "Matemática",
+  "ano_ou_periodo": "6º ano",
+  "objetivo_aprendizagem": "Multiplicar uma fração por outra e interpretar o resultado.",
+  "unidades": [
+    {
+      "id": "u1",
+      "tipo": "pagina",
+      "numero": 1,
+      "blocos": [
+        {
+          "id": "b1",
+          "tipo": "titulo",
+          "ordem": 1,
+          "leitura": "texto_nativo",
+          "editavel": true,
+          "texto": "Atividade: frações"
+        },
+        {
+          "id": "b2",
+          "tipo": "figura",
+          "ordem": 2,
+          "leitura": "texto_nativo",
+          "editavel": false
+        },
+        {
+          "id": "b3",
+          "tipo": "questao",
+          "ordem": 3,
+          "leitura": "texto_nativo",
+          "editavel": true,
+          "texto": "Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão. Que fração da barra inteira o irmão recebeu?",
+          "origem": {
+            "caixa": [
+              40,
+              300,
+              500,
+              60
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "tipo": "formula",
+          "ordem": 4,
+          "leitura": "texto_nativo",
+          "editavel": false,
+          "texto": "3/4 × 1/3"
+        }
+      ]
+    }
+  ],
+  "mudancas": [
+    {
+      "id": "m1",
+      "bloco_id": "b3",
+      "operacao": "reescrever",
+      "antes": "Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão.",
+      "depois": "Passo 1. Lia tinha 3/4 de uma pizza. Passo 2. Ela deu 1/3 dessa quantidade ao irmão.",
+      "regra_id": "R-003",
+      "versao_regras": "0.1",
+      "decisao": "aceita",
+      "validado_por": "Prof. (exemplo)",
+      "data": "2026-12-05"
+    },
+    {
+      "id": "m2",
+      "bloco_id": "b3",
+      "operacao": "adicionar",
+      "depois": "Antes de calcular, desenhe a pizza e pinte 3/4.",
+      "regra_id": "R-002",
+      "versao_regras": "0.1",
+      "decisao": "pendente"
+    }
+  ]
+}

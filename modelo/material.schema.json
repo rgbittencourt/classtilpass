@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "classtilpass/modelo/material.schema.json",
+  "title": "Material do ClassTilpass (modelo interno neutro, rascunho 0.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_modelo",
+    "id",
+    "origem",
+    "tipo",
+    "nivel_ensino",
+    "objetivo_aprendizagem",
+    "unidades"
+  ],
+  "properties": {
+    "versao_modelo": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "pdf",
+            "classatelier",
+            "classelenchos"
+          ]
+        },
+        "nome_arquivo": {
+          "type": "string"
+        },
+        "paginas": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tipo": {
+      "enum": [
+        "aula",
+        "atividade",
+        "exercicios",
+        "prova"
+      ]
+    },
+    "nivel_ensino": {
+      "enum": [
+        "fundamental",
+        "medio",
+        "superior",
+        "pos_graduacao",
+        "outro"
+      ]
+    },
+    "disciplina": {
+      "type": "string"
+    },
+    "ano_ou_periodo": {
+      "type": "string"
+    },
+    "objetivo_aprendizagem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unidades": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/unidade"
+      }
+    },
+    "mudancas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mudanca"
+      }
+    }
+  },
+  "$defs": {
+    "unidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "numero",
+        "blocos"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "pagina",
+            "slide",
+            "planilha"
+          ]
+        },
+        "numero": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blocos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bloco"
+          }
+        }
+      }
+    },
+    "bloco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "ordem",
+        "leitura",
+        "editavel"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "titulo",
+            "paragrafo",
+            "questao",
+            "alternativa",
+            "figura",
+            "formula",
+            "tabela",
+            "lista",
+            "celula"
+          ]
+        },
+        "ordem": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "texto": {
+          "type": "string"
+        },
+        "leitura": {
+          "enum": [
+            "texto_nativo",
+            "ocr"
+          ]
+        },
+        "confianca": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "editavel": {
+          "type": "boolean"
+        },
+        "origem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "caixa"
+          ],
+          "properties": {
+            "caixa": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "enum": [
+                  "figura",
+                  "formula"
+                ]
+              }
+            },
+            "required": [
+              "tipo"
+            ]
+          },
+          "then": {
+            "properties": {
+              "editavel": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "leitura": {
+                "const": "ocr"
+              }
+            },
+            "required": [
+              "leitura"
+            ]
+          },
+          "then": {
+            "required": [
+              "confianca"
+            ]
+          }
+        }
+      ]
+    },
+    "mudanca": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "bloco_id",
+        "operacao",
+        "regra_id",
+        "versao_regras",
+        "decisao"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "bloco_id": {
+          "type": "string"
+        },
+        "operacao": {
+          "enum": [
+            "adicionar",
+            "remover",
+            "reescrever"
+          ]
+        },
+        "antes": {
+          "type": "string"
+        },
+        "depois": {
+          "type": "string"
+        },
+        "regra_id": {
+          "type": "string",
+          "pattern": "^R-[0-9]{3}$"
+        },
+        "versao_regras": {
+          "type": "string"
+        },
+        "decisao": {
+          "enum": [
+            "pendente",
+            "aceita",
+            "editada",
+            "rejeitada"
+          ]
+        },
+        "validado_por": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operacao": {
+                "enum": [
+                  "remover",
+                  "reescrever"
+                ]
+              }
+            },
+            "required": [
+              "operacao"
+            ]
+          },
+          "then": {
+            "required": [
+              "antes"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operacao": {
+                "enum": [
+                  "adicionar",
+                  "reescrever"
+                ]
+              }
+            },
+            "required": [
+              "operacao"
+            ]
+          },
+          "then": {
+            "required": [
+              "depois"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decisao": {
+                "enum": [
+                  "aceita",
+                  "editada",
+                  "rejeitada"
+                ]
+              }
+            },
+            "required": [
+              "decisao"
+            ]
+          },
+          "then": {
+            "required": [
+              "validado_por",
+              "data"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
