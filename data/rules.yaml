@@ -1,0 +1,29 @@
+# Rascunho. Esquema provisório, sujeito a mudança.
+# niveis: forte | moderado | preliminar | pratica_normativa | sem_respaldo
+
+- id: R-001
+  status: rascunho
+  tipo: nao_aplicar
+  descricao: >
+    Não escolher o formato do material por "estilo de aprendizagem"
+    (visual, auditivo, cinestésico). Formatos variados podem ser
+    oferecidos a todos.
+  nivel_evidencia: sem_respaldo
+  fontes: [pashler2008, aslaksen2018]
+  limitacoes: >
+    Sustenta apenas que o pareamento por estilo não melhora a aprendizagem.
+    Não afirma que oferecer vários formatos seja inútil.
+  ultima_revisao: 2026-12-05
+
+- id: R-002
+  status: rascunho_pendente_revisao
+  eixo: acessibilidade
+  adaptacao: Incluir apoios visuais que acompanhem instruções e etapas da tarefa.
+  barreiras_sugeridas: [dificuldade_de_sequenciar_etapas, sobrecarga_de_instrucao_textual]
+  nivel_evidencia: forte  # para a prática em autismo, segundo o NCAEP
+  fontes: [steinbrenner2020, hume2021ncaep]
+  limitacoes: >
+    Evidência refere-se a intervenções com pessoas autistas, não a documentos
+    adaptados por IA. Ler a definição de apoio visual no relatório antes de
+    aprovar. A eficácia da ferramenta não foi testada.
+  ultima_revisao: 2026-12-05
