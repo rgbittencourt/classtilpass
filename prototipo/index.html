@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ClassTilpass · Protótipo de interface (dados demonstrativos)</title>
+  <title>ClassTilpass · Abrir material</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,184 +14,42 @@
 <body>
   <header class="class-header">
     <div class="class-header__inner">
-      <a class="class-header__brand" href="#conteudo" aria-label="ClassTilpass — adaptação de materiais">
+      <a class="class-header__brand" href="index.html" aria-label="ClassTilpass — adaptação de materiais">
         <img class="class-header__icon" src="assets/classtilpass-icone.svg" alt="">
         <span class="class-header__identity"><span class="class-header__wordmark"><b>Class</b><i>Tilpass</i></span><small class="class-header__subtitle">adaptação de materiais</small></span>
       </a>
       <nav class="class-header__actions" aria-label="Ações da aplicação">
-        <a class="class-button" href="#historico">Histórico</a>
-        <a class="class-button class-button--primary" href="#conteudo">Novo material</a>
+        <a class="class-button" href="historico.html">Histórico</a>
+        <a class="class-button class-button--primary" href="index.html">Novo material</a>
         <span class="class-status">Dados demonstrativos</span>
       </nav>
     </div>
   </header>
 
-  <main class="tp" id="conteudo">
-    <p class="tp-eyebrow">Etapa 2 de 3 · Barreiras</p>
-    <h1 class="tp-title">Quais barreiras você <em>observou?</em></h1>
-    <p class="tp-intro">Material em adaptação: atividade de matemática sobre frações (exemplo fictício). Marque o que viu em sala. As sugestões abaixo mostram de onde vêm e até onde vale a evidência. Nada é aplicado sem a sua decisão.</p>
-
-    <div class="tp-grid">
-      <section class="tp-panel" aria-labelledby="t-barreiras">
-        <h2 id="t-barreiras">Barreiras observadas</h2>
-        <fieldset class="tp-fieldset">
-          <legend class="tp-help" style="padding:0;margin-bottom:6px">Escolha quantas forem necessárias.</legend>
-          <label class="tp-check"><input type="checkbox" checked> Dificuldade de sequenciar etapas</label>
-          <label class="tp-check"><input type="checkbox" checked> Pouco interesse na tarefa</label>
-          <label class="tp-check"><input type="checkbox"> Sobrecarga de instrução textual</label>
-          <label class="tp-check"><input type="checkbox"> Dificuldade com problemas de texto</label>
-          <label class="tp-check"><input type="checkbox"> Dificuldade de manter o foco</label>
-        </fieldset>
-        <label class="tp-label" for="outra">Outra barreira observada</label>
-        <textarea class="tp-field" id="outra" placeholder="Descreva em suas palavras."></textarea>
-
-        <label class="tp-label" for="interesses">Interesses indicados pelo aluno e validados por você</label>
-        <input class="tp-field" id="interesses" type="text" value="futebol, culinária">
-        <p class="tp-help">Usados só nesta adaptação. Nada é guardado de forma persistente.</p>
-
-        <label class="tp-label" for="perfil">Perfil sugerido (opcional)</label>
-        <select class="tp-field" id="perfil">
-          <option>Nenhum</option>
-          <option>Autismo</option>
-          <option>TDAH</option>
-          <option>Dislexia</option>
-          <option>Discalculia</option>
-        </select>
-        <p class="tp-help">Sugestão editável, não regra. Perfis podem ser combinados.</p>
-
-        <p class="tp-note">Não registre nome nem diagnóstico do aluno.</p>
-      </section>
-
-      <section aria-labelledby="t-sugestoes">
-        <div class="tp-panel">
-          <h2 id="t-sugestoes">Adaptações sugeridas</h2>
-
-          <article class="tp-card">
-            <h3>Dividir a tarefa em passos curtos e numerados</h3>
-            <p>Uma ação por passo, na ordem em que o aluno deve realizá-la.</p>
-            <div class="tp-card__meta">
-              <span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Evidência forte</span>
-              <span class="tp-applic">Evidência indireta (outra população ou prática)</span>
-              <span class="tp-id">R-003</span>
-            </div>
-            <div class="tp-card__actions">
-              <label class="tp-switch"><input type="checkbox" checked> Aplicar</label>
-              <button class="tp-source" type="button" aria-expanded="true" aria-controls="tip-r003">Ver fonte</button>
-            </div>
-            <div class="tp-tip" id="tip-r003" role="dialog" aria-label="Fonte e limites da regra R-003">
-              <p class="tp-tip__title"><span class="tp-id">R-003</span> · Passos curtos e numerados</p>
-              <p>Dividir uma habilidade em passos é prática com evidência forte para estudantes autistas.</p>
-              <p><strong>Fontes:</strong> Steinbrenner et al. (2020), relatório NCAEP; Hume et al. (2021), J Autism Dev Disord, 51(11), 4013–4032.</p>
-              <p class="tp-limits"><strong>Limites:</strong> o nível vale para a análise de tarefa como procedimento de ensino, não para reformatar um enunciado. Não é sustentada para TDAH.</p>
-              <p class="tp-limits">Última revisão: 05/12/2026.</p>
-              <p class="tp-tip__foot">A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada.</p>
-              <p style="margin:8px 0 0"><a href="#fichas">Ver ficha completa</a></p>
-            </div>
-          </article>
-
-          <article class="tp-card">
-            <h3>Incluir apoios visuais na sequência da tarefa</h3>
-            <p>Desenho ou esquema que acompanha as etapas do enunciado.</p>
-            <div class="tp-card__meta">
-              <span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Evidência forte</span>
-              <span class="tp-applic">Evidência indireta (outra população ou prática)</span>
-              <span class="tp-id">R-002</span>
-            </div>
-            <div class="tp-card__actions">
-              <label class="tp-switch"><input type="checkbox" checked> Aplicar</label>
-              <button class="tp-source" type="button" aria-expanded="false" aria-controls="tip-r002">Ver fonte</button>
-            </div>
-            <div class="tp-tip" id="tip-r002" role="dialog" aria-label="Fonte e limites da regra R-002" hidden>
-              <p class="tp-tip__title"><span class="tp-id">R-002</span> · Apoios visuais</p>
-              <p>Apoios visuais são prática baseada em evidência para pessoas autistas.</p>
-              <p><strong>Fontes:</strong> Steinbrenner et al. (2020), NCAEP; Hume et al. (2021).</p>
-              <p class="tp-limits"><strong>Limites:</strong> a maioria dos estudos é de caso único, com crianças pequenas. Não há teste de apoios inseridos por IA em documentos.</p>
-              <p class="tp-limits">Última revisão: 05/12/2026.</p>
-              <p class="tp-tip__foot">A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada.</p>
-              <p style="margin:8px 0 0"><a href="#fichas">Ver ficha completa</a></p>
-            </div>
-          </article>
-
-          <article class="tp-card">
-            <h3>Trocar exemplos genéricos por exemplos dos interesses indicados</h3>
-            <p>Mantém o conceito, os dados e o nível de dificuldade. Você confere a troca na revisão.</p>
-            <div class="tp-card__meta">
-              <span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Evidência moderada</span>
-              <span class="tp-applic">Evidência indireta (outra população ou prática)</span>
-              <span class="tp-id">R-012</span>
-            </div>
-            <div class="tp-card__actions">
-              <label class="tp-switch"><input type="checkbox"> Aplicar</label>
-              <button class="tp-source" type="button" aria-expanded="false" aria-controls="tip-r012">Ver fonte</button>
-            </div>
-            <div class="tp-tip" id="tip-r012" role="dialog" aria-label="Fonte e limites da regra R-012" hidden>
-              <p class="tp-tip__title"><span class="tp-id">R-012</span> · Exemplos por interesse</p>
-              <p>Uma meta-análise relatou efeito médio sobre retenção (g = 0,48) e transferência (g = 0,36).</p>
-              <p><strong>Fontes:</strong> Lin et al. (2024), Educational Psychology Review, 36, 88; Reber et al. (2018).</p>
-              <p class="tp-limits"><strong>Limites:</strong> só o resumo da meta-análise foi lido; o efeito foi maior em quase-experimentos; a população é de aprendizes em geral, não de alunos com deficiência.</p>
-              <p class="tp-limits">Última revisão: 05/12/2026.</p>
-              <p class="tp-tip__foot">A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada.</p>
-              <p style="margin:8px 0 0"><a href="#fichas">Ver ficha completa</a></p>
-            </div>
-          </article>
+  <main id="conteudo">
+    <div class="class-entry">
+      <div class="class-entry__copy">
+        <p class="class-entry__eyebrow">Adaptação de materiais</p>
+        <h1 class="class-entry__title">Adapte o material, <em>sem mudar o que ele ensina.</em></h1>
+        <p class="class-entry__intro">Envie o PDF da aula, da atividade, do exercício ou da prova. Você marca as barreiras que observou, vê a base teórica e a base empírica de cada sugestão e decide o que entra.</p>
+        <div class="class-entry__steps">
+          <div class="class-entry__step"><span class="class-entry__step-index">01</span><h3>Material</h3><p>Envie o PDF e confirme o que foi lido.</p></div>
+          <div class="class-entry__step"><span class="class-entry__step-index">02</span><h3>Barreiras</h3><p>Marque o que viu em sala. Cada sugestão mostra de onde vem e até onde vale.</p></div>
+          <div class="class-entry__step"><span class="class-entry__step-index">03</span><h3>Revisão</h3><p>Confira cada mudança e valide. Nada sai sem a sua decisão.</p></div>
         </div>
-
-        <details class="tp-more">
-          <summary>Opções sem evidência direta (2)</summary>
-          <div class="tp-more__body">
-            <p class="tp-warn">Estas opções ficam desligadas por padrão. Use por sua conta, sabendo que não há evidência direta de que ajudem.</p>
-            <article class="tp-card">
-              <h3>Encurtar ou reorganizar a tarefa para TDAH</h3>
-              <div class="tp-card__meta">
-                <span class="seal seal--lacuna"><span class="seal__dots" aria-hidden="true"><i></i><i></i><i></i></span>Sem evidência direta</span>
-                <span class="tp-id">R-005</span>
-              </div>
-              <div class="tp-card__actions"><label class="tp-switch"><input type="checkbox"> Aplicar</label></div>
-            </article>
-            <article class="tp-card">
-              <h3>Reescrever o texto em nível de leitura mais simples</h3>
-              <p>Pode rebaixar o currículo. Em avaliações de leitura, pode alterar o que a questão mede.</p>
-              <div class="tp-card__meta">
-                <span class="seal seal--lacuna"><span class="seal__dots" aria-hidden="true"><i></i><i></i><i></i></span>Sem evidência direta</span>
-                <span class="tp-id">R-013</span>
-              </div>
-              <div class="tp-card__actions"><label class="tp-switch"><input type="checkbox"> Aplicar</label></div>
-            </article>
-          </div>
-        </details>
+      </div>
+      <section class="class-entry__card" aria-labelledby="t-abrir">
+        <p class="tp-eyebrow" style="margin:0">Começar</p>
+        <h2 id="t-abrir">Abrir material</h2>
+        <p class="class-entry__card-description" style="color:var(--class-texto-2);font-size:12px">Envie um PDF de aula, atividade, exercício ou prova.</p>
+        <div class="tp-drop"><strong>Arraste o PDF para cá</strong><span>ou escolha um arquivo do computador</span></div>
+        <label class="tp-label" for="tipo">Tipo de material</label>
+        <select class="tp-field" id="tipo"><option>Aula</option><option selected>Atividade</option><option>Exercícios</option><option>Prova</option></select>
+        <p class="tp-help">Se for prova, avisamos quando uma mudança puder alterar o que a questão mede.</p>
+        <a class="class-button class-button--primary tp-btn-block" href="material.html" style="margin-top:22px"><span>Escolher PDF</span><span aria-hidden="true">→</span></a>
+        <p class="tp-note">Não envie PDF com nome ou dados de alunos.</p>
       </section>
     </div>
-
-    <section class="tp-panel" style="margin-top:24px" aria-labelledby="t-rev">
-      <p class="tp-eyebrow">Etapa 3 de 3 · Revisão</p>
-      <h2 id="t-rev" class="tp-title" style="font-size:29px">Confira o que <em>mudou</em></h2>
-      <div class="tp-review">
-        <div class="tp-doc">
-          <h3>Original</h3>
-          <p>Leia o problema e responda.</p>
-          <p>Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão. Que fração da barra inteira o irmão recebeu?</p>
-        </div>
-        <div class="tp-doc">
-          <h3>Adaptado</h3>
-          <p>Leia o problema e responda.</p>
-          <span class="diff diff--del">Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão.</span>
-          <span class="diff diff--add">Passo 1. Lia tinha 3/4 de uma pizza.</span>
-          <span class="diff diff--add">Passo 2. Ela deu 1/3 dessa quantidade ao irmão.</span>
-          <span class="diff diff--mod">Passo 3. Que fração da pizza inteira o irmão recebeu?</span>
-          <span class="diff diff--add">Antes de calcular, desenhe a pizza e pinte 3/4.</span>
-        </div>
-      </div>
-      <ul class="tp-changes">
-        <li><span class="tp-changes__text">Dividir em passos numerados <span class="tp-id">R-003</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
-        <li><span class="tp-changes__text">Incluir apoio visual: desenho da pizza <span class="tp-id">R-002</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
-        <li><span class="tp-changes__text">Trocar “chocolate” por “pizza” (interesse: culinária) <span class="tp-id">R-012</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
-      </ul>
-      <p class="tp-warn" style="margin-top:20px"><strong>Currículo e construto.</strong> Tipo de material: atividade (não é prova). Nenhuma mudança altera o objetivo de aprendizagem (operar com frações). Se fosse uma prova, cada item acima exigiria decisão explícita.</p>
-      <div class="tp-bar">
-        <a class="class-button" href="#conteudo">Voltar às barreiras</a>
-        <a class="class-button class-button--primary" href="#historico">Validar e exportar</a>
-      </div>
-    </section>
   </main>
 
   <footer class="class-footer">
@@ -201,32 +59,8 @@
       <span class="class-footer__item"><span class="class-footer__label">Desenvolvido pelo</span> <strong>Prof. Rogério Bittencourt</strong></span>
       <span class="class-footer__item"><img class="class-footer__inovalab" src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo do INOVALAB"></span>
       <span class="class-footer__separator" aria-hidden="true"></span>
-      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.1.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
+      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.3.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var buttons = document.querySelectorAll('.tp-source');
-      function close(btn) {
-        var tip = document.getElementById(btn.getAttribute('aria-controls'));
-        tip.hidden = true; btn.setAttribute('aria-expanded', 'false');
-      }
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var tip = document.getElementById(btn.getAttribute('aria-controls'));
-          var open = btn.getAttribute('aria-expanded') === 'true';
-          buttons.forEach(close);
-          if (!open) { tip.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
-        });
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
-        buttons.forEach(function (btn) {
-          if (btn.getAttribute('aria-expanded') === 'true') { close(btn); btn.focus(); }
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

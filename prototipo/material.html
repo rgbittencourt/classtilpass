@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassTilpass · Material</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/classtilpass-icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/class-shell.css">
+  <link rel="stylesheet" href="assets/tilpass.css">
+</head>
+<body>
+  <header class="class-header">
+    <div class="class-header__inner">
+      <a class="class-header__brand" href="index.html" aria-label="ClassTilpass — adaptação de materiais">
+        <img class="class-header__icon" src="assets/classtilpass-icone.svg" alt="">
+        <span class="class-header__identity"><span class="class-header__wordmark"><b>Class</b><i>Tilpass</i></span><small class="class-header__subtitle">adaptação de materiais</small></span>
+      </a>
+      <nav class="class-header__actions" aria-label="Ações da aplicação">
+        <a class="class-button" href="historico.html">Histórico</a>
+        <a class="class-button class-button--primary" href="index.html">Novo material</a>
+        <span class="class-status">Dados demonstrativos</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tp" id="conteudo">
+    <ol class="tp-steps" aria-label="Etapas da adaptação"><li aria-current="step"><span>01</span>Material</li><li><span>02</span>Barreiras</li><li><span>03</span>Revisão</li></ol>
+    <p class="tp-eyebrow">Etapa 1 de 3 · Material</p>
+    <h1 class="tp-title">Confirme o que <em>encontramos</em></h1>
+    <p class="tp-intro">Leia a lista ao lado e corrija o que estiver errado. Figuras e fórmulas do PDF não são editadas: ficam como estão no original.</p>
+    <div class="tp-split">
+      <section class="tp-panel" aria-labelledby="t-prev">
+        <h2 id="t-prev">Pré-visualização do PDF</h2>
+        <div class="tp-page" role="img" aria-label="Esquema da página 1: título, texto, uma figura e três questões">
+          <div class="h"></div><div class="ln"></div><div class="ln w80"></div>
+          <div class="tp-fig">Figura 1 · mantida como está</div>
+          <div class="tp-block"><span class="tp-block__tag">Questão 1</span><div class="ln"></div><div class="ln w60"></div></div>
+          <div class="tp-block"><span class="tp-block__tag">Questão 2</span><div class="ln"></div><div class="ln w80"></div></div>
+          <div class="tp-block"><span class="tp-block__tag">Questão 3</span><div class="ln w60"></div></div>
+        </div>
+        <p class="tp-pagenote">Página 1 de 2 · atividade-fracoes.pdf (exemplo)</p>
+      </section>
+      <section class="tp-panel" aria-labelledby="t-mat">
+        <h2 id="t-mat">Sobre o material</h2>
+        <label class="tp-label" for="tipo2" style="margin-top:0">Tipo</label>
+        <select class="tp-field" id="tipo2"><option>Aula</option><option selected>Atividade</option><option>Exercícios</option><option>Prova</option></select>
+        <label class="tp-label" for="disc">Disciplina e etapa</label>
+        <input class="tp-field" id="disc" type="text" value="Matemática · 6º ano">
+        <label class="tp-label" for="obj">O que este material quer que o aluno aprenda?</label>
+        <textarea class="tp-field" id="obj">Multiplicar uma fração por outra e interpretar o resultado.</textarea>
+        <p class="tp-help">Você escreve, você confirma. Usamos isto para avisar quando uma mudança puder alterar o objetivo ou o que a questão mede.</p>
+        <h3 style="margin-top:24px">O que foi lido</h3>
+        <ul class="tp-found">
+          <li><span><b>Texto</b> <small>2 parágrafos</small></span><small>lido</small></li>
+          <li><span><b>Questões</b> <small>3 questões, numeradas</small></span><small>lido</small></li>
+          <li><span><b>Frações e fórmulas</b> <small>5 expressões</small></span><small>conferir</small></li>
+          <li><span><b>Figuras</b> <small>1 figura</small></span><small>mantida como está</small></li>
+        </ul>
+        <p class="tp-warn" style="margin-top:16px">Este PDF tem texto selecionável. Em PDF digitalizado, a leitura usa reconhecimento de texto (OCR) e você precisa conferir tudo.</p>
+        <div class="tp-bar">
+          <a class="class-button" href="index.html">Trocar o PDF</a>
+          <a class="class-button class-button--primary" href="barreiras.html">Continuar para as barreiras</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="class-footer">
+    <div class="class-footer__inner">
+      <span class="class-footer__item"><img class="class-footer__ifsc" src="https://rgbittencourt.github.io/classacervo/assets/brand/ifsc-institutional-mark.png" alt="Logotipo do IFSC"><span><strong>Instituto Federal de Santa Catarina</strong> · Câmpus Florianópolis-Continente</span></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__label">Desenvolvido pelo</span> <strong>Prof. Rogério Bittencourt</strong></span>
+      <span class="class-footer__item"><img class="class-footer__inovalab" src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo do INOVALAB"></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.3.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
