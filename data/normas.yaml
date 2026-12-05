@@ -1,0 +1,71 @@
+# Requisitos normativos e implicações de projeto. Rascunho; não é parecer jurídico.
+# Ver docs/normas/brasil.md. status_fonte: primaria | secundaria
+
+- id: N-001
+  tipo: pratica_normativa
+  requisito: >
+    Não condicionar a sugestão ou o uso de adaptações à informação de
+    diagnóstico ou laudo.
+  fonte: "Decreto 12.686/2025, art. 11, § 7º (e art. 14, § 2º)"
+  status_fonte: primaria
+  implicacao: >
+    O fluxo principal parte da barreira observada. Perfis por condição
+    são sugestões opcionais. O decreto trata do AEE; estender o princípio ao
+    ClassTilpass é decisão de projeto.
+
+- id: N-002
+  tipo: pratica_normativa
+  requisito: >
+    Organizar adaptações por barreiras e permitir vinculá-las ao plano do
+    aluno (PAEE ou PEI), quando existir.
+  fonte: "Decreto 12.686/2025, art. 11, § 1º, e art. 12"
+  status_fonte: primaria
+  implicacao: >
+    Campo opcional de vínculo ao plano e data de revisão. O conteúdo mínimo
+    dos planos será conferido na Portaria 421/2026 e nos Cadernos (pendente).
+
+- id: N-003
+  tipo: pratica_normativa
+  requisito: >
+    Manter histórico rastreável das adaptações, com decisão e validação do
+    professor.
+  fonte: "Decreto 12.686/2025, art. 12 (atualização contínua do PAEE)"
+  status_fonte: primaria
+  implicacao: >
+    O histórico pode apoiar a revisão do plano. Não há exigência explícita
+    de rastreio de ferramentas; é decisão de projeto.
+
+- id: N-004
+  tipo: pratica_normativa
+  requisito: >
+    Tratar dados pessoais e sensíveis de estudantes conforme a LGPD, com
+    atenção ao art. 14.
+  fonte: "Decreto 12.686/2025, art. 12, § 5º"
+  status_fonte: primaria
+  implicacao: >
+    Minimização de dados, não armazenar diagnóstico, separar identificação
+    do conteúdo, sem treino de modelos com dados de alunos sem base legal.
+    O texto do art. 14 da LGPD ainda não foi lido.
+
+- id: N-005
+  tipo: pratica_normativa
+  requisito: >
+    Adaptações razoáveis devem garantir acesso ao currículo em igualdade de
+    condições; a BNCC aplica-se a todos.
+  fonte: "LBI, art. 28, III; Decreto 12.686/2025, art. 4º, I, e, e § 1º"
+  status_fonte: primaria
+  implicacao: >
+    Alinha-se ao princípio de adaptar acesso sem rebaixar o currículo e de
+    sinalizar mudanças que alterem o construto avaliado.
+
+- id: N-006
+  tipo: pendencia
+  requisito: >
+    Verificar o enquadramento de dislexia, TDAH e outros transtornos de
+    aprendizagem na Lei 14.254/2021 e as regras da Portaria MEC 421/2026 e
+    dos Cadernos Pedagógicos.
+  fonte: "Lei 14.254/2021 (fonte secundária); Portaria 421/2026 (não lida)"
+  status_fonte: secundaria
+  implicacao: >
+    Não fazer afirmações de conformidade até ler os textos. A ferramenta
+    não deve depender do enquadramento legal do aluno.
