@@ -1,0 +1,131 @@
+# Base teórica das adaptações. Rascunho 0.1, 2026-12-05.
+# Teoria explica por que uma adaptação poderia funcionar. Não prova que funciona.
+# O campo "relacao" de cada regra é interpretação do projeto, não afirmação dos autores da teoria.
+# tipo_relacao: efeito_da_teoria | inferencia_do_projeto | marco_conceitual
+
+teorias:
+  - id: T-001
+    nome: Teoria da carga cognitiva
+    tipo: teoria
+    autores: Sweller, Ayres e Kalyuga (2011); Sweller, van Merriënboer e Paas (2019)
+    ideia: >
+      A memória de trabalho tem capacidade limitada. Aprende-se melhor quando o ensino
+      reduz a carga que não contribui para aprender e limita quantos elementos o aluno
+      precisa manter ao mesmo tempo.
+    efeito_relacionado: >
+      Efeito do exemplo resolvido: aprender com exemplos já resolvidos supera resolver
+      os mesmos problemas sozinho, principalmente quando o aprendiz tem pouco
+      conhecimento prévio. Descrito por Sweller e Cooper (1985) com aprendizes de álgebra.
+    fontes: [sweller2011, sweller2019, sweller1985, cese2017]
+    leitura_feita: parcial (resumos, trechos e um guia prático; livro e artigos não lidos na íntegra)
+    corroboracao: >
+      Os autores relatam que os procedimentos instrucionais da teoria são testados em
+      experimentos controlados randomizados. Um guia do governo de Nova Gales do Sul (CESE, 2017)
+      descreve a base de evidência como robusta e recomenda ajustar o ensino ao
+      conhecimento prévio dos alunos. Esse guia é documento de política educacional, não revisão
+      independente.
+    criticas_e_limites: >
+      Críticas à teoria não foram levantadas neste projeto (pendência). O benefício do exemplo
+      resolvido depende do conhecimento prévio do aprendiz.
+    regras:
+      - id: R-009
+        tipo_relacao: efeito_da_teoria
+        relacao: >
+          Incluir um exemplo resolvido em passos explícitos aplica o efeito do exemplo
+          resolvido. A evidência empírica da regra (Gersten et al., 2009) vem de outra fonte.
+      - id: R-003
+        tipo_relacao: inferencia_do_projeto
+        relacao: >
+          Dividir a tarefa em passos curtos reduz quantos elementos o aluno precisa manter
+          de uma vez. A teoria não trata especificamente de reformatar enunciados.
+
+  - id: T-002
+    nome: Modelo de quatro fases do desenvolvimento do interesse
+    tipo: modelo
+    autores: Hidi e Renninger (2006)
+    ideia: >
+      O interesse se desenvolve em quatro fases: interesse situacional disparado,
+      interesse situacional mantido, interesse individual emergente e interesse individual
+      bem desenvolvido. A primeira começa quando algo chama a atenção e pode se manter
+      e se aprofundar nas fases seguintes.
+    fontes: [hidi2006, renninger2026]
+    leitura_feita: parcial (resumos)
+    corroboracao: >
+      Modelo publicado em 2006 e ainda discutido em 2026. Discussão recente do modelo e
+      das diferenças individuais citada em renninger2026 (resumo lido).
+    criticas_e_limites: >
+      É um modelo sobre motivação, não sobre desempenho. Críticas não foram levantadas.
+    regras:
+      - id: R-012
+        tipo_relacao: inferencia_do_projeto
+        relacao: >
+          Exemplos ligados ao que o aluno gosta podem disparar o interesse situacional
+          pela tarefa. O efeito sobre aprendizagem vem da evidência empírica (Lin et al., 2024).
+
+  - id: T-003
+    nome: Desenho Universal para a Aprendizagem (UDL)
+    tipo: marco_de_planejamento
+    autores: CAST (diretrizes; não lidas neste projeto)
+    ideia: >
+      Planejar o ensino para reduzir barreiras para a variedade de alunos, oferecendo
+      opções para todos em vez de adaptar só depois. Confirmar a descrição das diretrizes
+      na fonte do CAST.
+    fontes: [udl2023, udl2026]
+    leitura_feita: parcial (apenas resumos de duas revisões)
+    corroboracao: >
+      Uma revisão sistemática com meta-análise de 13 estudos (2015 a 2021) relatou efeito
+      agregado de 3,56 (IC 95% 1,03 a 6,08), com heterogeneidade considerável e tamanhos de
+      efeito de 0,33 a 13,18; valores tão altos pedem cautela. Uma revisão sistemática
+      narrativa em STEM (2026) descreve evidência promissora, mas heterogênea, e diz que
+      o UDL não deve ser lido como garantia isolada de eficácia.
+    criticas_e_limites: >
+      Eficácia depende da qualidade da implementação e do preparo do professor, segundo a
+      revisão de 2026. Críticas conceituais não foram levantadas.
+    regras:
+      - id: geral
+        tipo_relacao: marco_conceitual
+        relacao: >
+          Orienta o desenho do ClassTilpass (partir de barreiras, oferecer opções), mas
+          não sustenta nenhuma regra específica.
+
+lacunas_teoricas:
+  - regra: R-002
+    nota: Apoios visuais. Base teórica ainda não levantada.
+  - regra: R-004
+    nota: Autoverificação e autogerenciamento. Base teórica ainda não levantada.
+  - regra: R-008
+    nota: Representação visual em matemática. Base teórica ainda não levantada.
+  - regra: R-005, R-011, R-013
+    nota: Regras de lacuna de evidência; a base teórica não foi levantada.
+
+fontes_teoricas:
+  sweller2011:
+    ref: Sweller, J., Ayres, P., & Kalyuga, S. (2011). Cognitive Load Theory. Springer.
+    doi: 10.1007/978-1-4419-8126-4
+  sweller2019:
+    ref: Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design, 20 years later. Educational Psychology Review, 31(2), 261-292.
+    doi: 10.1007/s10648-019-09465-5
+    nota: Referência obtida por citação em fonte secundária; conferir.
+  sweller1985:
+    ref: Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. Cognition and Instruction, 2(1), 59-89.
+    doi: 10.1207/s1532690xci0201_3
+    nota: Referência obtida por citação em fonte secundária; conferir.
+  cese2017:
+    ref: NSW Centre for Education Statistics and Evaluation (2017). Cognitive load theory in practice: examples for the classroom.
+    url: https://education.nsw.gov.au/content/dam/main-education/about-us/educational-data/cese/2017-cognitive-load-theory-practice-guide.pdf
+    nota: Guia prático de política educacional; fonte secundária.
+  hidi2006:
+    ref: Hidi, S., & Renninger, K. A. (2006). The four-phase model of interest development. Educational Psychologist, 41(2), 111-127.
+    doi: 10.1207/s15326985ep4102_4
+  renninger2026:
+    ref: The four-phase model of interest development: addressing individual differences. 2026.
+    url: https://www.sciencedirect.com/science/article/abs/pii/S1041608025002419
+    nota: Autores e periódico a confirmar. Só o resumo foi lido.
+  udl2023:
+    ref: Revisão sistemática e meta-análise sobre a eficácia do UDL (13 estudos, 2015 a 2021). 2023.
+    doi: 10.1080/2331186X.2023.2218191
+    nota: Autores e periódico a confirmar. Só o resumo foi lido.
+  udl2026:
+    ref: Universal Design for Learning in STEM, revisão sistemática narrativa. 2026.
+    url: https://www.mdpi.com/2073-431x/15/7/433
+    nota: Título completo e autores a confirmar. Só o resumo foi lido.
