@@ -8,6 +8,7 @@
 | Autismo | NCAEP 2020, Hume 2021 | `ncaep-2020.md` | R-002, R-003 | ler definições no relatório; considerar perfis de autismo nível 1 |
 | TDAH | Moore 2018, Smith 2022 | `moore-2018-adhd.md`, `smith-2022-autogerenciamento.md`, `drc-tdah.md` | R-004, R-005 | não há evidência direta sobre adaptação de documentos |
 | Dislexia | Galuschka 2014, Azzarello 2026, Wery 2017, Griffiths 2016, Suttle 2018 | `galuschka-2014.md`, `fontes-dislexia.md`, `sobreposicoes-coloridas.md` | R-006, R-007 | tamanho de fonte, espaçamento, entrelinhas; leitura em voz alta e tecnologia assistiva (fonte de baixa confiança); confirmar periódico de Azzarello 2026 |
-| Discalculia | não | nenhum | nenhuma | ler revisões primárias |
+| Discalculia e matemática | Haberstroh 2019, Gersten 2009, Holman 2023 | `haberstroh-2019-discalculia.md`, `gersten-2009-matematica.md`, `holman-2023-discalculia.md` | R-008, R-009, R-010, R-011 | ler o guia WWC 2021 completo (apenas o resumo foi visto); número de estudos da meta-análise da diretriz; evidência específica de discalculia é escassa |
 | Personalização por interesse | não (fonte PMC não lida) | nenhum | nenhuma | ler estudos primários |
 | Normas (Brasil) | não (matérias e páginas do MEC) | nenhum | nenhuma | conferir decreto e portaria no diário oficial |
+| Comorbidade e perfis combinados | Haberstroh 2019 (discalculia com dislexia e TDAH) | `haberstroh-2019-discalculia.md` | nenhuma | levantar prevalência de comorbidades nas outras áreas |

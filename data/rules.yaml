@@ -134,3 +134,78 @@
     documentos. Efeito não significativo das outras abordagens não prova
     ineficácia.
   ultima_revisao: 2026-12-05
+
+- id: R-008
+  status: rascunho
+  eixo: instrucao
+  adaptacao: >
+    Em problemas de matemática com texto, oferecer uma representação visual
+    (diagrama, esquema, desenho ou reta numérica) ligada ao enunciado e,
+    sempre que possível, o professor ensinar o aluno a escolher e usar a
+    representação.
+  barreiras_sugeridas: [dificuldade_com_problemas_de_texto, dificuldade_de_representar_quantidades]
+  nivel_evidencia: moderado
+  aplicabilidade: indireta
+  fontes: [gersten2009]
+  limitacoes: >
+    A meta-análise trata de alunos com dificuldades de aprendizagem em
+    matemática, não discalculia especificamente. O efeito médio das
+    representações visuais é moderado (g = 0,47; 12 estudos) e foi maior
+    quando o aluno foi ensinado a escolher a representação. O diagrama no
+    papel é só parte dessa prática de ensino. A meta-análise é de 2009.
+  ultima_revisao: 2026-12-05
+
+- id: R-009
+  status: rascunho
+  eixo: instrucao
+  adaptacao: >
+    Antes das questões de prática, incluir um exemplo resolvido em passos
+    explícitos, com o que fazer e por quê em cada passo.
+  barreiras_sugeridas: [dificuldade_com_procedimentos_matematicos, dificuldade_de_generalizar_estrategias]
+  nivel_evidencia: moderado
+  aplicabilidade: indireta
+  fontes: [gersten2009]
+  limitacoes: >
+    A instrução explícita na meta-análise (g = 1,22; 11 estudos, amplitude
+    0,08 a 2,15) é uma sequência conduzida por professor (modelagem, prática
+    guiada, feedback). Um exemplo escrito no material é só parte disso.
+    População: dificuldades de aprendizagem em matemática em geral. Poucos
+    estudos por categoria e grande variação de efeito.
+  ultima_revisao: 2026-12-05
+
+- id: R-010
+  status: rascunho
+  tipo: aviso_ao_professor
+  descricao: >
+    Informar que adaptar o material dá acesso, mas não substitui a
+    intervenção. Para discalculia, a diretriz alemã recomenda tratamento
+    dirigido às áreas específicas de dificuldade matemática, iniciado cedo,
+    individual e por profissionais treinados; intervenções com treino de
+    conteúdo matemático específico tiveram os melhores resultados.
+  nivel_evidencia: moderado
+  aplicabilidade: direta
+  fontes: [haberstroh2019]
+  limitacoes: >
+    Efeito médio de 0,52 nos ensaios de intervenção, mas o número de estudos
+    da meta-análise não foi lido. Contexto alemão; intervenção individual por
+    especialista pode não ser viável em escolas brasileiras. Os autores
+    reconhecem falta de ensaios de alta qualidade.
+  ultima_revisao: 2026-12-05
+
+- id: R-011
+  status: lacuna_registrada
+  tipo: lacuna
+  descricao: >
+    Adaptações de formato de documento específicas para discalculia (por
+    exemplo, organização da página ou mudança de notação). A ferramenta pode
+    oferecê-las como opção do professor, marcadas como "sem evidência
+    direta".
+  nivel_evidencia: lacuna
+  aplicabilidade: indireta
+  fontes: [haberstroh2019, holman2023]
+  limitacoes: >
+    A evidência encontrada trata de intervenções de ensino e treino, não de
+    adaptação de documentos. A revisão específica sobre discalculia é de um
+    único autor, com estudos pequenos e critérios de diagnóstico variados.
+    Lacuna de evidência não significa ineficácia.
+  ultima_revisao: 2026-12-05
