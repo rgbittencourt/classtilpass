@@ -1,4 +1,4 @@
-# Interface do ClassTilpass (rascunho 0.2)
+# Interface do ClassTilpass (rascunho 0.2.1)
 
 Fontes de design lidas em 2026-12-05:
 
@@ -6,13 +6,13 @@ Fontes de design lidas em 2026-12-05:
 - [Referência de design do ClassAuthor 1.25.2](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/docs/REFERENCIA-DESIGN-CLASSAUTHOR.md)
 - [`tokens.css`](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/padroes/interface/tokens.css)
 
-O ClassAuthor é referência do **sistema visual** (cores, famílias, pesos, tamanhos, densidade, campos, botões, cabeçalho), não da distribuição das telas. A arquitetura das telas abaixo é própria do ClassTilpass.
+O ClassAuthor é referência do **sistema visual** (cores, famílias, pesos, tamanhos, densidade, campos, botões, cabeçalho), não da distribuição das telas. A arquitetura das telas abaixo é própria do ClassTilpass. Um [protótipo HTML estático](../../prototipo/) aplica este desenho.
 
 ## 1. Marca
 
-Arquivos oficiais em [`ecossistema/classtilpass/`](https://github.com/rgbittencourt/ecossistema-class-marcas/tree/main/ecossistema/classtilpass): `classtilpass-icone.svg`, `classtilpass-simbolo.svg`, `classtilpass-favicon.svg`, `classtilpass-logo-horizontal` (SVG e PNG) e ícones PNG de 48, 96, 192 e 512 px.
+Arquivos oficiais em [`ecossistema/classtilpass/`](https://github.com/rgbittencourt/ecossistema-class-marcas/tree/main/ecossistema/classtilpass), conferidos em 2026-12-05: `classtilpass-icone.svg`, `classtilpass-simbolo.svg`, `classtilpass-favicon.svg`, `classtilpass-favicon.ico`, PNG de favicon de 16, 32 e 48 px, ícones PNG de 48, 96, 192 e 512 px e `classtilpass-logo-horizontal` (SVG e PNG).
 
-O padrão (seção 6.1) pede como entrega mínima, e a lista acima ainda **não tem**: `favicon.ico`, PNG de 16 e 32 px, `apple-touch-icon` de 180 px e versões `maskable` de 192 e 512 px. Conferir se vão para o pacote da ferramenta.
+Do mínimo exigido pelo padrão (seção 6.1), **ainda não vi** o `apple-touch-icon` de 180 px e as versões `maskable` de 192 e 512 px (estas valem se houver manifesto PWA). Conferir se vão para o pacote da ferramenta.
 
 Usar o ícone oficial de 38 × 38 px na assinatura do cabeçalho. Não redesenhar, recolorir nem esticar. Em capas e cartões de catálogo, usar o logotipo horizontal.
 
@@ -159,8 +159,8 @@ Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depen
 
 ## 8. Pendências
 
-- Completar a entrega de ícones (`favicon.ico`, PNG 16 e 32, `apple-touch-icon`, `maskable`).
-- Ler `class-shell.css` e `exemplo-shell.html` e montar um protótipo HTML estático com os três selos principais e o tooltip.
+- Conferir o `apple-touch-icon` de 180 px e as versões `maskable` no pacote da marca.
+- O protótipo HTML (`prototipo/`, v0.1.0) já existe. Faltam teste com leitor de tela, medição automática de contraste na página inteira e teste com professores.
 - Decidir sobre os contrastes da seção 5.
 - Ler o esquema de aula e as exportações do ClassAuthor para definir o formato de entrada (tarefa técnica separada do desenho visual).
-- Testar selos e tooltips com professores e revisar o texto com especialistas em educação inclusiva.
+- Revisar o texto dos selos e tooltips com especialistas em educação inclusiva.

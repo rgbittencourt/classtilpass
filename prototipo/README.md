@@ -15,9 +15,11 @@ Cópias sem alteração, do repositório [`ecossistema-class-marcas`](https://gi
 |---|---|---:|
 | `assets/tokens.css` | `padroes/interface/tokens.css` | 979 bytes |
 | `assets/class-shell.css` | `padroes/interface/class-shell.css` | 8227 bytes |
-| `assets/classtilpass-icone.svg` | `ecossistema/classtilpass/classtilpass-icone.svg` | 704 bytes |
+| `assets/classtilpass-icone.svg` | `ecossistema/classtilpass/classtilpass-icone.svg` (versão revista, blob 0351ad23) | 964 bytes |
 
-Os estilos próprios ficam em `assets/tilpass.css`, que usa os tokens oficiais. Se o padrão mudar, atualizar as cópias e registrar a versão.
+O ícone foi revisado no repositório de marcas depois da primeira versão deste protótipo (704 bytes), e a cópia foi atualizada. Os estilos próprios ficam em `assets/tilpass.css`, que usa os tokens oficiais. Se o padrão ou a marca mudarem, atualizar as cópias e registrar a versão.
+
+O protótipo usa só o ícone SVG como favicon. A aplicação real deve usar o pacote completo de `ecossistema/classtilpass/` (`favicon.ico`, PNG de 16, 32 e 48 px e ícones de 48 a 512 px).
 
 ## Decisões a testar neste protótipo
 
