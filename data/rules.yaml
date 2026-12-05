@@ -209,3 +209,45 @@
     único autor, com estudos pequenos e critérios de diagnóstico variados.
     Lacuna de evidência não significa ineficácia.
   ultima_revisao: 2026-12-05
+
+- id: R-012
+  status: rascunho
+  eixo: contexto
+  adaptacao: >
+    Substituir exemplos genéricos por exemplos ligados a interesses
+    indicados pelo aluno e validados pelo professor, mantendo o conceito,
+    os dados e o nível de dificuldade.
+  barreiras_sugeridas: [baixo_interesse_na_tarefa, dificuldade_de_conectar_o_conteudo_a_experiencias]
+  nivel_evidencia: moderado
+  aplicabilidade: indireta
+  fontes: [lin2024, reber2018, learnlm2025]
+  limitacoes: >
+    Meta-análise com efeito médio sobre retenção (g = 0,48) e transferência
+    (g = 0,36), mas o efeito sobre retenção foi maior em quase-experimentos
+    e só o resumo foi lido. População de aprendizes em geral, não alunos
+    com deficiência ou transtornos. O benefício parece maior em alunos com
+    baixo interesse inicial e pode ser oposto em alunos com alta
+    percepção de desempenho. O único estudo com IA generativa (Learn Your
+    Way, 60 alunos) testou um pacote e foi feito pela equipe do produto.
+    Risco: a troca de exemplos pode alterar a dificuldade ou o construto
+    avaliado; em avaliações, sinalizar. Guardar o mínimo de dados de
+    interesse (LGPD).
+  ultima_revisao: 2026-12-05
+
+- id: R-013
+  status: lacuna_registrada
+  tipo: lacuna
+  descricao: >
+    Reescrever o texto para um nível de leitura inferior. A ferramenta
+    pode oferecer como opção separada, escolhida pelo professor, mantendo
+    conceitos e termos do currículo, com alerta de que pode alterar o
+    construto em avaliações de leitura. Não apresentar como baseada em
+    evidência.
+  nivel_evidencia: lacuna
+  aplicabilidade: indireta
+  fontes: [google_lyw_blog]
+  limitacoes: >
+    A evidência sobre reescrita por nível não foi levantada. O Learn Your
+    Way usa essa função, mas dentro de um pacote testado em conjunto. Risco
+    de rebaixar o currículo. Lacuna de evidência não significa ineficácia.
+  ultima_revisao: 2026-12-05
