@@ -8,7 +8,7 @@ Experimento do Google Research e do Google Labs, com a equipe LearnLM. O aluno e
 
 - Ensaio randomizado com 60 estudantes de 15 a 18 anos da região de Chicago, aprendendo um capítulo sobre desenvolvimento cerebral na adolescência, com até 40 minutos, contra um leitor digital de PDF.
 - Teste imediato: 77% contra 68%. Retenção: 78% contra 67%. Diferenças significativas (p = 0,03) no relatório técnico ([arXiv 2509.13348](https://arxiv.org/html/2509.13348v3)).
-- Um artigo posterior em Frontiers in Artificial Intelligence (2026, DOI 10.3389/frai.2026.1783117; autores a confirmar) relata resultado semelhante com 60 estudantes: 9,2 de 12 contra 8,2 de 12 no teste imediato, e 4,7 de 6 contra 4 de 6 na retencião.
+- Um artigo posterior em Frontiers in Artificial Intelligence (2026, DOI 10.3389/frai.2026.1783117; autores a confirmar) relata resultado semelhante com 60 estudantes: 9,2 de 12 contra 8,2 de 12 no teste imediato, e 4,7 de 6 contra 4 de 6 na retenção.
 
 ## Limites
 
@@ -27,6 +27,6 @@ Experimento do Google Research e do Google Labs, com a equipe LearnLM. O aluno e
 | Quizzes e feedback | sim | fora do escopo (ClassElenchos) |
 | Quem decide | o aluno | o professor valida |
 
-## Decisão provisoria de projeto (2026-12-05)
+## Decisão provisória de projeto (2026-12-05)
 
 A personalização por interesse será limitada à troca de exemplos, definida pelo professor com o aluno, com conferência de que conceito, dados e dificuldade se mantêm. A reescrita por série fica como opção separada, com alerta de construto. Sem geração de quizzes. Decisão a rever com piloto.

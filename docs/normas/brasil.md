@@ -26,7 +26,7 @@ Fonte: [texto no Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2
 ## Não lido em fonte primária (pendências)
 
 - **Lei nº 14.254/2021** (acompanhamento integral de educandos com dislexia, TDAH ou outro transtorno de aprendizagem). Apenas fontes secundárias: acompanhamento específico e o mais precoce possível, encaminhamento para diagnóstico e apoio educacional, apoio terapêutico na rede de saúde, capacitação de professores. O texto do Planalto não carregou; ler a lei.
-- **Portaria MEC nº 421/2026** (regulamenta a Rede Nacional de Educação Especial Inclusiva) e os **14 Cadernos Pedagógicos** sobre estudo de caso e PEI, que, segundo notícia, definem conteúdo mínimo desses planos. A mesma notícia cita parametros de formação de 360 e 180 horas, enquanto o decreto fala em mínimo de 80 horas. **Conferir** nos documentos oficiais.
+- **Portaria MEC nº 421/2026** (regulamenta a Rede Nacional de Educação Especial Inclusiva) e os **14 Cadernos Pedagógicos** sobre estudo de caso e PEI, que, segundo notícia, definem conteúdo mínimo desses planos. A mesma notícia cita parâmetros de formação de 360 e 180 horas, enquanto o decreto fala em mínimo de 80 horas. **Conferir** nos documentos oficiais.
 - **LGPD (Lei 13.709/2018), art. 14** (dados de crianças e adolescentes), citada pelo decreto.
 - LDB (Lei 9.394/1996), arts. 58 a 60, citados pelo decreto.
 
