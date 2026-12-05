@@ -1,5 +1,5 @@
 # Rascunho. Esquema provisório, sujeito a mudança.
-# nivel_evidencia: forte | moderado | preliminar | pratica_normativa | sem_respaldo
+# nivel_evidencia: forte | moderado | preliminar | pratica_normativa | sem_respaldo | lacuna
 # aplicabilidade: direta | indireta (ver docs/evidence/POLITICA.md)
 
 - id: R-001
@@ -48,9 +48,50 @@
   aplicabilidade: indireta
   fontes: [steinbrenner2020, hume2021ncaep, afirm_ta]
   limitacoes: >
-    A análise de tarefa do NCAEP é um procedimento de ensino (dividir a
-    habilidade em passos e ensiná-los), não a reformatação de um enunciado.
-    A contagem de estudos encontrada é de material de 2016. A transferência
-    para enunciados numerados é uma analogia. Para TDAH, há estudos
-    de intervenções em sala, ainda não revisados.
+    O nível "forte" vale para a análise de tarefa em autismo, segundo o
+    NCAEP, que é um procedimento de ensino (dividir a habilidade em passos e
+    ensiná-los), não a reformatação de um enunciado. A contagem de estudos
+    encontrada é de material de 2016. A transferência para enunciados
+    numerados é uma analogia. Esta regra NÃO é sustentada para TDAH: a
+    revisão de Moore et al. (2018) encontrou um único ensaio sobre
+    modificação de tarefas (ver R-005).
+  ultima_revisao: 2026-12-05
+
+- id: R-004
+  status: rascunho
+  eixo: instrucao
+  adaptacao: >
+    Incluir, ao fim de cada bloco da tarefa, um ponto simples de
+    autoverificação (por exemplo, "terminei esta parte") e um espaço para o
+    aluno registrar o próprio progresso.
+  barreiras_sugeridas: [dificuldade_de_manter_o_foco, dificuldade_de_acompanhar_o_proprio_progresso]
+  nivel_evidencia: moderado
+  aplicabilidade: indireta
+  fontes: [smith2022, moore2018]
+  limitacoes: >
+    Autogerenciamento é um treino do aluno (definir meta, observar, registrar
+    e avaliar o próprio desempenho), com etapa de treinamento. Uma caixa de
+    verificação na ficha é apenas um fragmento dessa prática. A revisão
+    inclui alunos com comportamentos desafiadores, não TDAH especificamente,
+    e quase todos os estudos são de caso único com risco de viés. Só quatro
+    estudos de grupo. Efeito maior em alunos que recebem educação especial.
+    O professor precisa apresentar e acompanhar a prática com o aluno.
+  ultima_revisao: 2026-12-05
+
+- id: R-005
+  status: lacuna_registrada
+  tipo: lacuna
+  descricao: >
+    Dividir, encurtar ou reorganizar tarefas para alunos com TDAH. A
+    ferramenta pode oferecer isso como opção do professor, marcada como
+    "sem evidência direta", mas não deve apresentá-la como baseada em
+    evidência.
+  nivel_evidencia: lacuna
+  aplicabilidade: indireta
+  fontes: [moore2018]
+  limitacoes: >
+    Na revisão de Moore et al. (2018), apenas um estudo avaliou modificação
+    de tarefas. As evidências para TDAH nas escolas são de manejo de
+    comportamento, autorregulação e habilidades, não de adaptação de
+    documentos. Lacuna de evidência não significa ineficácia.
   ultima_revisao: 2026-12-05
