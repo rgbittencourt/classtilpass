@@ -95,3 +95,42 @@
     comportamento, autorregulação e habilidades, não de adaptação de
     documentos. Lacuna de evidência não significa ineficácia.
   ultima_revisao: 2026-12-05
+
+- id: R-006
+  status: rascunho
+  tipo: nao_aplicar
+  descricao: >
+    Não apresentar fontes "para dislexia" (como OpenDyslexic e Dyslexie) nem
+    fundos ou filtros coloridos como adaptação baseada em evidência. Se o
+    aluno ou o professor preferir uma fonte, a ferramenta pode aceitá-la como
+    preferência pessoal, sem alegar benefício de leitura.
+  nivel_evidencia: sem_respaldo
+  aplicabilidade: direta
+  fontes: [azzarello2026, wery2017, griffiths2016, suttle2018, galuschka2014]
+  limitacoes: >
+    A evidência sobre fontes especiais trata de velocidade e precisão de
+    leitura (meta-análise de 15 estudos, g = -0,04, com grande incerteza
+    individual). Preferência e conforto não foram avaliados. Tamanho de
+    fonte, espaçamento, entrelinhas e largura da linha NÃO foram avaliados
+    aqui e não devem ser tratados por esta regra. Sobre cores, a evidência
+    trata de desempenho de leitura; desconforto visual é outra questão.
+  ultima_revisao: 2026-12-05
+
+- id: R-007
+  status: rascunho
+  tipo: aviso_ao_professor
+  descricao: >
+    Informar que adaptar o acesso ao material (formato, instruções, apoios)
+    não substitui a instrução de leitura. Entre as abordagens testadas em
+    ensaios randomizados com crianças e adolescentes com dificuldades de
+    leitura, apenas a instrução fonética teve eficácia estatisticamente
+    confirmada.
+  nivel_evidencia: forte
+  aplicabilidade: direta
+  fontes: [galuschka2014]
+  limitacoes: >
+    O efeito médio da instrução fonética é pequeno (g' = 0,32). A meta-análise
+    é de 2014 e trata de intervenção de leitura, não de adaptação de
+    documentos. Efeito não significativo das outras abordagens não prova
+    ineficácia.
+  ultima_revisao: 2026-12-05
