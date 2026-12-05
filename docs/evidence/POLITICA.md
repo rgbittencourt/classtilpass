@@ -1,0 +1,20 @@
+# Política de evidências
+
+Nenhuma regra de adaptação entra em `data/rules.yaml` sem pelo menos uma fonte registrada e um nível de evidência.
+
+## Níveis
+
+- **Forte:** meta-análise ou revisão sistemática com estudos controlados, na população de interesse.
+- **Moderado:** estudos controlados isolados ou revisões menos robustas.
+- **Preliminar:** estudos pequenos, séries de casos ou evidência indireta (por exemplo, alunos com dificuldade geral em vez de diagnóstico específico).
+- **Prática profissional ou normativa:** orientação de especialistas ou norma, sem teste empírico direto.
+- **Sem respaldo ou refutado:** registrado de propósito (por exemplo, pareamento por estilo de aprendizagem), para que a ferramenta não o reintroduza.
+
+## Regras para citar
+
+1. Preferir fonte primária. Blog, página comercial e resumo de terceiros são fontes secundárias e devem ser marcados como tal, com a fonte primária buscada antes de uso numa regra.
+2. Registrar título, autores, ano, periódico, DOI ou link, população, o que o estudo demonstra e limitações.
+3. Não copiar PDFs protegidos nem trechos longos. Guardar metadados, links e resumos próprios.
+4. Indicar a data da última revisão de cada regra.
+5. Onde não houver estudo, declarar o nível e a lacuna; isso aparece no tooltip.
+6. Evidência sobre uma prática pedagógica não prova que a ferramenta de IA que a aplica funciona. A ferramenta é avaliada em separado.
