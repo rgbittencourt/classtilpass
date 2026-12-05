@@ -1,0 +1,30 @@
+:root {
+  --class-marinho: #14213d;
+  --class-rodape: #14213d;
+  --class-coral: #e76f51;
+  --class-coral-texto: #bf4c34;
+  --class-amarelo: #f4b942;
+  --class-dourado: #d3b56e;
+  --class-creme: #fff8ed;
+  --class-papel: #fbf6ec;
+  --class-canvas: #f4f5f6;
+  --class-superficie: #ffffff;
+  --class-campo: #fbfcfd;
+  --class-branco: #ffffff;
+  --class-borda: #e5dccb;
+  --class-borda-ui: #dfe4ea;
+  --class-texto-2: #4a5263;
+  --class-texto-ui: #27384c;
+  --class-texto-suave: #7e8998;
+  --class-sucesso: #27866d;
+  --class-fonte-marca-sans: "DM Sans", Inter, system-ui, sans-serif;
+  --class-fonte-marca-serif: Newsreader, Georgia, serif;
+  --class-fonte-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --class-fonte-serif: Georgia, "Times New Roman", serif;
+  --class-fonte-mono: "DM Mono", ui-monospace, monospace;
+  --class-largura: 1180px;
+  --class-cabecalho-altura: 68px;
+  --class-rodape-altura: 38px;
+  --class-raio: 12px;
+  --class-sombra: 0 8px 28px rgb(20 33 61 / 8%);
+}
