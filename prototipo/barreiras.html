@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassTilpass · Barreiras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/classtilpass-icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/class-shell.css">
+  <link rel="stylesheet" href="assets/tilpass.css">
+</head>
+<body>
+  <header class="class-header">
+    <div class="class-header__inner">
+      <a class="class-header__brand" href="index.html" aria-label="ClassTilpass — adaptação de materiais">
+        <img class="class-header__icon" src="assets/classtilpass-icone.svg" alt="">
+        <span class="class-header__identity"><span class="class-header__wordmark"><b>Class</b><i>Tilpass</i></span><small class="class-header__subtitle">adaptação de materiais</small></span>
+      </a>
+      <nav class="class-header__actions" aria-label="Ações da aplicação">
+        <a class="class-button" href="historico.html">Histórico</a>
+        <a class="class-button class-button--primary" href="index.html">Novo material</a>
+        <span class="class-status">Dados demonstrativos</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tp" id="conteudo">
+    <ol class="tp-steps" aria-label="Etapas da adaptação"><li class="is-done"><span>01</span>Material</li><li aria-current="step"><span>02</span>Barreiras</li><li><span>03</span>Revisão</li></ol>
+    <p class="tp-eyebrow">Etapa 2 de 3 · Barreiras</p>
+    <h1 class="tp-title">Quais barreiras você <em>observou?</em></h1>
+    <p class="tp-intro">Material: atividade-fracoes.pdf (exemplo). Cada sugestão mostra a base teórica e a base empírica, separadas, e diz até onde cada uma vale. Nada é aplicado sem a sua decisão.</p>
+    <div class="tp-grid">
+      <section class="tp-panel" aria-labelledby="t-barreiras">
+        <h2 id="t-barreiras">Barreiras observadas</h2>
+        <fieldset class="tp-fieldset">
+          <legend class="tp-help" style="padding:0;margin-bottom:6px">Escolha quantas forem necessárias.</legend>
+          <label class="tp-check"><input type="checkbox" checked> Dificuldade de sequenciar etapas</label>
+          <label class="tp-check"><input type="checkbox" checked> Pouco interesse na tarefa</label>
+          <label class="tp-check"><input type="checkbox"> Sobrecarga de instrução textual</label>
+          <label class="tp-check"><input type="checkbox"> Dificuldade com problemas de texto</label>
+          <label class="tp-check"><input type="checkbox"> Dificuldade de manter o foco</label>
+        </fieldset>
+        <label class="tp-label" for="outra">Outra barreira observada</label>
+        <textarea class="tp-field" id="outra" placeholder="Descreva em suas palavras."></textarea>
+        <label class="tp-label" for="interesses">Interesses indicados pelo aluno e validados por você</label>
+        <input class="tp-field" id="interesses" type="text" value="futebol, culinária">
+        <p class="tp-help">Usados só nesta adaptação. Nada é guardado de forma persistente.</p>
+        <label class="tp-label" for="perfil">Perfil sugerido (opcional)</label>
+        <select class="tp-field" id="perfil"><option>Nenhum</option><option>Autismo</option><option>TDAH</option><option>Dislexia</option><option>Discalculia</option></select>
+        <p class="tp-help">Sugestão editável, não regra. Perfis podem ser combinados.</p>
+        <p class="tp-note">Não registre nome nem diagnóstico do aluno.</p>
+      </section>
+
+      <section aria-labelledby="t-sugestoes">
+        <div class="tp-panel">
+          <h2 id="t-sugestoes">Adaptações sugeridas</h2>
+
+          <article class="tp-card">
+            <h3>Dividir a tarefa em passos curtos e numerados</h3>
+            <p>Uma ação por passo, na ordem em que o aluno deve realizá-la.</p>
+            <dl class="tp-basis"><div><dt>Base teórica</dt><dd>Teoria da carga cognitiva (Sweller)<small>Relação feita pelo projeto.</small></dd></div><div><dt>Base empírica</dt><dd>Estudos com estudantes autistas (NCAEP, 2020).</dd></div></dl>
+            <div class="tp-card__meta"><span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Evidência forte</span><span class="tp-applic">Evidência indireta (outra população ou prática)</span><span class="tp-id">R-003</span></div>
+            <div class="tp-card__actions">
+              <label class="tp-switch"><input type="checkbox" checked> Aplicar</label>
+              <button class="tp-source" type="button" aria-expanded="true" aria-controls="tip-r003">Ver base teórica e fontes</button>
+            </div>
+            <div class="tp-tip" id="tip-r003" role="region" aria-label="Base teórica e fontes da regra R-003">
+              <p class="tp-tip__title"><span class="tp-id">R-003</span> · Passos curtos e numerados</p>
+              <p class="tp-tip__sec">Base teórica</p>
+              <p><strong>Teoria da carga cognitiva</strong> (Sweller, Ayres e Kalyuga, 2011). A memória de trabalho é limitada. Aprende-se melhor quando o ensino reduz a carga que não ajuda a aprender e limita quantos elementos o aluno precisa manter ao mesmo tempo.</p>
+              <p><strong>Por que sugere esta adaptação:</strong> dividir a tarefa em passos reduz o que o aluno precisa segurar de uma vez.</p>
+              <p class="tp-limits"><strong>Limites da teoria:</strong> as críticas à teoria ainda não foram levantadas neste projeto. O efeito depende do conhecimento prévio do aluno.</p>
+              <p class="tp-tip__sec">Base empírica</p>
+              <p>Dividir uma habilidade em passos é prática com evidência forte para estudantes autistas (NCAEP; Hume et al., 2021, J Autism Dev Disord, 51(11), 4013–4032).</p>
+              <p class="tp-limits"><strong>Limites:</strong> vale para a análise de tarefa como procedimento de ensino, não para reformatar um enunciado. Não é sustentada para TDAH.</p>
+              <p class="tp-limits">Última revisão: 05/12/2026.</p>
+              <p class="tp-tip__foot">A teoria explica por que a adaptação poderia funcionar. Não prova que funciona. A relação entre teoria e adaptação é interpretação do projeto, não afirmação dos autores. A aplicação por IA ainda não foi avaliada.</p>
+            </div>
+          </article>
+
+          <article class="tp-card">
+            <h3>Incluir apoios visuais na sequência da tarefa</h3>
+            <p>Desenho ou esquema que acompanha as etapas do enunciado.</p>
+            <dl class="tp-basis"><div class="is-gap"><dt>Base teórica</dt><dd>Ainda não levantada.<small>Lacuna registrada.</small></dd></div><div><dt>Base empírica</dt><dd>Estudos com estudantes autistas (NCAEP, 2020).</dd></div></dl>
+            <div class="tp-card__meta"><span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Evidência forte</span><span class="tp-applic">Evidência indireta (outra população ou prática)</span><span class="tp-id">R-002</span></div>
+            <div class="tp-card__actions">
+              <label class="tp-switch"><input type="checkbox" checked> Aplicar</label>
+              <button class="tp-source" type="button" aria-expanded="false" aria-controls="tip-r002">Ver base teórica e fontes</button>
+            </div>
+            <div class="tp-tip" id="tip-r002" role="region" aria-label="Base teórica e fontes da regra R-002" hidden>
+              <p class="tp-tip__title"><span class="tp-id">R-002</span> · Apoios visuais</p>
+              <p class="tp-tip__sec">Base teórica</p>
+              <p class="tp-limits">Ainda não levantada. Fica registrada como lacuna: não vamos afirmar um motivo teórico sem fonte lida.</p>
+              <p class="tp-tip__sec">Base empírica</p>
+              <p>Apoios visuais são prática baseada em evidência para pessoas autistas (NCAEP; Hume et al., 2021).</p>
+              <p class="tp-limits"><strong>Limites:</strong> a maioria dos estudos é de caso único, com crianças pequenas. Não há teste de apoios inseridos por IA em documentos.</p>
+              <p class="tp-limits">Última revisão: 05/12/2026.</p>
+              <p class="tp-tip__foot">A teoria explica por que a adaptação poderia funcionar. Não prova que funciona. A relação entre teoria e adaptação é interpretação do projeto, não afirmação dos autores. A aplicação por IA ainda não foi avaliada.</p>
+            </div>
+          </article>
+
+          <article class="tp-card">
+            <h3>Trocar exemplos genéricos por exemplos dos interesses indicados</h3>
+            <p>Mantém o conceito, os dados e o nível de dificuldade. Você confere a troca na revisão.</p>
+            <dl class="tp-basis"><div><dt>Base teórica</dt><dd>Modelo de quatro fases do interesse (Hidi e Renninger)<small>Relação feita pelo projeto.</small></dd></div><div><dt>Base empírica</dt><dd>Meta-análise com aprendizes em geral (Lin et al., 2024).</dd></div></dl>
+            <div class="tp-card__meta"><span class="seal"><span class="seal__dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Evidência moderada</span><span class="tp-applic">Evidência indireta (outra população ou prática)</span><span class="tp-id">R-012</span></div>
+            <div class="tp-card__actions">
+              <label class="tp-switch"><input type="checkbox"> Aplicar</label>
+              <button class="tp-source" type="button" aria-expanded="false" aria-controls="tip-r012">Ver base teórica e fontes</button>
+            </div>
+            <div class="tp-tip" id="tip-r012" role="region" aria-label="Base teórica e fontes da regra R-012" hidden>
+              <p class="tp-tip__title"><span class="tp-id">R-012</span> · Exemplos por interesse</p>
+              <p class="tp-tip__sec">Base teórica</p>
+              <p><strong>Modelo de quatro fases do desenvolvimento do interesse</strong> (Hidi e Renninger, 2006, Educational Psychologist, 41(2), 111–127). O interesse começa quando algo chama a atenção (interesse situacional disparado) e pode se manter e se aprofundar em fases seguintes.</p>
+              <p><strong>Por que sugere esta adaptação:</strong> exemplos ligados ao que o aluno gosta podem disparar o interesse pela tarefa.</p>
+              <p class="tp-limits"><strong>Limites da teoria:</strong> é um modelo sobre motivação. Não mede aprendizagem.</p>
+              <p class="tp-tip__sec">Base empírica</p>
+              <p>Meta-análise com efeito médio sobre retenção (g = 0,48) e transferência (g = 0,36) (Lin et al., 2024, Educational Psychology Review, 36, 88).</p>
+              <p class="tp-limits"><strong>Limites:</strong> só o resumo foi lido; o efeito foi maior em quase-experimentos; a população é de aprendizes em geral, não de alunos com deficiência.</p>
+              <p class="tp-limits">Última revisão: 05/12/2026.</p>
+              <p class="tp-tip__foot">A teoria explica por que a adaptação poderia funcionar. Não prova que funciona. A relação entre teoria e adaptação é interpretação do projeto, não afirmação dos autores. A aplicação por IA ainda não foi avaliada.</p>
+            </div>
+          </article>
+        </div>
+
+        <details class="tp-more">
+          <summary>Opções sem evidência direta (2)</summary>
+          <div class="tp-more__body">
+            <p class="tp-warn">Estas opções ficam desligadas por padrão. Use por sua conta, sabendo que não há evidência direta de que ajudem.</p>
+            <article class="tp-card"><h3>Encurtar ou reorganizar a tarefa para TDAH</h3>
+              <div class="tp-card__meta"><span class="seal seal--lacuna"><span class="seal__dots" aria-hidden="true"><i></i><i></i><i></i></span>Sem evidência direta</span><span class="tp-id">R-005</span></div>
+              <div class="tp-card__actions"><label class="tp-switch"><input type="checkbox"> Aplicar</label></div></article>
+            <article class="tp-card"><h3>Reescrever o texto em nível de leitura mais simples</h3>
+              <p>Pode rebaixar o currículo. Em avaliações de leitura, pode alterar o que a questão mede.</p>
+              <div class="tp-card__meta"><span class="seal seal--lacuna"><span class="seal__dots" aria-hidden="true"><i></i><i></i><i></i></span>Sem evidência direta</span><span class="tp-id">R-013</span></div>
+              <div class="tp-card__actions"><label class="tp-switch"><input type="checkbox"> Aplicar</label></div></article>
+          </div>
+        </details>
+        <div class="tp-bar">
+          <a class="class-button" href="material.html">Voltar ao material</a>
+          <a class="class-button class-button--primary" href="revisao.html">Gerar adaptação para revisar</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="class-footer">
+    <div class="class-footer__inner">
+      <span class="class-footer__item"><img class="class-footer__ifsc" src="https://rgbittencourt.github.io/classacervo/assets/brand/ifsc-institutional-mark.png" alt="Logotipo do IFSC"><span><strong>Instituto Federal de Santa Catarina</strong> · Câmpus Florianópolis-Continente</span></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__label">Desenvolvido pelo</span> <strong>Prof. Rogério Bittencourt</strong></span>
+      <span class="class-footer__item"><img class="class-footer__inovalab" src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo do INOVALAB"></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.3.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.tp-source').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tip = document.getElementById(btn.getAttribute('aria-controls'));
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          tip.hidden = open; btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassTilpass · Revisão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/classtilpass-icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/class-shell.css">
+  <link rel="stylesheet" href="assets/tilpass.css">
+</head>
+<body>
+  <header class="class-header">
+    <div class="class-header__inner">
+      <a class="class-header__brand" href="index.html" aria-label="ClassTilpass — adaptação de materiais">
+        <img class="class-header__icon" src="assets/classtilpass-icone.svg" alt="">
+        <span class="class-header__identity"><span class="class-header__wordmark"><b>Class</b><i>Tilpass</i></span><small class="class-header__subtitle">adaptação de materiais</small></span>
+      </a>
+      <nav class="class-header__actions" aria-label="Ações da aplicação">
+        <a class="class-button" href="historico.html">Histórico</a>
+        <a class="class-button class-button--primary" href="index.html">Novo material</a>
+        <span class="class-status">Dados demonstrativos</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tp" id="conteudo">
+    <ol class="tp-steps" aria-label="Etapas da adaptação"><li class="is-done"><span>01</span>Material</li><li class="is-done"><span>02</span>Barreiras</li><li aria-current="step"><span>03</span>Revisão</li></ol>
+    <p class="tp-eyebrow">Etapa 3 de 3 · Revisão</p>
+    <h1 class="tp-title">Confira o que <em>mudou</em></h1>
+    <p class="tp-intro">O original não é alterado. Cada mudança abaixo é uma proposta: aceite, edite ou rejeite.</p>
+    <section class="tp-panel" aria-labelledby="t-rev">
+      <h2 id="t-rev">Questão 1 · antes e depois</h2>
+      <div class="tp-review">
+        <div class="tp-doc"><h3>Original</h3><p>Leia o problema e responda.</p><p>Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão. Que fração da barra inteira o irmão recebeu?</p></div>
+        <div class="tp-doc"><h3>Adaptado</h3><p>Leia o problema e responda.</p>
+          <span class="diff diff--del">Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão.</span>
+          <span class="diff diff--add">Passo 1. Lia tinha 3/4 de uma pizza.</span>
+          <span class="diff diff--add">Passo 2. Ela deu 1/3 dessa quantidade ao irmão.</span>
+          <span class="diff diff--mod">Passo 3. Que fração da pizza inteira o irmão recebeu?</span>
+          <span class="diff diff--add">Antes de calcular, desenhe a pizza e pinte 3/4.</span></div>
+      </div>
+      <ul class="tp-changes">
+        <li><span class="tp-changes__text">Dividir em passos numerados <span class="tp-id">R-003</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
+        <li><span class="tp-changes__text">Incluir apoio visual: desenho da pizza <span class="tp-id">R-002</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
+        <li><span class="tp-changes__text">Trocar “chocolate” por “pizza” (interesse: culinária) <span class="tp-id">R-012</span></span><button class="class-button" type="button">Aceitar</button><button class="class-button" type="button">Editar</button><button class="class-button" type="button">Rejeitar</button></li>
+      </ul>
+      <p class="tp-warn" style="margin-top:20px"><strong>Currículo e construto.</strong> Tipo de material: atividade (não é prova). Nenhuma mudança altera o objetivo de aprendizagem informado: multiplicar uma fração por outra. Se fosse uma prova, cada item acima exigiria decisão explícita.</p>
+    </section>
+    <section class="tp-panel" aria-labelledby="t-saida">
+      <h2 id="t-saida">Saída</h2>
+      <p class="tp-help" style="margin-top:0">Geramos um PDF novo, “atividade-fracoes (adaptado).pdf”. Figuras e fórmulas do original ficam como estão.</p>
+      <div class="tp-out">
+        <label class="tp-check"><input type="checkbox" checked> Incluir uma página final com o registro das mudanças (só para você)</label>
+      </div>
+      <label class="tp-label" for="plano">Vincular ao plano do aluno (opcional)</label>
+      <input class="tp-field" id="plano" type="text" placeholder="Ex.: PEI do 1º semestre" style="max-width:420px">
+      <div class="tp-bar">
+        <a class="class-button" href="barreiras.html">Voltar às barreiras</a>
+        <a class="class-button class-button--primary" href="historico.html">Validar e exportar PDF</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="class-footer">
+    <div class="class-footer__inner">
+      <span class="class-footer__item"><img class="class-footer__ifsc" src="https://rgbittencourt.github.io/classacervo/assets/brand/ifsc-institutional-mark.png" alt="Logotipo do IFSC"><span><strong>Instituto Federal de Santa Catarina</strong> · Câmpus Florianópolis-Continente</span></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__label">Desenvolvido pelo</span> <strong>Prof. Rogério Bittencourt</strong></span>
+      <span class="class-footer__item"><img class="class-footer__inovalab" src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo do INOVALAB"></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.3.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>

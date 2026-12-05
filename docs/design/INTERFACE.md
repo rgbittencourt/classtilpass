@@ -1,4 +1,4 @@
-# Interface do ClassTilpass (rascunho 0.2.1)
+# Interface do ClassTilpass (rascunho 0.3.0)
 
 Fontes de design lidas em 2026-12-05:
 
@@ -6,7 +6,7 @@ Fontes de design lidas em 2026-12-05:
 - [Referência de design do ClassAuthor 1.25.2](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/docs/REFERENCIA-DESIGN-CLASSAUTHOR.md)
 - [`tokens.css`](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/padroes/interface/tokens.css)
 
-O ClassAuthor é referência do **sistema visual** (cores, famílias, pesos, tamanhos, densidade, campos, botões, cabeçalho), não da distribuição das telas. A arquitetura das telas abaixo é própria do ClassTilpass. Um [protótipo HTML estático](../../prototipo/) aplica este desenho.
+O ClassAuthor é referência do **sistema visual** (cores, famílias, pesos, tamanhos, densidade, campos, botões, cabeçalho), não da distribuição das telas. A arquitetura das telas abaixo é própria do ClassTilpass. Um [protótipo HTML estático](../../prototipo/) aplica este desenho. A entrada de materiais e as integrações futuras estão em [`ENTRADA-E-INTEGRACOES.md`](../arquitetura/ENTRADA-E-INTEGRACOES.md).
 
 ## 1. Marca
 
@@ -46,8 +46,8 @@ Valores de `tokens.css` e do padrão 1.4.0. Onde a referência do ClassAuthor di
 | Painéis e cartões | branco, borda 1 px `#DFE4EA`, raio 12 px (`--class-raio`), preenchimento de 20 a 24 px |
 | Campos | altura 44 px, fundo `#FBFCFD`, borda 1 px `#DFE4EA`, raio 6 px |
 | Botões | altura 44 px, raio 6 px |
-| Foco de teclado | contorno de 2 px e halo suave; valores finais a testar no protótipo |
-| Sombras | `--class-sombra` só em tooltip e modal; ausentes em áreas densas |
+| Foco de teclado | contorno de 3 px em coral a 35% e deslocamento de 2 px (como em `class-shell.css`) |
+| Sombras | `--class-sombra` só em modal; ausentes em áreas densas |
 | Largura máxima | 1180 px (`--class-largura`) |
 | Rodapé | fixo, 38 px, `#14213D`, filete superior de 2 px em `#D3B56E`, conforme o padrão |
 
@@ -55,13 +55,15 @@ O verde (`#27866D`) comunica estado de sessão ou etapa concluída, e **não** �
 
 ## 3. Fluxo em cinco telas
 
+As três etapas aparecem numa barra no topo das telas de trabalho: `01 Material`, `02 Barreiras`, `03 Revisão`. A etapa atual tem filete superior de 3 px em marinho; as concluídas trazem "concluída" em texto, não só cor.
+
 ### 3.1 Entrada
 
-Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Três etapas: 1 Material, 2 Barreiras, 3 Revisão. Ação real do cartão: `Abrir material`. Nota do cartão: "Não registre nome nem diagnóstico do aluno."
+Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Título: "Adapte o material, *sem mudar o que ele ensina.*" O cartão tem a ação real: enviar um **PDF** (arrastar ou escolher), escolher o tipo (aula, atividade, exercícios ou prova) e `Escolher PDF`. Nota do cartão: "Não envie PDF com nome ou dados de alunos." O ClassTilpass não recebe material do ClassAuthor; ver a nota de integrações.
 
 ### 3.2 Material
 
-Importação e pré-visualização. O professor informa o tipo: texto, atividade, exercício ou prova. Se for **prova**, aparece de imediato o aviso de que mudanças podem alterar o que a questão mede e exigirão decisão explícita.
+Duas colunas. À esquerda, pré-visualização esquemática do PDF com os blocos detectados (questões, figura). À direita: tipo, disciplina e etapa, e o campo **"O que este material quer que o aluno aprenda?"**, escrito e confirmado pelo professor, usado para avisar quando uma mudança alterar o objetivo ou o que a questão mede. Lista "O que foi lido" (texto, questões, frações e fórmulas, figuras) com estado: lido, conferir ou mantida como está. Aviso de que PDF digitalizado usa OCR e exige conferência. Se o tipo for **prova**, aparece de imediato o aviso de que mudanças podem alterar o que a questão mede.
 
 ### 3.3 Barreiras (tela central)
 
@@ -69,13 +71,13 @@ Grade de duas colunas: lista de barreiras (360 px) e cartões de adaptação sug
 
 - Sem campo de diagnóstico. Barreiras por caixas de seleção e campo livre.
 - Atalho opcional `Usar perfil sugerido` (autismo, TDAH, dislexia, discalculia, combináveis): abre sugestões editáveis, rotuladas "sugestão, não regra". Nunca ativa nada sozinho.
-- Cada cartão de adaptação: título, o que muda, selo de evidência, chave `Aplicar` e `Ver fonte`.
+- Cada cartão de adaptação: título, o que muda, **base teórica e base empírica** (seção 4), selo de evidência, chave `Aplicar` e `Ver base teórica e fontes`.
 - Seção recolhida e desligada por padrão: `Opções sem evidência direta` (R-005, R-011, R-013).
 - Regras do tipo "não aplicar" (R-001, R-006) viram avisos, não cartões.
 
 ### 3.4 Revisão
 
-Duas colunas iguais, original e adaptado, com intervalo de 16 px. Sem terceira coluna fixa: a lista de alterações fica abaixo ou em gaveta.
+O original não é alterado. Duas colunas iguais, original e adaptado, com intervalo de 16 px. A lista de alterações fica abaixo.
 
 | Marca de diferença | Símbolo | Tratamento |
 |---|---|---|
@@ -83,13 +85,20 @@ Duas colunas iguais, original e adaptado, com intervalo de 16 px. Sem terceira c
 | Removido | `−` antes do item | texto tachado em `#4A5263` |
 | Reescrito | `~` antes do item | borda esquerda de 3 px em `#D3B56E` |
 
-Cada item tem `Aceitar`, `Editar` e `Rejeitar`. Painel `Currículo e construto` lista o que pode alterar o objetivo ou o que a questão mede. Campos opcionais: vínculo ao plano (PAEE ou PEI) e data de revisão (N-002). Ação principal, em marinho: `Validar e exportar`.
+Cada item tem `Aceitar`, `Editar` e `Rejeitar`. O painel `Currículo e construto` lista o que pode alterar o objetivo informado ou o que a questão mede. Painel `Saída`: gera um PDF novo; opção de incluir uma página final com o registro das mudanças (só para o professor); campo opcional para vincular ao plano do aluno (PAEE ou PEI) e data de revisão (N-002). Ação principal, em marinho: `Validar e exportar PDF`.
 
 ### 3.5 Histórico
 
-Data, material, barreiras marcadas, regras aplicadas (IDs e versão), itens aceitos, editados e rejeitados, e quem validou (N-003). Não guarda diagnóstico.
+Tabela com data, material, barreiras marcadas, regras aplicadas (IDs e versão), decisões (aceitas, editadas, rejeitadas) e quem validou (N-003). Não guarda diagnóstico nem nome de aluno.
 
-## 4. Selo de evidência e tooltip
+## 4. Base teórica, base empírica e selo
+
+Cada cartão de adaptação mostra duas linhas separadas, porque dizem coisas diferentes:
+
+- **Base teórica:** explica por que a adaptação *poderia* funcionar (`data/teorias.yaml`). Não prova que funciona. Quando a ligação entre teoria e regra é inferência do projeto, o cartão diz "Relação feita pelo projeto". Quando não há teoria com fonte lida, diz "Ainda não levantada" (em itálico, sem inventar justificativa).
+- **Base empírica:** o que estudos encontraram, em quem e com que limites (`data/rules.yaml`).
+
+### Selo de evidência
 
 O selo tem texto, medidor e ícone. Altura de 24 px, raio de 6 px, texto Inter 600 de 12 px em `#14213D`, borda de 1 px.
 
@@ -104,19 +113,17 @@ O selo tem texto, medidor e ícone. Altura de 24 px, raio de 6 px, texto Inter 6
 
 Um segundo rótulo, sempre visível, informa a aplicabilidade: "Evidência direta" ou "Evidência indireta (outra população ou prática)". Nunca mostrar "baseado em evidência" sem esse rótulo.
 
-### Tooltip
+### Painel de fonte (dentro do cartão)
 
-Fundo branco, borda 1 px `#DFE4EA`, raio 8 px, `--class-sombra`, largura máxima de 360 px, preenchimento de 16 px.
+O detalhe abre **dentro do cartão**, empurrando o conteúdo, e não como tooltip flutuante: no teste, o tooltip aberto cobria o botão do cartão seguinte, e o conteúdo longo de teoria e evidência não cabe num tooltip. Fundo `#FBFCFD`, borda 1 px `#DFE4EA`, raio 8 px, preenchimento de 14 a 16 px, `role="region"`.
 
 1. ID (DM Mono 11 px) e título da regra (Inter 600, 13 px).
-2. Resumo de uma ou duas frases (Inter 12 px, `#27384C`).
-3. Fontes: autor, ano e link (DOI ou PubMed).
-4. Limites, do campo `limitacoes` da regra (Inter 12 px, `#4A5263`).
-5. Última revisão.
-6. Rodapé fixo, separado por filete de 1 px: "A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada."
-7. Link `Ver ficha completa`.
+2. **Base teórica:** nome da teoria e autores, a ideia, "Por que sugere esta adaptação" e "Limites da teoria".
+3. **Base empírica:** fontes (autor, ano, link), resumo e limites do campo `limitacoes` da regra.
+4. Última revisão.
+5. Rodapé fixo, separado por filete: "A teoria explica por que a adaptação poderia funcionar. Não prova que funciona. A relação entre teoria e adaptação é interpretação do projeto, não afirmação dos autores. A aplicação por IA ainda não foi avaliada."
 
-Abre por foco, Enter ou toque (não só por mouse), fecha com Esc, tem papel e nome acessíveis e alvo mínimo de 44 × 44 px.
+Texto em Inter 12 px, `#27384C` (limites em `#4A5263`). O botão `Ver base teórica e fontes` usa `aria-expanded` e `aria-controls`, tem alvo mínimo de 44 px e alterna com Enter, espaço ou toque.
 
 ## 5. Divergências entre os documentos e contrastes medidos
 
@@ -143,6 +150,8 @@ Contraste calculado (WCAG, texto sobre branco / sobre `#F4F5F6`):
 
 Consequências para o ClassTilpass: não usar `#7E8998` nem `#E76F51` para texto essencial; indicar estado com ponto colorido mais texto em `#27384C`; o subtítulo da assinatura e o eyebrow seguem o padrão por enquanto, e **propomos à norma central** escurecer essas duas cores e registrar o ajuste como exceção ou nova versão. O padrão exige WCAG AA, então isso precisa de decisão sua.
 
+O protótipo também sobrescreve a cor do texto dos três passos da capa (`.class-entry__step p`, `#7B8590` no `class-shell.css`) para `#4A5263`, pelo mesmo motivo.
+
 ## 6. Avisos e travas
 
 - **Prova:** mudança que possa alterar o construto exige decisão explícita, com o selo "Pode alterar o que a questão mede".
@@ -150,17 +159,19 @@ Consequências para o ClassTilpass: não usar `#7E8998` nem `#E76F51` para texto
 - **Interesses (R-012):** campo "Interesses indicados pelo aluno e validados por você", sem guarda persistente por padrão. A troca de exemplos aparece na revisão para conferir conceito, dados e dificuldade.
 - **Fontes para dislexia e filtros de cor (R-006):** se o professor escolher uma fonte, o sistema aceita como preferência pessoal, sem selo de benefício.
 - **Avisos de intervenção (R-007, R-010):** faixa discreta, não bloqueante.
-- **Privacidade:** sem campo de diagnóstico, laudo ou nome completo. Aluno por apelido local ou nenhum.
+- **Privacidade:** sem campo de diagnóstico, laudo ou nome completo. Aluno por apelido local ou nenhum. A entrada pede que o PDF não tenha dados de alunos.
+- **Material de terceiros:** a interface lembra que o uso de páginas de livros e outros materiais é de responsabilidade do professor.
 - **Professor decide:** nada é aplicado ou exportado sem ação do professor.
 
 ## 7. Acessibilidade e responsividade
 
-Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depender só de cor, `prefers-reduced-motion`, zoom sem perda, alvos de 44 × 44 px no celular, sem rodapé na impressão. Abaixo de 900 px, uma coluna; abaixo de 620 px, margens de 12 px.
+Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depender só de cor, `prefers-reduced-motion`, zoom sem perda, alvos de 44 × 44 px, sem rodapé na impressão. Abaixo de 900 px, uma coluna; abaixo de 620 px, margens de 12 px.
 
 ## 8. Pendências
 
 - Conferir o `apple-touch-icon` de 180 px e as versões `maskable` no pacote da marca.
-- O protótipo HTML (`prototipo/`, v0.1.0) já existe. Faltam teste com leitor de tela, medição automática de contraste na página inteira e teste com professores.
+- Faltam teste com leitor de tela, medição automática de contraste na página inteira e teste com professores.
 - Decidir sobre os contrastes da seção 5.
-- Ler o esquema de aula e as exportações do ClassAuthor para definir o formato de entrada (tarefa técnica separada do desenho visual).
-- Revisar o texto dos selos e tooltips com especialistas em educação inclusiva.
+- Levantar base teórica para R-002, R-004 e R-008 e as críticas às teorias já registradas.
+- Revisar o texto dos selos e painéis com especialistas em educação inclusiva.
+- Decidir onde o PDF é processado, qual serviço de IA gera as propostas e como o resultado é exportado (ver `ENTRADA-E-INTEGRACOES.md`).

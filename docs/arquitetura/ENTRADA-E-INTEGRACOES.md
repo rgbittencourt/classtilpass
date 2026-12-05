@@ -37,7 +37,7 @@ Fazer o importador de uma ferramenta nova significa converter o material dela pa
 
 - PDF digitalizado (imagem) exige reconhecimento de texto (OCR), com erros. O professor precisa conferir.
 - A ordem de leitura de PDFs com colunas, tabelas e caixas pode sair errada.
-- Fórmulas, fracões e figuras não são texto simples. Na primeira versão, ficam como estão.
+- Fórmulas, frações e figuras não são texto simples. Na primeira versão, ficam como estão.
 - Gerar um PDF novo e acessível a partir do texto extraído tem limites; a qualidade precisa ser testada.
 - Material de terceiros (por exemplo, páginas de livro didático) pode ter direitos autorais. A responsabilidade pelo uso é do professor; a interface deve lembrar disso.
 - O PDF pode conter dados de alunos. A interface pede que não se envie (LGPD, art. 14).

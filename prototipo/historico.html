@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassTilpass · Histórico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/classtilpass-icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/class-shell.css">
+  <link rel="stylesheet" href="assets/tilpass.css">
+</head>
+<body>
+  <header class="class-header">
+    <div class="class-header__inner">
+      <a class="class-header__brand" href="index.html" aria-label="ClassTilpass — adaptação de materiais">
+        <img class="class-header__icon" src="assets/classtilpass-icone.svg" alt="">
+        <span class="class-header__identity"><span class="class-header__wordmark"><b>Class</b><i>Tilpass</i></span><small class="class-header__subtitle">adaptação de materiais</small></span>
+      </a>
+      <nav class="class-header__actions" aria-label="Ações da aplicação">
+        <a class="class-button" href="historico.html">Histórico</a>
+        <a class="class-button class-button--primary" href="index.html">Novo material</a>
+        <span class="class-status">Dados demonstrativos</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tp" id="conteudo">
+    <p class="tp-eyebrow">Registro</p>
+    <h1 class="tp-title">Histórico de <em>adaptações</em></h1>
+    <p class="tp-intro">Cada linha guarda o que foi decidido, com as regras e a versão delas. Não há diagnóstico nem nome de aluno aqui.</p>
+    <section class="tp-panel">
+      <div class="tp-table-wrap">
+        <table class="tp-table">
+          <caption>Adaptações validadas (exemplos)</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Material</th><th scope="col">Barreiras marcadas</th><th scope="col">Regras</th><th scope="col">Decisões</th><th scope="col">Validado por</th></tr></thead>
+          <tbody>
+            <tr><td>05/12/2026</td><td>atividade-fracoes.pdf<small>Atividade · 6º ano</small></td><td>Sequenciar etapas; pouco interesse</td><td><span class="tp-id">R-003, R-002, R-012</span><small>regras v0.1</small></td><td>2 aceitas, 1 editada</td><td>Prof. (exemplo)</td></tr>
+            <tr><td>28/11/2026</td><td>exercicios-leitura.pdf<small>Exercícios · 7º ano</small></td><td>Sobrecarga de instrução textual</td><td><span class="tp-id">R-002</span><small>regras v0.1</small></td><td>1 aceita</td><td>Prof. (exemplo)</td></tr>
+            <tr><td>21/11/2026</td><td>prova-bimestral.pdf<small>Prova · 8º ano</small></td><td>Manter o foco</td><td><span class="tp-id">R-004</span><small>regras v0.1</small></td><td>1 aceita, 1 rejeitada<small>2 alertas de construto resolvidos</small></td><td>Prof. (exemplo)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="class-footer">
+    <div class="class-footer__inner">
+      <span class="class-footer__item"><img class="class-footer__ifsc" src="https://rgbittencourt.github.io/classacervo/assets/brand/ifsc-institutional-mark.png" alt="Logotipo do IFSC"><span><strong>Instituto Federal de Santa Catarina</strong> · Câmpus Florianópolis-Continente</span></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__label">Desenvolvido pelo</span> <strong>Prof. Rogério Bittencourt</strong></span>
+      <span class="class-footer__item"><img class="class-footer__inovalab" src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo do INOVALAB"></span>
+      <span class="class-footer__separator" aria-hidden="true"></span>
+      <span class="class-footer__item"><span class="class-footer__ecosystem-copy">O <strong>Class<span class="class-name">Tilpass</span></strong> integra o Ecossistema Digital de Aprendizagem <span class="class-name">Class</span> · </span><em>v0.3.0</em> <a href="https://github.com/rgbittencourt/classtilpass">GitHub ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
