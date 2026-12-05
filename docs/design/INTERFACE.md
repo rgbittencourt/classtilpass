@@ -1,97 +1,166 @@
-# Interface do ClassTilpass (rascunho 0.1)
+# Interface do ClassTilpass (rascunho 0.2)
 
-Base: [Padrão de interface do Ecossistema Class 1.4.0](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/docs/PADRAO-DE-INTERFACE.md), com o ClassAuthor 1.25.2 como referência integral e o rodapé do ClassAtelier 1.38.2 como referência normativa.
+Fontes de design lidas em 2026-12-05:
 
-**Marca:** os ícones e logotipos do ClassTilpass estão sendo preparados no repositório `ecossistema-class-marcas`. Até estarem lá, usar um espaço reservado de 38 × 38 px, sem desenhar ícone localmente (o padrão proíbe).
+- [Padrão de interface do Ecossistema Class 1.4.0](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/docs/PADRAO-DE-INTERFACE.md)
+- [Referência de design do ClassAuthor 1.25.2](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/docs/REFERENCIA-DESIGN-CLASSAUTHOR.md)
+- [`tokens.css`](https://github.com/rgbittencourt/ecossistema-class-marcas/blob/main/padroes/interface/tokens.css)
 
-## 1. Cabeçalho e rodapé
+O ClassAuthor é referência do **sistema visual** (cores, famílias, pesos, tamanhos, densidade, campos, botões, cabeçalho), não da distribuição das telas. A arquitetura das telas abaixo é própria do ClassTilpass.
 
-- Cabeçalho branco de 68 px com filete inferior dourado de 1 px.
-- Assinatura compacta: ícone de 38 px, `Class` em Inter ExtraBold 22 px e o sufixo *Tilpass* em Georgia Italic coral. Subtitulo provisório em 9 px: ADAPTAÇÃO DE MATERIAIS.
-- Ações à direita, com rótulos de destino: `Novo material`, `Histórico`. Estado da sessão com ponto colorido e texto.
-- Rodapé fixo de 38 px conforme o padrão, com IFSC, INOVALAB, autoria, versão e link do GitHub. Nada de créditos removidos.
+## 1. Marca
 
-## 2. Fluxo em cinco telas
+Arquivos oficiais em [`ecossistema/classtilpass/`](https://github.com/rgbittencourt/ecossistema-class-marcas/tree/main/ecossistema/classtilpass): `classtilpass-icone.svg`, `classtilpass-simbolo.svg`, `classtilpass-favicon.svg`, `classtilpass-logo-horizontal` (SVG e PNG) e ícones PNG de 48, 96, 192 e 512 px.
 
-### 2.1 Entrada
+O padrão (seção 6.1) pede como entrega mínima, e a lista acima ainda **não tem**: `favicon.ico`, PNG de 16 e 32 px, `apple-touch-icon` de 180 px e versões `maskable` de 192 e 512 px. Conferir se vão para o pacote da ferramenta.
 
-Capa do padrão (seção 4): coluna editorial à esquerda e cartão funcional de 360 px à direita. Título curto e editorial, com três etapas: 1 Material, 2 Barreiras, 3 Revisão. O cartão tem a ação real: `Abrir material` (do ClassAuthor, do ClassAtelier ou de um arquivo). Nota de rodapé do cartão: "Não registre nome nem diagnóstico do aluno."
+Usar o ícone oficial de 38 × 38 px na assinatura do cabeçalho. Não redesenhar, recolorir nem esticar. Em capas e cartões de catálogo, usar o logotipo horizontal.
 
-### 2.2 Material
+## 2. Especificação visual por elemento
 
-Importação e pré-visualização. O professor informa o tipo: texto, atividade, exercício ou prova. Se for **prova**, a interface mostra desde já o aviso de que mudanças podem alterar o que a questão mede e que cada uma exigirá decisão explícita.
+Valores de `tokens.css` e do padrão 1.4.0. Onde a referência do ClassAuthor diverge, ver seção 5.
 
-### 2.3 Barreiras (tela central)
+| Elemento | Família | Tamanho | Peso | Entrelinha | Cor |
+|---|---|---:|---:|---:|---|
+| `Class` na assinatura | Inter | 22 px, tracking -0,045 em | 800 | 1 | `#14213D` |
+| Sufixo *Tilpass* | Georgia Itálico | 22 px | 400 | 1 | `#BF4C34` |
+| Subtítulo da assinatura | Inter | 9 px | 400 | 1,3 | `#7E8998` (ver seção 5) |
+| Título de tela | Georgia | 32 px (29 a 42) | 400 | 1,1 | `#14213D` |
+| Título da capa | Georgia | clamp(46px, 4.3vw, 68px) | 400 | 1,06 | `#14213D` |
+| Expressão em itálico da capa | Georgia Itálico | igual ao título | 400 | 1,06 | `#9A7941` |
+| Eyebrow | DM Mono | 11 px, caixa-alta, tracking .17 em | 500 | 1,2 | `#9B793E` (ver seção 5) |
+| Título de painel | Inter | 14 px (13 a 16) | 600 | 1,2 | `#14213D` |
+| Texto introdutório | Inter | 15 px | 400 | 1,75 | `#677383` |
+| Texto funcional | Inter | 13 px (12 a 14) | 400 | 1,6 | `#27384C` |
+| Rótulo de campo | Inter | 11 px | 700 | 1,35 | `#27384C` |
+| Texto de apoio essencial | Inter | 12 px | 400 | 1,6 | `#4A5263` |
+| Botão | Inter | 12 px | 700 | 1 | primário: branco sobre `#14213D`; secundário: `#14213D` sobre branco |
+| ID de regra | DM Mono | 11 px | 500 | 1,2 | `#4A5263` |
 
-- Coluna esquerda: lista de barreiras observadas (caixas de seleção e campo livre). **Não há campo de diagnóstico.**
-- Atalho opcional `Usar perfil sugerido`: autismo, TDAH, dislexia, discalculia, combináveis. Abre sugestões editáveis, rotuladas "sugestão, não regra". Nunca ativa nada sozinho.
-- Coluna direita: cartões de adaptação sugerida. Cada cartão tem título, o que muda, selo de evidência, chave `Aplicar` e `Ver fonte`.
-- Seção separada, recolhida e desligada por padrão: `Opções sem evidência direta` (R-005, R-011, R-013).
-- Regras do tipo "não aplicar" (R-001, R-006) não viram cartão de adaptação. Aparecem como avisos quando o professor tenta algo que elas desaconselham.
+### Superfícies e formas
 
-### 2.4 Revisão
+| Elemento | Especificação |
+|---|---|
+| Fundo de trabalho | `#F4F5F6`, sem gradiente |
+| Cabeçalho | branco, 68 px, filete inferior de 1 px em `#D3B56E` |
+| Painéis e cartões | branco, borda 1 px `#DFE4EA`, raio 12 px (`--class-raio`), preenchimento de 20 a 24 px |
+| Campos | altura 44 px, fundo `#FBFCFD`, borda 1 px `#DFE4EA`, raio 6 px |
+| Botões | altura 44 px, raio 6 px |
+| Foco de teclado | contorno de 2 px e halo suave; valores finais a testar no protótipo |
+| Sombras | `--class-sombra` só em tooltip e modal; ausentes em áreas densas |
+| Largura máxima | 1180 px (`--class-largura`) |
+| Rodapé | fixo, 38 px, `#14213D`, filete superior de 2 px em `#D3B56E`, conforme o padrão |
 
-- Duas colunas, original e adaptado. Mudanças marcadas com símbolo e texto, não só cor.
-- Lista de alterações com `Aceitar`, `Editar` e `Rejeitar` item a item.
-- Painel `Currículo e construto`: lista o que pode alterar o objetivo de aprendizagem ou o que a questão mede.
-- Campos opcionais: vínculo ao plano do aluno (PAEE ou PEI) e data de revisão (N-002).
-- Ação principal, em azul-marinho: `Validar e exportar`. Nada sai sem esse ato do professor.
+O verde (`#27866D`) comunica estado de sessão ou etapa concluída, e **não** é usado nos selos de evidência, para não sugerir aprovação.
 
-### 2.5 Histórico
+## 3. Fluxo em cinco telas
 
-Registro rastreável de cada adaptação: data, material, barreiras marcadas, regras aplicadas (IDs e versão das regras), itens aceitos, editados e rejeitados, e quem validou (N-003). O histórico não guarda diagnóstico.
+### 3.1 Entrada
 
-## 3. Selo de evidência e tooltip
+Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Três etapas: 1 Material, 2 Barreiras, 3 Revisão. Ação real do cartão: `Abrir material`. Nota do cartão: "Não registre nome nem diagnóstico do aluno."
 
-Cada adaptação mostra um selo com **texto**, medidor e ícone. A cor não é a única informação.
+### 3.2 Material
 
-| Nível na regra | Rótulo no selo | Medidor |
+Importação e pré-visualização. O professor informa o tipo: texto, atividade, exercício ou prova. Se for **prova**, aparece de imediato o aviso de que mudanças podem alterar o que a questão mede e exigirão decisão explícita.
+
+### 3.3 Barreiras (tela central)
+
+Grade de duas colunas: lista de barreiras (360 px) e cartões de adaptação sugerida (flexível), com intervalo de 24 px. Abaixo de 900 px, uma coluna, com as sugestões depois da lista.
+
+- Sem campo de diagnóstico. Barreiras por caixas de seleção e campo livre.
+- Atalho opcional `Usar perfil sugerido` (autismo, TDAH, dislexia, discalculia, combináveis): abre sugestões editáveis, rotuladas "sugestão, não regra". Nunca ativa nada sozinho.
+- Cada cartão de adaptação: título, o que muda, selo de evidência, chave `Aplicar` e `Ver fonte`.
+- Seção recolhida e desligada por padrão: `Opções sem evidência direta` (R-005, R-011, R-013).
+- Regras do tipo "não aplicar" (R-001, R-006) viram avisos, não cartões.
+
+### 3.4 Revisão
+
+Duas colunas iguais, original e adaptado, com intervalo de 16 px. Sem terceira coluna fixa: a lista de alterações fica abaixo ou em gaveta.
+
+| Marca de diferença | Símbolo | Tratamento |
 |---|---|---|
-| forte | Evidência forte | três pontos cheios |
-| moderado | Evidência moderada | dois pontos cheios |
-| preliminar | Evidência preliminar | um ponto cheio |
-| pratica_normativa | Norma ou diretriz | ícone de documento |
-| lacuna | Sem evidência direta | três pontos vazios |
-| sem_respaldo | Sem respaldo: não recomendado | ícone de proibição |
+| Adicionado | `+` antes do item | fundo `#E4F1ED` |
+| Removido | `−` antes do item | texto tachado em `#4A5263` |
+| Reescrito | `~` antes do item | borda esquerda de 3 px em `#D3B56E` |
 
-Um segundo rótulo, sempre visível, informa a aplicabilidade: **"Evidência direta"** ou **"Evidência indireta (outra população ou prática)"**. Nunca mostrar "baseado em evidência" sem esse segundo rótulo.
+Cada item tem `Aceitar`, `Editar` e `Rejeitar`. Painel `Currículo e construto` lista o que pode alterar o objetivo ou o que a questão mede. Campos opcionais: vínculo ao plano (PAEE ou PEI) e data de revisão (N-002). Ação principal, em marinho: `Validar e exportar`.
 
-### Conteúdo do tooltip
+### 3.5 Histórico
 
-1. ID e título da regra, por exemplo R-008.
-2. Resumo em uma ou duas frases.
+Data, material, barreiras marcadas, regras aplicadas (IDs e versão), itens aceitos, editados e rejeitados, e quem validou (N-003). Não guarda diagnóstico.
+
+## 4. Selo de evidência e tooltip
+
+O selo tem texto, medidor e ícone. Altura de 24 px, raio de 6 px, texto Inter 600 de 12 px em `#14213D`, borda de 1 px.
+
+| Nível na regra | Rótulo | Medidor e borda |
+|---|---|---|
+| forte | Evidência forte | três pontos cheios, borda marinho contínua |
+| moderado | Evidência moderada | dois pontos cheios, borda marinho contínua |
+| preliminar | Evidência preliminar | um ponto cheio, borda marinho contínua |
+| pratica_normativa | Norma ou diretriz | ícone de documento, borda marinho contínua |
+| lacuna | Sem evidência direta | três pontos vazios, borda `#4A5263` tracejada |
+| sem_respaldo | Sem respaldo: não recomendado | ícone de proibição, borda e texto em `#BF4C34` |
+
+Um segundo rótulo, sempre visível, informa a aplicabilidade: "Evidência direta" ou "Evidência indireta (outra população ou prática)". Nunca mostrar "baseado em evidência" sem esse rótulo.
+
+### Tooltip
+
+Fundo branco, borda 1 px `#DFE4EA`, raio 8 px, `--class-sombra`, largura máxima de 360 px, preenchimento de 16 px.
+
+1. ID (DM Mono 11 px) e título da regra (Inter 600, 13 px).
+2. Resumo de uma ou duas frases (Inter 12 px, `#27384C`).
 3. Fontes: autor, ano e link (DOI ou PubMed).
-4. Limites, vindos do campo `limitacoes` da regra.
+4. Limites, do campo `limitacoes` da regra (Inter 12 px, `#4A5263`).
 5. Última revisão.
-6. Rodapé fixo: "A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada."
-7. Link `Ver ficha completa`, para o resumo da fonte no repositório.
+6. Rodapé fixo, separado por filete de 1 px: "A evidência vale para a prática de ensino. A aplicação por IA ainda não foi avaliada."
+7. Link `Ver ficha completa`.
 
-### Acessibilidade do tooltip
+Abre por foco, Enter ou toque (não só por mouse), fecha com Esc, tem papel e nome acessíveis e alvo mínimo de 44 × 44 px.
 
-Não abrir só ao passar o mouse. Abre com foco do teclado, Enter ou toque, fecha com Esc, mantém o foco e tem papel e nome acessíveis. Alvo de toque de no mínimo 44 × 44 px.
+## 5. Divergências entre os documentos e contrastes medidos
 
-## 4. Avisos e travas
+A referência do ClassAuthor avisa para não usar 9 a 10 px em conteúdo essencial. Por isso, **toda informação de evidência (limites, aplicabilidade, fontes) usa 12 px ou mais e `#4A5263`**.
 
-- **Prova:** toda mudança que possa alterar o construto exige decisão explícita, com o selo "Pode alterar o que a questão mede".
+| Ponto | Documentos | Decisão provisória |
+|---|---|---|
+| Marinho | `#14213D` (tokens e padrão) contra `#162A43` (referência) | usar `tokens.css` |
+| Verde de estado | `#27866D` (tokens) contra `#347866` (referência) | usar `tokens.css` |
+| Raio de painéis | 5 a 8 px (padrão 9), 12 px (token), 13 a 16 px (referência) | painéis 12 px, campos e botões 6 px |
+| Texto pequeno | 9 a 10 px (padrão 3.3) contra aviso da referência | mínimo de 12 px em evidência |
+
+Contraste calculado (WCAG, texto sobre branco / sobre `#F4F5F6`):
+
+| Cor | Uso previsto no padrão | Branco | Canvas | AA para texto pequeno (4,5) |
+|---|---|---:|---:|---|
+| `#4A5263` texto-2 | texto secundário | 7,84 | 7,18 | passa |
+| `#27384C` texto-ui | texto funcional | 11,96 | 10,95 | passa |
+| `#BF4C34` coral de texto | sufixo da marca, alertas | 4,89 | 4,48 | passa no branco; no canvas fica no limite |
+| `#27866D` sucesso | estado | 4,45 | 4,08 | não passa por pouco |
+| `#9B793E` dourado do eyebrow | rótulo de 11 px | 4,04 | 3,70 | não passa |
+| `#7E8998` texto-suave | ajuda e subtítulos | 3,55 | 3,25 | não passa |
+| `#E76F51` coral de ação | destaque e navegação | 3,09 | 2,83 | só serve a elementos gráficos e texto grande |
+
+Consequências para o ClassTilpass: não usar `#7E8998` nem `#E76F51` para texto essencial; indicar estado com ponto colorido mais texto em `#27384C`; o subtítulo da assinatura e o eyebrow seguem o padrão por enquanto, e **propomos à norma central** escurecer essas duas cores e registrar o ajuste como exceção ou nova versão. O padrão exige WCAG AA, então isso precisa de decisão sua.
+
+## 6. Avisos e travas
+
+- **Prova:** mudança que possa alterar o construto exige decisão explícita, com o selo "Pode alterar o que a questão mede".
 - **Currículo:** reescrita por nível de leitura (R-013) fica em `Opções sem evidência direta`, desligada por padrão, com alerta de que pode rebaixar o currículo.
-- **Interesses (R-012):** rótulo do campo "Interesses indicados pelo aluno e validados por você". Nada é guardado de forma persistente por padrão. A troca de exemplos aparece na revisão para conferência de conceito, dados e dificuldade.
+- **Interesses (R-012):** campo "Interesses indicados pelo aluno e validados por você", sem guarda persistente por padrão. A troca de exemplos aparece na revisão para conferir conceito, dados e dificuldade.
 - **Fontes para dislexia e filtros de cor (R-006):** se o professor escolher uma fonte, o sistema aceita como preferência pessoal, sem selo de benefício.
-- **Avisos de intervenção (R-007, R-010):** faixa discreta, não bloqueante, dizendo que adaptar o acesso não substitui a intervenção específica.
-- **Privacidade:** nenhum campo de diagnóstico, laudo ou nome completo. Identificação do aluno por apelido local ou nenhuma.
-- **Professor decide:** nenhuma adaptação é aplicada ou exportada sem a ação do professor.
+- **Avisos de intervenção (R-007, R-010):** faixa discreta, não bloqueante.
+- **Privacidade:** sem campo de diagnóstico, laudo ou nome completo. Aluno por apelido local ou nenhum.
+- **Professor decide:** nada é aplicado ou exportado sem ação do professor.
 
-## 5. Superfícies, tokens e acessibilidade
+## 7. Acessibilidade e responsividade
 
-- Canvas `#F4F5F6`, painéis brancos, campos `#FBFCFD`, bordas `#DFE4EA`, raios de 5 a 8 px, sombras discretas ou ausentes.
-- Tipografia: Inter para a interface, Georgia para títulos editoriais, DM Mono para rótulos curtos e IDs de regra.
-- Nenhum token novo por enquanto. O selo de evidência usa marinho, texto suave, coral e amarelo existentes, mais símbolos e texto. Se for preciso um token novo, registrar finalidade na norma central.
-- WCAG AA, foco visível, estados sem depender só de cor, `prefers-reduced-motion`, zoom sem perda, sem rodapé na impressão.
-- Abaixo de 900 px, a tela de barreiras passa a uma coluna e as sugestões ficam abaixo da lista de barreiras.
+Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depender só de cor, `prefers-reduced-motion`, zoom sem perda, alvos de 44 × 44 px no celular, sem rodapé na impressão. Abaixo de 900 px, uma coluna; abaixo de 620 px, margens de 12 px.
 
-## 6. Pendências
+## 8. Pendências
 
-- Receber ícones e logotipos do repositório de marcas.
-- Ler `aula-schema.js` e as exportações do ClassAuthor para definir o formato de entrada.
-- Ler `tokens.css`, `class-shell.css` e `exemplo-shell.html` antes de montar um protótipo HTML estático.
-- Testar o fluxo com professores reais no piloto, incluindo a compreensão dos selos.
-- Revisar o texto dos selos e tooltips com especialistas em educação inclusiva.
+- Completar a entrega de ícones (`favicon.ico`, PNG 16 e 32, `apple-touch-icon`, `maskable`).
+- Ler `class-shell.css` e `exemplo-shell.html` e montar um protótipo HTML estático com os três selos principais e o tooltip.
+- Decidir sobre os contrastes da seção 5.
+- Ler o esquema de aula e as exportações do ClassAuthor para definir o formato de entrada (tarefa técnica separada do desenho visual).
+- Testar selos e tooltips com professores e revisar o texto com especialistas em educação inclusiva.
