@@ -1,5 +1,5 @@
 {
-  "versao_modelo": "0.1",
+  "versao_modelo": "0.2",
   "id": "exemplo-atividade-fracoes",
   "origem": {
     "tipo": "pdf",
@@ -38,6 +38,25 @@
           "ordem": 3,
           "leitura": "texto_nativo",
           "editavel": true,
+          "numero": "1",
+          "pontos": 1.0,
+          "texto": "Questão 1 (1,0)",
+          "origem": {
+            "caixa": [
+              40,
+              280,
+              500,
+              20
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "tipo": "paragrafo",
+          "ordem": 4,
+          "leitura": "texto_nativo",
+          "editavel": true,
+          "pai": "b3",
           "texto": "Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão. Que fração da barra inteira o irmão recebeu?",
           "origem": {
             "caixa": [
@@ -49,9 +68,17 @@
           }
         },
         {
-          "id": "b4",
+          "id": "b5",
+          "tipo": "linha_resposta",
+          "ordem": 5,
+          "leitura": "texto_nativo",
+          "editavel": false,
+          "pai": "b3"
+        },
+        {
+          "id": "b6",
           "tipo": "formula",
-          "ordem": 4,
+          "ordem": 6,
           "leitura": "texto_nativo",
           "editavel": false,
           "texto": "3/4 × 1/3"
@@ -62,7 +89,7 @@
   "mudancas": [
     {
       "id": "m1",
-      "bloco_id": "b3",
+      "bloco_id": "b4",
       "operacao": "reescrever",
       "antes": "Lia tinha 3/4 de uma barra de chocolate e deu 1/3 dessa quantidade ao irmão.",
       "depois": "Passo 1. Lia tinha 3/4 de uma pizza. Passo 2. Ela deu 1/3 dessa quantidade ao irmão.",
@@ -74,7 +101,7 @@
     },
     {
       "id": "m2",
-      "bloco_id": "b3",
+      "bloco_id": "b4",
       "operacao": "adicionar",
       "depois": "Antes de calcular, desenhe a pizza e pinte 3/4.",
       "regra_id": "R-002",

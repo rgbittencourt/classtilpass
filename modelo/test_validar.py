@@ -1,4 +1,4 @@
-"""Testes do esquema e das conferências. Executar: python -m pytest modelo/ (ou python modelo/test_validar.py)."""
+"""Testes do esquema e das conferências. Executar: python modelo/test_validar.py"""
 import copy
 import json
 from pathlib import Path
@@ -15,12 +15,32 @@ def variante(alterar):
     return erros(m)
 
 
+def blocos(m):
+    return m["unidades"][0]["blocos"]
+
+
 def test_exemplo_valido():
     assert erros(BASE) == []
 
 
 def test_figura_nao_pode_ser_editavel():
-    assert variante(lambda m: m["unidades"][0]["blocos"][1].update(editavel=True))
+    assert variante(lambda m: blocos(m)[1].update(editavel=True))
+
+
+def test_linha_de_resposta_nao_pode_ser_editavel():
+    assert variante(lambda m: blocos(m)[4].update(editavel=True))
+
+
+def test_questao_exige_numero():
+    assert variante(lambda m: blocos(m)[2].pop("numero"))
+
+
+def test_pai_inexistente():
+    assert variante(lambda m: blocos(m)[3].update(pai="b99"))
+
+
+def test_pai_que_nao_e_questao():
+    assert variante(lambda m: blocos(m)[3].update(pai="b1"))
 
 
 def test_campo_de_diagnostico_e_recusado():
@@ -32,7 +52,7 @@ def test_mudanca_em_bloco_inexistente():
 
 
 def test_mudanca_em_bloco_nao_editavel():
-    assert variante(lambda m: m["mudancas"][1].update(bloco_id="b4"))
+    assert variante(lambda m: m["mudancas"][1].update(bloco_id="b6"))
 
 
 def test_decisao_sem_validador():
@@ -40,7 +60,7 @@ def test_decisao_sem_validador():
 
 
 def test_ocr_exige_confianca():
-    assert variante(lambda m: m["unidades"][0]["blocos"][0].update(leitura="ocr"))
+    assert variante(lambda m: blocos(m)[0].update(leitura="ocr"))
 
 
 def test_regra_com_id_invalido():
@@ -48,9 +68,7 @@ def test_regra_com_id_invalido():
 
 
 def test_bloco_repetido():
-    def dup(m):
-        m["unidades"][0]["blocos"].append(copy.deepcopy(m["unidades"][0]["blocos"][0]))
-    assert variante(dup)
+    assert variante(lambda m: blocos(m).append(copy.deepcopy(blocos(m)[0])))
 
 
 def test_origem_classauthor_recusada():

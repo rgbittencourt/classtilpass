@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "classtilpass/modelo/material.schema.json",
-  "title": "Material do ClassTilpass (modelo interno neutro, rascunho 0.1)",
+  "title": "Material do ClassTilpass (modelo interno neutro, rascunho 0.2)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,7 @@
   ],
   "properties": {
     "versao_modelo": {
-      "const": "0.1"
+      "const": "0.2"
     },
     "id": {
       "type": "string",
@@ -137,7 +137,10 @@
             "titulo",
             "paragrafo",
             "questao",
+            "subitem",
+            "opcao",
             "alternativa",
+            "linha_resposta",
             "figura",
             "formula",
             "tabela",
@@ -150,6 +153,16 @@
           "minimum": 1
         },
         "texto": {
+          "type": "string"
+        },
+        "numero": {
+          "type": "string"
+        },
+        "pontos": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pai": {
           "type": "string"
         },
         "leitura": {
@@ -191,7 +204,8 @@
               "tipo": {
                 "enum": [
                   "figura",
-                  "formula"
+                  "formula",
+                  "linha_resposta"
                 ]
               }
             },
@@ -205,6 +219,23 @@
                 "const": false
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "const": "questao"
+              }
+            },
+            "required": [
+              "tipo"
+            ]
+          },
+          "then": {
+            "required": [
+              "numero"
+            ]
           }
         },
         {

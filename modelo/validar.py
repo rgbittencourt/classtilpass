@@ -12,6 +12,10 @@ from jsonschema import Draft202012Validator
 AQUI = Path(__file__).parent
 
 
+def _repetidos(ids):
+    return sorted({i for i in ids if ids.count(i) > 1})
+
+
 def erros(material: dict) -> list[str]:
     esquema = json.loads((AQUI / "material.schema.json").read_text(encoding="utf-8"))
     achados = [
@@ -20,16 +24,20 @@ def erros(material: dict) -> list[str]:
     ]
     if achados:
         return achados
-    ids_blocos = [b["id"] for u in material["unidades"] for b in u["blocos"]]
-    for repetido in sorted({i for i in ids_blocos if ids_blocos.count(i) > 1}):
-        achados.append(f"id de bloco repetido: {repetido}")
-    ids_unidades = [u["id"] for u in material["unidades"]]
-    for repetido in sorted({i for i in ids_unidades if ids_unidades.count(i) > 1}):
-        achados.append(f"id de unidade repetido: {repetido}")
-    ids_mud = [m["id"] for m in material.get("mudancas", [])]
-    for repetido in sorted({i for i in ids_mud if ids_mud.count(i) > 1}):
-        achados.append(f"id de mudança repetido: {repetido}")
-    por_id = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
+    blocos = [b for u in material["unidades"] for b in u["blocos"]]
+    for rotulo, ids in (("bloco", [b["id"] for b in blocos]),
+                        ("unidade", [u["id"] for u in material["unidades"]]),
+                        ("mudança", [m["id"] for m in material.get("mudancas", [])])):
+        for repetido in _repetidos(ids):
+            achados.append(f"id de {rotulo} repetido: {repetido}")
+    por_id = {b["id"]: b for b in blocos}
+    for b in blocos:
+        pai = b.get("pai")
+        if pai is not None:
+            if pai not in por_id:
+                achados.append(f"bloco {b['id']} aponta para pai inexistente: {pai}")
+            elif por_id[pai]["tipo"] != "questao":
+                achados.append(f"bloco {b['id']} tem pai que não é questão: {pai}")
     for m in material.get("mudancas", []):
         bloco = por_id.get(m["bloco_id"])
         if bloco is None:
