@@ -1,7 +1,8 @@
-# Base teórica das adaptações. Rascunho 0.1, 2026-12-05.
+# Base teórica das adaptações. Rascunho 0.2, 2026-12-06.
 # Teoria explica por que uma adaptação poderia funcionar. Não prova que funciona.
 # O campo "relacao" de cada regra é interpretação do projeto, não afirmação dos autores da teoria.
 # tipo_relacao: efeito_da_teoria | inferencia_do_projeto | marco_conceitual
+# Conferido por ferramentas/validar_dados.py.
 
 teorias:
   - id: T-001
@@ -95,37 +96,41 @@ lacunas_teoricas:
     nota: Autoverificação e autogerenciamento. Base teórica ainda não levantada.
   - regra: R-008
     nota: Representação visual em matemática. Base teórica ainda não levantada.
-  - regra: R-005, R-011, R-013
-    nota: Regras de lacuna de evidência; a base teórica não foi levantada.
+  - regra: R-005
+    nota: Regra de lacuna de evidência; a base teórica não foi levantada.
+  - regra: R-011
+    nota: Regra de lacuna de evidência; a base teórica não foi levantada.
+  - regra: R-013
+    nota: Regra de lacuna de evidência; a base teórica não foi levantada.
 
 fontes_teoricas:
   sweller2011:
-    ref: Sweller, J., Ayres, P., & Kalyuga, S. (2011). Cognitive Load Theory. Springer.
+    ref: "Sweller, J., Ayres, P., & Kalyuga, S. (2011). Cognitive Load Theory. Springer."
     doi: 10.1007/978-1-4419-8126-4
   sweller2019:
-    ref: Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design, 20 years later. Educational Psychology Review, 31(2), 261-292.
+    ref: "Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design, 20 years later. Educational Psychology Review, 31(2), 261-292."
     doi: 10.1007/s10648-019-09465-5
-    nota: Referência obtida por citação em fonte secundária; conferir.
+    nota: "Referência obtida por citação em fonte secundária; conferir."
   sweller1985:
-    ref: Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. Cognition and Instruction, 2(1), 59-89.
+    ref: "Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. Cognition and Instruction, 2(1), 59-89."
     doi: 10.1207/s1532690xci0201_3
-    nota: Referência obtida por citação em fonte secundária; conferir.
+    nota: "Referência obtida por citação em fonte secundária; conferir."
   cese2017:
-    ref: NSW Centre for Education Statistics and Evaluation (2017). Cognitive load theory in practice: examples for the classroom.
+    ref: "NSW Centre for Education Statistics and Evaluation (2017). Cognitive load theory in practice: examples for the classroom."
     url: https://education.nsw.gov.au/content/dam/main-education/about-us/educational-data/cese/2017-cognitive-load-theory-practice-guide.pdf
-    nota: Guia prático de política educacional; fonte secundária.
+    nota: "Guia prático de política educacional; fonte secundária."
   hidi2006:
-    ref: Hidi, S., & Renninger, K. A. (2006). The four-phase model of interest development. Educational Psychologist, 41(2), 111-127.
+    ref: "Hidi, S., & Renninger, K. A. (2006). The four-phase model of interest development. Educational Psychologist, 41(2), 111-127."
     doi: 10.1207/s15326985ep4102_4
   renninger2026:
-    ref: The four-phase model of interest development: addressing individual differences. 2026.
+    ref: "The four-phase model of interest development: addressing individual differences. 2026."
     url: https://www.sciencedirect.com/science/article/abs/pii/S1041608025002419
-    nota: Autores e periódico a confirmar. Só o resumo foi lido.
+    nota: "Autores e periódico a confirmar. Só o resumo foi lido."
   udl2023:
-    ref: Revisão sistemática e meta-análise sobre a eficácia do UDL (13 estudos, 2015 a 2021). 2023.
+    ref: "Revisão sistemática e meta-análise sobre a eficácia do UDL (13 estudos, 2015 a 2021). 2023."
     doi: 10.1080/2331186X.2023.2218191
-    nota: Autores e periódico a confirmar. Só o resumo foi lido.
+    nota: "Autores e periódico a confirmar. Só o resumo foi lido."
   udl2026:
-    ref: Universal Design for Learning in STEM, revisão sistemática narrativa. 2026.
+    ref: "Universal Design for Learning in STEM, revisão sistemática narrativa. 2026."
     url: https://www.mdpi.com/2073-431x/15/7/433
-    nota: Título completo e autores a confirmar. Só o resumo foi lido.
+    nota: "Título completo e autores a confirmar. Só o resumo foi lido."
