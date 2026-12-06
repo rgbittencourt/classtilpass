@@ -1,14 +1,20 @@
 """Lê um PDF com texto selecionável e produz um material no modelo interno (ver material.schema.json).
 
-Uso: python modelo/leitor_pdf.py arquivo.pdf --tipo prova --nivel fundamental --objetivo "..." [--saida material.json]
+Uso: python modelo/leitor_pdf.py arquivo.pdf --tipo aula --nivel superior --objetivo "..." [--saida material.json]
 Requer: pip install pdfplumber jsonschema
 
-Limites conhecidos: não faz OCR (PDF digitalizado não é lido); fórmulas não são separadas do texto;
-colunas múltiplas não são tratadas; a ordem de leitura vem da posição vertical na página.
+Indicado para documentos (aulas, provas, listas). Para slides, use o PPTX (leitor_pptx.py): em PDF de slides
+as colunas se misturam e caixas decorativas viram "tabelas".
+
+Limites conhecidos: não faz OCR (PDF digitalizado não é lido); fórmulas são reconhecidas só por símbolos
+matemáticos na linha; colunas múltiplas não são tratadas; a ordem de leitura vem da posição vertical;
+títulos são só linhas de fonte maior que o corpo ou em negrito a partir de 14 pt.
 """
 import argparse
+import collections
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -18,9 +24,10 @@ RE_QUESTAO = re.compile(r"^Quest[ãa]o\s+(\d+)\s*\(([\d.,]+)\)")
 RE_SUBITEM = re.compile(r"^[a-z]\)\s")
 RE_OPCAO = re.compile(r"^\(\s*[A-Za-z]?\s*\)")
 RE_LINHA = re.compile(r"^_{8,}$")
+SIMBOLOS_MATEMATICOS = set("≈=⋅×÷±∑∫√≤≥≠")
 TOL_LINHA = 3
 RECUO = 15
-RECUO_TITULO = 40
+FRACAO_MAXIMA_DE_TABELA = 0.6
 
 
 def _caixa(l):
@@ -44,15 +51,25 @@ def _linhas(palavras):
             "texto": " ".join(w["text"] for w in g),
             "x0": min(w["x0"] for w in g), "x1": max(w["x1"] for w in g),
             "top": min(w["top"] for w in g), "bottom": max(w["bottom"] for w in g),
-            "size": max(w["size"] for w in g),
+            "size": statistics.median(w["size"] for w in g),
             "negrito": any("bold" in w["fontname"].lower() for w in g),
         })
     return linhas
 
 
+def _parece_formula(t):
+    palavras = t.split()
+    if len(t) > 90 or len(palavras) > 14 or "http" in t or not any(c in SIMBOLOS_MATEMATICOS for c in t):
+        return False
+    longas = sum(1 for p in palavras if sum(c.isalpha() for c in p) >= 4)
+    return longas / len(palavras) < 0.25
+
+
 def _itens_da_pagina(pg):
     itens = []
-    tabelas = pg.find_tables()
+    area = pg.width * pg.height
+    tabelas = [t for t in pg.find_tables()
+               if (t.bbox[2] - t.bbox[0]) * (t.bbox[3] - t.bbox[1]) < FRACAO_MAXIMA_DE_TABELA * area]
     caixas = [t.bbox for t in tabelas]
 
     def dentro(w):
@@ -67,8 +84,11 @@ def _itens_da_pagina(pg):
                       "caixa": [round(im[k], 1) for k in ("x0", "top", "x1", "bottom")]})
     palavras = [w for w in pg.extract_words(extra_attrs=["size", "fontname"]) if not dentro(w)]
     linhas = _linhas(palavras)
-    base = min((l["x0"] for l in linhas), default=0)
+    base = collections.Counter(round(l["x0"]) for l in linhas).most_common(1)[0][0] if linhas else 0
+    corpo = collections.Counter(round(l["size"], 1) for l in linhas).most_common(1)[0][0] if linhas else 0
     par = None
+    x_ant = None
+    ult_titulo = None
 
     def fecha():
         nonlocal par
@@ -80,7 +100,9 @@ def _itens_da_pagina(pg):
 
     for l in linhas:
         t = l["texto"].strip()
+        ant = l["x0"] if x_ant is None else x_ant
         m = RE_QUESTAO.match(t)
+        eh_titulo = (l["negrito"] and l["size"] >= 14) or l["size"] >= corpo * 1.15
         if m:
             fecha()
             itens.append({"top": l["top"], "tipo": "questao", "texto": t, "editavel": True, "caixa": _caixa(l),
@@ -94,10 +116,22 @@ def _itens_da_pagina(pg):
         elif RE_OPCAO.match(t):
             fecha()
             itens.append({"top": l["top"], "tipo": "opcao", "texto": t, "editavel": True, "caixa": _caixa(l)})
-        elif (l["negrito"] and l["size"] >= 14) or (l["x0"] > base + RECUO_TITULO and len(t) < 60 and not t.endswith((".", ":", "!", "?"))):
+        elif _parece_formula(t):
             fecha()
-            itens.append({"top": l["top"], "tipo": "titulo", "texto": t, "editavel": True, "caixa": _caixa(l)})
-        elif par is None or l["x0"] > base + RECUO or (l["top"] - par["ultimo"]) > l["size"] * 2.0:
+            itens.append({"top": l["top"], "tipo": "formula", "texto": t, "editavel": False, "caixa": _caixa(l)})
+        elif eh_titulo:
+            fecha()
+            if (ult_titulo is not None and itens and itens[-1] is ult_titulo and abs(ult_titulo["_size"] - l["size"]) < 0.5
+                    and l["top"] - ult_titulo["_bottom"] < l["size"] * 0.8):
+                ult_titulo["texto"] += " " + t
+                ult_titulo["_bottom"] = l["bottom"]
+                ult_titulo["caixa"][2] = max(ult_titulo["caixa"][2], round(l["x1"], 1))
+                ult_titulo["caixa"][3] = round(l["bottom"], 1)
+            else:
+                ult_titulo = {"top": l["top"], "tipo": "titulo", "texto": t, "editavel": True, "caixa": _caixa(l),
+                              "_size": l["size"], "_bottom": l["bottom"]}
+                itens.append(ult_titulo)
+        elif par is None or l["x0"] > ant + RECUO or (l["top"] - par["ultimo"]) > l["size"] * 1.8:
             fecha()
             par = {"top": l["top"], "tipo": "paragrafo", "texto": t, "editavel": True, "ultimo": l["top"],
                    "x0": l["x0"], "x1": l["x1"], "bottom": l["bottom"]}
@@ -106,7 +140,11 @@ def _itens_da_pagina(pg):
             par["ultimo"] = l["top"]
             par["x1"] = max(par["x1"], l["x1"])
             par["bottom"] = l["bottom"]
+        x_ant = l["x0"]
     fecha()
+    for i in itens:
+        i.pop("_size", None)
+        i.pop("_bottom", None)
     itens.sort(key=lambda i: i["top"])
     return itens, base
 
@@ -137,7 +175,8 @@ def ler_pdf(caminho, tipo, nivel_ensino, objetivo, disciplina=None, ano_ou_perio
                 blocos.append(b)
             unidades.append({"id": f"u{num}", "tipo": "pagina", "numero": num, "blocos": blocos})
         paginas = len(pdf.pages)
-    material = {"versao_modelo": "0.2", "id": Path(caminho).stem, "origem": {"tipo": "pdf", "nome_arquivo": Path(caminho).name, "paginas": paginas},
+    material = {"versao_modelo": "0.2", "id": Path(caminho).stem,
+                "origem": {"tipo": "pdf", "nome_arquivo": Path(caminho).name, "paginas": paginas},
                 "tipo": tipo, "nivel_ensino": nivel_ensino, "objetivo_aprendizagem": objetivo, "unidades": unidades}
     if disciplina:
         material["disciplina"] = disciplina
