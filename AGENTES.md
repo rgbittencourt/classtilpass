@@ -34,7 +34,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 |---|---|
 | `prototipo/` | Maquete de referência visual sincronizada com a versão 0.8.0; o fluxo funcional usa `templates/` e `prototipo/assets/app.css`. Inspeção em 390 px ainda pendente |
 | `data/rules.yaml` | 13 regras em rascunho. O validador e o motor recusam identificadores de regra inexistentes |
-| `data/teorias.yaml` | 3 teorias (T-001 a T-003). R-002, R-004 e R-008 constam como lacuna teórica; a base está agora em `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` e precisa migrar (M1) |
+| `data/teorias.yaml` | 5 teorias e marcos (T-001 a T-005). R-002, R-004 e R-008 estão ligados à aprendizagem multimídia ou à autorregulação, sempre com relação indireta explicitada |
 | `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
 | `modelo/material.schema.json` | Consistente com as quatro origens aprovadas e com os metadados usados por leitores, motor e geradores |
 | `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Leitores iniciais com testes sintéticos e testes manuais anteriores documentados |
@@ -49,7 +49,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M0. Consertar a consistência do modelo.** Atualizar `material.schema.json`: origens `pdf`, `html`, `pptx` e `docx`; tipos de bloco `rodape` (não editável) e `nota`; mudança com `justificativa` (texto) e `alertas` (lista de textos); `regra_id` com padrão `^[RA]-[0-9]{3}$` (famílias R e A); `origem.forma_id` opcional no bloco (identificador da forma no PPTX). Atualizar o leitor de PDF para a versão descrita no `modelo/README.md` (ignorar retângulo maior que 60% da página como tabela; margem pela moda das posições; título só por fonte maior ou negrito a partir de 14 pt, juntando linhas de título; fórmula por símbolos matemáticos). Construir leitores de HTML e DOCX que conservem identificadores estruturais. Testes alvo: validador, leitor de PDF e leitor de PPTX com arquivos sintéticos gerados na hora; depois leitores de HTML e DOCX.
 
-**M1. Base teórica nos dados.** Migrar T-004 (aprendizagem multimídia) e T-005 (autorregulação) de `BASE-TEORICA-POR-ADAPTACAO.md` para `data/teorias.yaml` e as fontes novas para `docs/evidence/sources.bib`; tirar R-002, R-004 e R-008 de `lacunas_teoricas` e ligá-las às teorias; rodar `ferramentas/validar_dados.py`. Corrigir a contagem de efeito de R-008 (ver ficha da regra).
+**M1. Base teórica nos dados — concluído na versão 0.16.0.** T-004 (aprendizagem multimídia) e T-005 (autorregulação) foram migradas para `data/teorias.yaml`, com referências e limites de leitura registrados. R-002, R-004 e R-008 deixaram as lacunas teóricas e foram ligadas por relações explicitamente indiretas. R-008 passou a registrar o efeito 0,54 do subconjunto pertinente de 7 estudos, sem confundi-lo com o conjunto mais amplo de 12 estudos. O validador e o teste de regressão confirmam a consistência.
 
 **M2. Geradores de DOCX e HTML.** Primeira versão implementada com auditoria e testes sintéticos. Próximo critério de aceite: testar em arquivos reais, comparar renderização e confirmar que somente mudanças aceitas ou editadas entram.
 

@@ -150,10 +150,11 @@
   limitacoes: >
     A meta-análise trata de alunos com dificuldades de aprendizagem em
     matemática, não discalculia especificamente. O efeito médio das
-    representações visuais é moderado (g = 0,47; 12 estudos) e foi maior
-    quando o aluno foi ensinado a escolher a representação. O diagrama no
+    representações visuais é moderado. No subconjunto em que o professor usou
+    a representação e depois exigiu seu uso pelo aluno em problemas de texto,
+    o efeito médio foi 0,54 (7 estudos; amplitude 0,11 a 1,39). O diagrama no
     papel é só parte dessa prática de ensino. A meta-análise é de 2009.
-  ultima_revisao: 2026-12-05
+  ultima_revisao: 2026-12-07
 
 - id: R-009
   status: rascunho

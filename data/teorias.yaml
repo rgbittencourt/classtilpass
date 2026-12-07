@@ -89,13 +89,68 @@ teorias:
           Orienta o desenho do ClassTilpass (partir de barreiras, oferecer opções), mas
           não sustenta nenhuma regra específica.
 
+  - id: T-004
+    nome: Teoria cognitiva da aprendizagem multimídia
+    tipo: teoria
+    autores: Richard E. Mayer
+    ideia: >
+      Palavras combinadas com representações gráficas relevantes podem favorecer a
+      construção de conexões entre representações verbais e visuais. Elementos
+      decorativos ou redundantes podem aumentar a carga sem contribuir para aprender.
+    fontes: [mayer2009principles, mayer2017multimedia, noe2017mayer]
+    leitura_feita: parcial (resumo do autor, resumo do artigo e metanálise; obras completas não lidas)
+    corroboracao: >
+      O resumo do autor relata mediana d = 1,35 em 13 comparações com teste de
+      transferência. Uma metanálise da pesquisa de Mayer encontrou efeito geral g = 0,37,
+      com efeitos entre os princípios de multimídia, coerência e autoexplicação.
+    criticas_e_limites: >
+      Parte relevante dos estudos vem do grupo do próprio autor. A teoria não sustenta
+      inserir imagens decorativas, gerar figuras automaticamente nem presumir o mesmo
+      efeito para estudantes com qualquer condição. O benefício tende a ser menor para
+      quem já domina o conteúdo.
+    regras:
+      - id: R-002
+        tipo_relacao: inferencia_do_projeto
+        relacao: >
+          Organizar visualmente uma sequência ou relacionar palavras a um gráfico
+          relevante pode reduzir a dependência de instrução exclusivamente textual.
+          A regra continua apoiada empiricamente pela prática de apoios visuais do NCAEP;
+          a primeira versão apenas descreve o apoio, sem gerar imagem.
+      - id: R-008
+        tipo_relacao: inferencia_do_projeto
+        relacao: >
+          Relacionar o enunciado verbal a uma representação matemática relevante é
+          compatível com o princípio multimídia. A sustentação empírica principal da
+          regra continua sendo a metanálise de instrução matemática de Gersten et al.
+          (2009), não a teoria isoladamente.
+
+  - id: T-005
+    nome: Autorregulação e automonitoramento da aprendizagem
+    tipo: marco_conceitual
+    autores: Reid, Trout e Schartz (2005); sínteses posteriores
+    ideia: >
+      O aprendiz define ou reconhece metas, observa o próprio desempenho, registra o
+      progresso e usa essa informação para ajustar sua ação. Esses comportamentos
+      precisam ser ensinados e acompanhados; um marcador isolado não constitui a prática.
+    fontes: [reid2005selfregulation, smith2022selfmanagement, zheng2023srl]
+    leitura_feita: parcial (resumos e trechos; revisões completas não lidas)
+    corroboracao: >
+      Revisões relatam efeitos positivos de intervenções de autorregulação sobre
+      comportamento e desempenho acadêmico. Em ambientes online e mistos, uma síntese
+      registrou efeito moderado agregado de 0,69 em diferentes níveis de ensino.
+    criticas_e_limites: >
+      As intervenções reúnem treino, acompanhamento e feedback, não apenas caixas de
+      verificação. Grande parte da evidência escolar é de caso único e não trata de TDAH
+      especificamente. A aplicação automática por IA não foi avaliada.
+    regras:
+      - id: R-004
+        tipo_relacao: inferencia_do_projeto
+        relacao: >
+          Um ponto de autoverificação pode funcionar como apoio de registro dentro de uma
+          prática ensinada pelo professor. Não substitui o treino de autogerenciamento e
+          não deve ser apresentado como intervenção completa.
+
 lacunas_teoricas:
-  - regra: R-002
-    nota: Apoios visuais. Base teórica ainda não levantada.
-  - regra: R-004
-    nota: Autoverificação e autogerenciamento. Base teórica ainda não levantada.
-  - regra: R-008
-    nota: Representação visual em matemática. Base teórica ainda não levantada.
   - regra: R-005
     nota: Regra de lacuna de evidência; a base teórica não foi levantada.
   - regra: R-011
@@ -134,3 +189,26 @@ fontes_teoricas:
     ref: "Universal Design for Learning in STEM, revisão sistemática narrativa. 2026."
     url: https://www.mdpi.com/2073-431x/15/7/433
     nota: "Título completo e autores a confirmar. Só o resumo foi lido."
+  mayer2009principles:
+    ref: "Mayer, R. E. Research-based principles for designing multimedia instruction. Síntese do autor."
+    url: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    nota: "Síntese lida parcialmente; verificar a publicação original de cada experimento."
+  mayer2017multimedia:
+    ref: "Mayer, R. E. (2017). Using multimedia for e-learning. Journal of Computer Assisted Learning, 33(5), 403-423."
+    doi: 10.1111/jcal.12197
+    nota: "Somente resumo e trechos foram lidos."
+  noe2017mayer:
+    ref: "Noetel et al. Meta-analysis of Richard Mayer's multimedia learning research."
+    url: https://experts.illinois.edu/en/publications/a-meta-analysis-of-richard-mayers-multimedia-learning-research-se/
+    nota: "Registro e resumo lidos; dados bibliográficos completos ainda precisam ser conferidos."
+  reid2005selfregulation:
+    ref: "Reid, R., Trout, A. L., & Schartz, M. (2005). Self-regulation interventions for children with attention deficit/hyperactivity disorder. Exceptional Children, 71(4), 361-377."
+    nota: "Referência recuperada por síntese posterior; artigo completo não lido."
+  smith2022selfmanagement:
+    ref: "Smith, T. E., Thompson, A. M., & Maynard, B. R. (2022). Self-management interventions for reducing challenging behaviors among school-age students: A systematic review."
+    doi: 10.1002/cl2.1223
+    nota: "Trechos e resumo lidos."
+  zheng2023srl:
+    ref: "Meta-analysis of self-regulated learning interventions in online and blended environments."
+    url: https://www.tandfonline.com/doi/full/10.1080/0144929X.2022.2151935
+    nota: "Somente resumo e dados agregados foram lidos; autoria e referência completa a conferir."

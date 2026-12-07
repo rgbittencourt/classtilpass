@@ -175,7 +175,7 @@ Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depen
 - Conferir o `apple-touch-icon` de 180 px e as versões `maskable` no pacote da marca.
 - Faltam teste com leitor de tela, medição automática de contraste na página inteira e teste com professores.
 - Decidir sobre os contrastes da seção 5.
-- Levantar base teórica para R-002, R-004 e R-008 e as críticas às teorias já registradas.
+- Aprofundar a leitura integral e as críticas das fontes já estruturadas para R-002, R-004 e R-008; a ligação inicial às teorias foi concluída na versão 0.16.0.
 - Revisar o texto dos selos e painéis com especialistas em educação inclusiva.
 - Decidir onde o PDF é processado, qual serviço de IA gera as propostas e como o resultado é exportado (ver `ENTRADA-E-INTEGRACOES.md`).
 

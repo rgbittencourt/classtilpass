@@ -59,7 +59,7 @@
 ### R-008. Representação visual em matemática
 - **Fazer:** diagrama, esquema, desenho ou reta numérica ligados ao enunciado; o professor ensina a escolher e usar.
 - **Base:** [Gersten 2009](https://files.eric.ed.gov/fulltext/ED521890.pdf): 42 intervenções; visuais (12 estudos) ajudam; ganho maior quando o professor **prescreve** a representação que quando o aluno escolhe; maior em pacote de instrução; no subconjunto com uso do professor e depois obrigatório do aluno (7 estudos, problemas de texto), efeito médio 0,54 (0,11 a 1,39). [Meta-análise de 2024](https://www.sciencedirect.com/science/article/pii/S1747938X24000484): efeitos positivos e duradouros em várias idades (só resumo).
-- **Atenção:** `rules.yaml` registra g = 0,47 em 12 estudos; conferir na fonte primária e reconciliar com o 0,54 do subconjunto (M1).
+- **Dado usado na regra:** o subconjunto em que o professor usou a representação e depois exigiu seu uso pelo aluno em problemas de texto registrou efeito médio 0,54 (7 estudos; amplitude 0,11 a 1,39). O conjunto mais amplo de 12 estudos não deve ser confundido com esse subconjunto.
 - **Não sustenta:** discalculia; o diagrama no papel é parte da prática de ensino.
 - **Níveis:** fundamental e médio: sim. Superior: sem evidência específica lida.
 - **Obrigações:** só em matemática; a ferramenta descreve o diagrama e o professor decide e ensina; não gerar imagem; em prova, alertar se o diagrama entregar o método.
