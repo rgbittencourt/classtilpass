@@ -61,6 +61,8 @@ python ferramentas/validar_dados.py
 python modelo/test_validar.py
 python modelo/test_leitor_pdf.py
 python modelo/test_leitor_pptx.py
+python modelo/test_leitor_docx.py
+python modelo/test_leitor_html.py
 ```
 
 ## Primeira tarefa

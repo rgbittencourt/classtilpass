@@ -37,7 +37,8 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `data/teorias.yaml` | 3 teorias (T-001 a T-003). R-002, R-004 e R-008 constam como lacuna teórica; a base está agora em `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` e precisa migrar (M1) |
 | `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
 | `modelo/material.schema.json` | Versão enviada aceita origem `pdf`, `classatelier`, `classelenchos`. **Inconsistente com o leitor de PPTX** (ver M0) |
-| `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Enviados e funcionando em teste manual com uma prova de 4 páginas, duas aulas em PDF (33 e 27 páginas) e dois conjuntos de 58 slides |
+| `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Leitores iniciais, com testes sintéticos e testes manuais anteriores documentados |
+| `modelo/leitor_docx.py`, `modelo/leitor_html.py` | Leitores estruturais iniciais com localizadores dos elementos e testes sintéticos; ainda não testados com arquivos reais do professor/ClassAtelier |
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Gerador de DOCX, motor de sugestões, aplicativo | **Não estão no repositório.** Existiram em ambiente temporário. Especificados em `docs/especificacao/` |
 | Geradores de PDF, HTML, PPTX e DOCX | Não existem. Há só prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
@@ -74,6 +75,8 @@ python ferramentas/validar_dados.py
 python modelo/test_validar.py
 python modelo/test_leitor_pdf.py
 python modelo/test_leitor_pptx.py
+python modelo/test_leitor_docx.py
+python modelo/test_leitor_html.py
 ```
 
 ## Pendências que dependem do dono do projeto

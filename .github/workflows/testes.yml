@@ -1,0 +1,24 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python ferramentas/validar_dados.py
+      - run: python ferramentas/test_validar_dados.py
+      - run: python modelo/test_validar.py
+      - run: python modelo/test_leitor_pdf.py
+      - run: python modelo/test_leitor_pptx.py
+      - run: python modelo/test_leitor_docx.py
+      - run: python modelo/test_leitor_html.py
