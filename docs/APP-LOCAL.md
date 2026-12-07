@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.10.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.10.1 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -62,6 +62,8 @@ Na etapa Barreiras, o professor escolhe:
 Para OpenAI ou Anthropic, o professor precisa autorizar naquela execução o envio do texto reconhecido, contexto pedagógico, barreiras e interesses informados. O aplicativo não envia o arquivo binário. O provedor gera somente propostas; o motor local valida identificadores, operações, regras, respostas indevidas e alterações numéricas antes de mostrá-las. Evidências, fontes e limitações continuam vindo dos arquivos versionados do ClassTilpass.
 
 O uso das APIs pode gerar cobrança na conta do proprietário. Consulte a [documentação oficial da OpenAI](https://platform.openai.com/docs/overview) e a [documentação oficial da Anthropic](https://docs.anthropic.com/en/api/messages).
+
+Em 7 de dezembro de 2026, as duas integrações foram autenticadas e testadas com o mesmo pedido sintético, sem material real de professor ou estudante. Cada uma devolveu uma proposta estruturada aceita pelo contrato do motor.
 
 ## Prazos e permanência dos dados
 

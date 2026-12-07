@@ -41,7 +41,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `modelo/leitor_docx.py`, `modelo/leitor_html.py` | Leitores estruturais iniciais com localizadores dos elementos e testes sintéticos; ainda não testados com arquivos reais do professor/ClassAtelier |
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
-| Motor de sugestões | Seleção determinística, validação estrita e adaptadores para provedor simulado, OpenAI e Anthropic; integração OpenAI verificada com entrada sintética |
+| Motor de sugestões | Seleção determinística, validação estrita e adaptadores para provedor simulado, OpenAI e Anthropic; ambas as integrações externas verificadas com entradas sintéticas |
 | Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML e DOCX e histórico em pasta ignorada pelo Git |
 | Geradores | HTML, DOCX e PPTX implementados e integrados ao aplicativo; PDF ainda não existe. O gerador PPTX preserva formas não selecionadas e exige conferência visual de layout |
 
@@ -53,7 +53,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M2. Geradores de DOCX e HTML.** Primeira versão implementada com auditoria e testes sintéticos. Próximo critério de aceite: testar em arquivos reais, comparar renderização e confirmar que somente mudanças aceitas ou editadas entram.
 
-**M3. Motor de sugestões.** Núcleo, provedor simulado e adaptadores OpenAI/Anthropic implementados. Toda proposta inválida é descartada com motivo e nada passa de pendente sem ação do professor. O professor escolhe o provedor em cada adaptação; OpenAI e Anthropic exigem chave no ambiente e consentimento explícito antes do envio. A integração OpenAI foi verificada com conteúdo sintético; Anthropic aguarda a chave local para o teste real.
+**M3. Motor de sugestões.** Núcleo, provedor simulado e adaptadores OpenAI/Anthropic implementados. Toda proposta inválida é descartada com motivo e nada passa de pendente sem ação do professor. O professor escolhe o provedor em cada adaptação; OpenAI e Anthropic exigem chave no ambiente e consentimento explícito antes do envio. As duas integrações foram verificadas com conteúdo sintético em 2026-12-07.
 
 **M4. Aplicativo local.** Primeira versão funcional implementada em Flask: envio de PDF, HTML, PPTX ou DOCX; contexto pedagógico; condições/perfis e barreiras; propostas pelo provedor simulado; revisão individual; histórico local; auditoria e download. O fluxo completo de exportação está automatizado para HTML e DOCX. PDF e PPTX podem ser lidos e revisados, mas aguardam os respectivos geradores. Ainda falta verificar visualmente a interface em navegador, em 390 px e em tela larga, e decidir consentimento antes de integrar IA real.
 
