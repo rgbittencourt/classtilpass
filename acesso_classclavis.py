@@ -30,7 +30,7 @@ def _post(api, caminho, token, opener=urlopen):
                           "Authorization": f"Bearer {token}",
                           "Content-Type": "application/json",
                           "Accept": "application/json",
-                          "User-Agent": "ClassTilpass/0.16.0 (+https://github.com/rgbittencourt/classtilpass)",
+                          "User-Agent": "ClassTilpass/0.17.0 (+https://github.com/rgbittencourt/classtilpass)",
                       })
     try:
         with opener(request, timeout=10) as response:

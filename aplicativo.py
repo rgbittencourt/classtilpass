@@ -19,6 +19,7 @@ from geradores.gerar_docx_de_pdf import gerar_docx_de_pdf
 from geradores.gerar_html import gerar_html
 from geradores.gerar_pdf import gerar_pdf
 from geradores.gerar_pptx import gerar_pptx
+from geradores.verificar_saida import verificar_saida
 from modelo.leitor_docx import ler_docx
 from modelo.leitor_html import ler_html
 from modelo.leitor_pdf import ler_pdf
@@ -276,6 +277,7 @@ def revisao(trabalho_id):
         relatorio = gerar_docx_de_pdf(original, material, destino)
     else:
         relatorio = geradores[contexto["formato"]](original, material, destino)
+    relatorio["verificacao_saida"] = verificar_saida(original, destino, material, formato_saida)
     _gravar_json(pasta, "relatorio.json", relatorio)
     contexto.update({"status": "exportado", "formato_saida": formato_saida})
     _gravar_json(pasta, "contexto.json", contexto)
@@ -285,7 +287,8 @@ def revisao(trabalho_id):
 @app.get("/trabalhos/<trabalho_id>/resultado")
 def resultado(trabalho_id):
     pasta = _pasta(trabalho_id)
-    return render_template("resultado.html", trabalho_id=trabalho_id, contexto=_ler_json(pasta, "contexto.json"))
+    return render_template("resultado.html", trabalho_id=trabalho_id, contexto=_ler_json(pasta, "contexto.json"),
+                           relatorio=_ler_json(pasta, "relatorio.json"))
 
 
 @app.get("/trabalhos/<trabalho_id>/baixar/<tipo>")

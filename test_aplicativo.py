@@ -1,5 +1,6 @@
-"""Testes de integração do aplicativo local com HTML sintético."""
+"""Testes de integração do aplicativo com arquivos sintéticos e sem dados pessoais."""
 import io
+import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
@@ -31,7 +32,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.16.0" in resposta.data
+        assert b"v0.17.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -41,7 +42,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.16.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.17.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -99,6 +100,11 @@ def test_fluxo_html_da_entrada_ao_download():
         assert download.status_code == 200 and b"Passo 1" in download.data
         relatorio = cliente.get(f"/trabalhos/{trabalho_id}/baixar/relatorio")
         assert relatorio.status_code == 200 and b'"total_aplicadas": 1' in relatorio.data
+        dados_relatorio = json.loads(relatorio.data)
+        assert dados_relatorio["verificacao_saida"]["status"] == "confirmada"
+        assert len(dados_relatorio["verificacao_saida"]["hash_original_sha256"]) == 64
+        resultado = cliente.get(f"/trabalhos/{trabalho_id}/resultado")
+        assert "CONFER\u00caNCIA P\u00d3S-GERA\u00c7\u00c3O".encode() in resultado.data
         finalizacao = cliente.post(f"/trabalhos/{trabalho_id}/finalizar")
         assert finalizacao.status_code == 200 and finalizacao.json["status"] == "removido"
         assert cliente.get(f"/trabalhos/{trabalho_id}/resultado").status_code == 404
