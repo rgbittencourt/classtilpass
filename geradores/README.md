@@ -40,9 +40,22 @@ python geradores/gerar_pptx.py original.pptx material.json adaptado.pptx --relat
 - recusa a exportação se o texto original mudou depois da revisão;
 - registra avisos de layout no relatório, pois encaixe, quebras de linha e sobreposição exigem conferência visual no PowerPoint ou equivalente.
 
+## PDF → PDF
+
+```bash
+python geradores/gerar_pdf.py original.pdf material.json adaptado.pdf --relatorio relatorio.json
+```
+
+- funciona somente em PDF com texto selecionável;
+- remove realmente o texto original antes de inserir a versão adaptada, evitando conteúdo oculto duplicado;
+- mantém o texto novo selecionável;
+- recusa reescritas que não cabem na caixa original;
+- só adiciona texto quando detecta espaço livre antes do próximo bloco;
+- preserva páginas e elementos não selecionados, mas fundos complexos e tipografia exigem conferência visual;
+- recusa a exportação se o texto original mudou depois da revisão.
+
 ## Limites desta versão
 
-- ainda não há gerador para PDF;
-- o fluxo funcional liga leitura, revisão e exportação para HTML, DOCX e PPTX;
+- o fluxo funcional liga leitura, revisão e exportação para os quatro formatos;
 - alterações em partes com formatação muito variada dentro do mesmo parágrafo podem exigir revisão visual;
 - o relatório é JSON e ainda não possui apresentação amigável para o professor.

@@ -43,7 +43,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
 | Motor de sugestões | Seleção determinística, validação estrita e adaptadores para provedor simulado, OpenAI e Anthropic; ambas as integrações externas verificadas com entradas sintéticas |
 | Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML e DOCX e histórico em pasta ignorada pelo Git |
-| Geradores | HTML, DOCX e PPTX implementados e integrados ao aplicativo; PDF ainda não existe. O gerador PPTX preserva formas não selecionadas e exige conferência visual de layout |
+| Geradores | HTML, DOCX, PPTX e PDF implementados e integrados ao aplicativo. PPTX e PDF exigem conferência visual; PDF recusa texto que não cabe e inserção sem espaço livre |
 
 ## Plano de construção
 
@@ -57,7 +57,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M4. Aplicativo local.** Primeira versão funcional implementada em Flask: envio de PDF, HTML, PPTX ou DOCX; contexto pedagógico; condições/perfis e barreiras; propostas pelo provedor simulado; revisão individual; histórico local; auditoria e download. O fluxo completo de exportação está automatizado para HTML e DOCX. PDF e PPTX podem ser lidos e revisados, mas aguardam os respectivos geradores. Ainda falta verificar visualmente a interface em navegador, em 390 px e em tela larga, e decidir consentimento antes de integrar IA real.
 
-**M5. Geradores no formato original.** DOCX, HTML e PPTX implementados por edição de uma cópia. O PPTX registra avisos de layout para toda reescrita ou inserção. Falta PDF por estratégia própria, com recusa quando a fidelidade não puder ser garantida. Conferir renderização antes e depois e avisar qualquer alteração fora do esperado.
+**M5. Geradores no formato original.** Primeira versão completa: DOCX, HTML, PPTX e PDF editam uma cópia. PPTX registra avisos de layout. PDF remove realmente o texto substituído, mantém o novo selecionável, recusa texto que não cabe e adições sem espaço livre, e registra avisos de renderização. Ainda falta validar visualmente com arquivos reais e comparar renderização antes/depois.
 
 **M6. Qualidade e piloto.** Leitor de tela real, contraste automático integral, teste com professores, piloto com grupo controle e testes de retenção. Os contrastes abaixo de AA no padrão central continuam sem decisão do dono do projeto.
 
@@ -82,6 +82,7 @@ python modelo/test_leitor_html.py
 python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
 python geradores/test_gerar_pptx.py
+python geradores/test_gerar_pdf.py
 python motor/test_motor.py
 python motor/test_provedores.py
 python test_aplicativo.py

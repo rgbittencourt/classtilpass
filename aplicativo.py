@@ -13,6 +13,7 @@ from werkzeug.utils import secure_filename
 
 from geradores.gerar_docx import gerar_docx
 from geradores.gerar_html import gerar_html
+from geradores.gerar_pdf import gerar_pdf
 from geradores.gerar_pptx import gerar_pptx
 from modelo.leitor_docx import ler_docx
 from modelo.leitor_html import ler_html
@@ -25,7 +26,7 @@ RAIZ = Path(__file__).resolve().parent
 load_dotenv(RAIZ / ".env.local")
 TRABALHOS = RAIZ / "local" / "trabalhos"
 FORMATOS = {"pdf", "html", "htm", "pptx", "docx"}
-EXPORTAVEIS = {"html", "docx", "pptx"}
+EXPORTAVEIS = {"html", "docx", "pptx", "pdf"}
 ID_VALIDO = re.compile(r"^[0-9a-f]{32}$")
 BARREIRAS = {
     "dificuldade_de_sequenciar_etapas": "Dificuldade de sequenciar etapas",
@@ -199,7 +200,8 @@ def revisao(trabalho_id):
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
     original = pasta / f"original.{contexto['formato']}"
     destino = pasta / f"adaptado.{contexto['formato']}"
-    geradores = {"docx": gerar_docx, "html": gerar_html, "htm": gerar_html, "pptx": gerar_pptx}
+    geradores = {"docx": gerar_docx, "html": gerar_html, "htm": gerar_html,
+                 "pptx": gerar_pptx, "pdf": gerar_pdf}
     relatorio = geradores[contexto["formato"]](original, material, destino)
     _gravar_json(pasta, "relatorio.json", relatorio)
     contexto["status"] = "exportado"
