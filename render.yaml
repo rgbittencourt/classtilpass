@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: classtilpass-homologacao
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 180 --bind 0.0.0.0:$PORT aplicativo:app
+    healthCheckPath: /saude
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: CLASSTILPASS_DATA_DIR
+        value: /opt/render/project/src/local/trabalhos
+      - key: CLASSTILPASS_SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-sol
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5
+    disk:
+      name: classtilpass-data
+      mountPath: /opt/render/project/src/local
+      sizeGB: 5

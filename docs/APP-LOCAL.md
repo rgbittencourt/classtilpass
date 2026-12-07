@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.12.1 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.13.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -40,6 +40,14 @@ python aplicativo.py
 Abra `http://127.0.0.1:5000`. O servidor é de desenvolvimento e deve permanecer acessível apenas no computador local; ele não é uma implantação de produção.
 
 Opcionalmente, defina `CLASSTILPASS_SECRET_KEY` no ambiente antes de iniciar. Se ela não for definida, o aplicativo gera uma chave aleatória a cada processo. As chaves dos provedores externos são opcionais: sem elas, o modo simulado local continua funcionando.
+
+## Preparação para homologação hospedada
+
+O repositório inclui `render.yaml` para um serviço Python executado com Gunicorn, verificação em `/saude` e disco persistente montado em `local/`. O diretório pode ser alterado por `CLASSTILPASS_DATA_DIR`. A configuração usa um único processo com quatro threads porque os trabalhos ainda são organizados em arquivos locais; aumentar o número de processos antes de migrar o estado para banco e armazenamento de objetos poderia produzir concorrência insegura.
+
+O disco persistente do Render exige um serviço pago. As chaves OpenAI e Anthropic devem ser cadastradas como variáveis secretas no painel da hospedagem, nunca gravadas no repositório. O arquivo `.env.local` deste computador não é enviado.
+
+**A presença da configuração não autoriza uma publicação aberta.** Antes da primeira implantação acessível pela internet, o ClassTilpass deve trocar a concessão curta do ClassAtrium por uma sessão própria validada pelo ClassClavis e proteger todas as rotas de materiais, histórico, revisão e download. Também é necessário configurar retenção, exclusão e backups para o armazenamento hospedado.
 
 ## OpenAI e Anthropic
 

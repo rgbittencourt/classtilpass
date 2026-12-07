@@ -7,7 +7,7 @@ import uuid
 from datetime import date
 from pathlib import Path
 
-from flask import Flask, abort, flash, redirect, render_template, request, send_file, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_file, url_for
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 
@@ -25,7 +25,7 @@ from motor.provedores import ErroProvedor, obter_provedor, provedores_disponivei
 
 RAIZ = Path(__file__).resolve().parent
 load_dotenv(RAIZ / ".env.local")
-TRABALHOS = RAIZ / "local" / "trabalhos"
+TRABALHOS = Path(os.environ.get("CLASSTILPASS_DATA_DIR", RAIZ / "local" / "trabalhos")).resolve()
 FORMATOS = {"pdf", "html", "htm", "pptx", "docx"}
 EXPORTAVEIS = {"html", "docx", "pptx", "pdf"}
 ID_VALIDO = re.compile(r"^[0-9a-f]{32}$")
@@ -55,6 +55,7 @@ app.config.update(
     MAX_CONTENT_LENGTH=25 * 1024 * 1024,
     SECRET_KEY=os.environ.get("CLASSTILPASS_SECRET_KEY") or secrets.token_hex(32),
 )
+TRABALHOS.mkdir(parents=True, exist_ok=True)
 
 
 def _pasta(trabalho_id):
@@ -90,6 +91,12 @@ def _ler_arquivo(caminho, formato, contexto):
 @app.get("/")
 def inicio():
     return render_template("inicio.html", versao=(RAIZ / "VERSION").read_text().strip())
+
+
+@app.get("/saude")
+def saude():
+    """Sinal mínimo para o balanceador, sem expor chaves ou materiais."""
+    return jsonify(status="ok", app="classtilpass", version=(RAIZ / "VERSION").read_text().strip())
 
 
 @app.post("/materiais")
@@ -260,5 +267,4 @@ def arquivo_grande(_erro):
 
 
 if __name__ == "__main__":
-    TRABALHOS.mkdir(parents=True, exist_ok=True)
     app.run(host="127.0.0.1", port=5000, debug=False)
