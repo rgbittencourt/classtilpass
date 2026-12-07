@@ -1,0 +1,63 @@
+# AGENTS.md (ClassTilpass)
+
+Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O plano completo está em [`AGENTES.md`](AGENTES.md): **leia-o primeiro** (decisões, estado do repositório, marcos M0 a M6). Depois leia [`docs/especificacao/GUIA-DE-IMPLEMENTACAO.md`](docs/especificacao/GUIA-DE-IMPLEMENTACAO.md), que diz o que implementar, baseado em quê.
+
+## Regras inegociáveis
+
+1. Nenhuma mudança vale sem decisão do professor. Toda sugestão nasce `pendente`.
+2. Evidência, limitações e fontes vêm de `data/rules.yaml` e `data/teorias.yaml`, nunca do texto da IA.
+3. Só blocos `editavel: true` mudam. Figura, fórmula, linha de resposta e rodapé nunca.
+4. Sem dados de alunos no repositório, nos logs, nos prompts ou nos testes. Fixtures são sintéticos.
+5. Chave de API só em variável de ambiente. Nunca em arquivo versionado, formulário ou log.
+6. Em prova, toda reescrita de enunciado traz alerta de construto. Nunca resolver a atividade nem usar o item avaliado como exemplo resolvido.
+7. Regras de lacuna (R-005, R-011, R-013) só por opção do professor, com o rótulo "sem evidência direta".
+8. R-001 e R-006 são proibições. Nada de estilo de aprendizagem, fonte "para dislexia", cor ou filtro como adaptação baseada em evidência.
+9. Entrada: PDF para documentos, PPTX para slides. PDF de slides não é lido. O ClassAuthor nunca é origem.
+10. Não adicionar regra sem fonte nem subir nível de evidência sem ler a fonte primária. Não editar `rules.yaml` sem o dono do projeto.
+
+## Mapa dos documentos
+
+| Para saber | Leia |
+|---|---|
+| O que construir e em que ordem | `AGENTES.md` |
+| O que implementar, baseado em quê | `docs/especificacao/GUIA-DE-IMPLEMENTACAO.md` |
+| Fluxo do professor, telas, saídas | `docs/especificacao/COMO-VAI-FUNCIONAR.md` |
+| Pedido à IA e validação da resposta | `docs/especificacao/MOTOR-DE-SUGESTOES.md` |
+| Teoria e limites de cada regra | `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` |
+| O que cada regra cobre por condição | `docs/evidence/COBERTURA-POR-CONDICAO.md` |
+| Links de todas as fontes | `README.md`, seção Fontes |
+| Verificações técnicas do arquivo | `data/regras-arquivo.yaml` |
+| Configurar o Claude Code | `docs/especificacao/CLAUDE-CODE-ESTRUTURA.md` |
+
+## Regras de adaptação R-001 a R-013
+
+| Regra | Tipo | O que faz | Nível (rules.yaml) |
+|---|---|---|---|
+| R-001 | não aplicar | Não escolher formato por estilo de aprendizagem | sem respaldo |
+| R-002 | acessibilidade | Apoios visuais (sem gerar imagem na v1) | forte, indireta |
+| R-003 | instrução | Passos curtos numerados | forte, indireta |
+| R-004 | instrução | Autoverificação ao fim de cada bloco | moderado, indireta |
+| R-005 | lacuna | Tarefa encurtada ou reorganizada para TDAH | lacuna |
+| R-006 | não aplicar | Sem fontes "para dislexia", cores ou filtros como adaptação baseada em evidência | sem respaldo |
+| R-007 | aviso | Acesso não substitui instrução de leitura | forte, direta |
+| R-008 | instrução | Representação visual em matemática, prescrita pelo professor | moderado, indireta |
+| R-009 | instrução | Exemplo resolvido (problema paralelo; nunca em prova) | moderado, indireta |
+| R-010 | aviso | Acesso não substitui intervenção em discalculia | moderado, direta |
+| R-011 | lacuna | Formato de documento para discalculia | lacuna |
+| R-012 | contexto | Exemplos ligados a interesses validados pelo professor | moderado, indireta |
+| R-013 | lacuna | Reescrita em nível de leitura inferior | lacuna |
+
+Ficha completa de cada uma, com base, limites, níveis de ensino e obrigações: `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`.
+
+## Comandos
+
+```
+pip install pyyaml jsonschema pdfplumber python-pptx python-docx reportlab pillow
+python ferramentas/validar_dados.py
+python modelo/test_validar.py
+python modelo/test_leitor_pdf.py
+```
+
+## Primeira tarefa
+
+Marco M0 de `AGENTES.md`: tornar o esquema, os leitores e os testes consistentes entre si. Rode os testes antes e depois.
