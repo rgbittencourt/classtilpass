@@ -1,0 +1,127 @@
+"""Testes de integração do aplicativo local com HTML sintético."""
+import io
+import tempfile
+from pathlib import Path
+
+import aplicativo
+from docx import Document
+
+
+HTML = b"""<!doctype html><html><body><h1>Aula</h1><p>Leia o enunciado. Depois resolva a atividade.</p></body></html>"""
+
+
+def cliente_temporario():
+    pasta = tempfile.TemporaryDirectory()
+    aplicativo.TRABALHOS = Path(pasta.name) / "trabalhos"
+    aplicativo.TRABALHOS.mkdir()
+    aplicativo.app.config.update(TESTING=True)
+    return pasta, aplicativo.app.test_client()
+
+
+def enviar_html(cliente):
+    resposta = cliente.post("/materiais", data={
+        "arquivo": (io.BytesIO(HTML), "aula.html"), "tipo": "aula", "nivel": "superior",
+        "objetivo": "Compreender a sequência", "disciplina": "Didática", "ano": "1º período",
+        "familiaridade": "iniciante", "classatelier": "sim",
+    }, content_type="multipart/form-data")
+    assert resposta.status_code == 302
+    return resposta.headers["Location"].split("/")[2]
+
+
+def test_fluxo_html_da_entrada_ao_download():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas",
+        })
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/revisao")
+        pagina = cliente.get(resposta.headers["Location"])
+        assert b"Passo 1" in pagina.data and b"R-003" in pagina.data
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+            "decisao_m1": "aceita", "validado_por": "Prof. Teste",
+        })
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/resultado")
+        download = cliente.get(f"/trabalhos/{trabalho_id}/baixar/arquivo")
+        assert download.status_code == 200 and b"Passo 1" in download.data
+        relatorio = cliente.get(f"/trabalhos/{trabalho_id}/baixar/relatorio")
+        assert relatorio.status_code == 200 and b'"total_aplicadas": 1' in relatorio.data
+    finally:
+        pasta.cleanup()
+
+
+def test_extensao_nao_permitida_e_recusada():
+    pasta, cliente = cliente_temporario()
+    try:
+        resposta = cliente.post("/materiais", data={
+            "arquivo": (io.BytesIO(b"x"), "dados.txt"), "tipo": "aula", "nivel": "superior",
+            "objetivo": "x", "familiaridade": "iniciante",
+        }, content_type="multipart/form-data")
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/")
+        assert not any(aplicativo.TRABALHOS.iterdir())
+    finally:
+        pasta.cleanup()
+
+
+def test_objetivo_obrigatorio_nao_deixa_trabalho_orfao():
+    pasta, cliente = cliente_temporario()
+    try:
+        resposta = cliente.post("/materiais", data={
+            "arquivo": (io.BytesIO(HTML), "aula.html"), "tipo": "aula", "nivel": "superior",
+            "objetivo": "   ", "familiaridade": "iniciante",
+        }, content_type="multipart/form-data")
+        assert resposta.status_code == 302
+        assert not any(aplicativo.TRABALHOS.iterdir())
+    finally:
+        pasta.cleanup()
+
+
+def test_fluxo_docx_preserva_formato_e_exporta_copia():
+    pasta, cliente = cliente_temporario()
+    try:
+        arquivo = Path(pasta.name) / "atividade.docx"
+        documento = Document()
+        documento.add_heading("Atividade", level=1)
+        documento.add_paragraph("Leia o enunciado. Depois resolva a atividade.")
+        documento.save(arquivo)
+        resposta = cliente.post("/materiais", data={
+            "arquivo": (io.BytesIO(arquivo.read_bytes()), "atividade.docx"),
+            "tipo": "atividade", "nivel": "medio", "objetivo": "Compreender a sequência",
+            "disciplina": "Matemática", "ano": "1º ano", "familiaridade": "iniciante",
+        }, content_type="multipart/form-data")
+        trabalho_id = resposta.headers["Location"].split("/")[2]
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas",
+        })
+        pagina = cliente.get(resposta.headers["Location"])
+        assert b"R-003" in pagina.data
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+            "decisao_m1": "aceita", "validado_por": "Prof. Teste",
+        })
+        assert resposta.headers["Location"].endswith("/resultado")
+        download = cliente.get(f"/trabalhos/{trabalho_id}/baixar/arquivo")
+        assert download.status_code == 200
+        adaptado = Path(pasta.name) / "adaptado.docx"
+        adaptado.write_bytes(download.data)
+        textos = [p.text for p in Document(adaptado).paragraphs]
+        assert any("Passo 1" in texto for texto in textos)
+    finally:
+        pasta.cleanup()
+
+
+def test_identificador_invalido_retorna_404():
+    pasta, cliente = cliente_temporario()
+    try:
+        assert cliente.get("/trabalhos/invalido/revisao").status_code == 404
+    finally:
+        pasta.cleanup()
+
+
+if __name__ == "__main__":
+    import sys
+    falhas = 0
+    for nome, funcao in list(globals().items()):
+        if nome.startswith("test_"):
+            try: funcao(); print("ok  ", nome)
+            except Exception as erro: falhas += 1; print("FALHA", nome, "-", erro)
+    sys.exit(1 if falhas else 0)

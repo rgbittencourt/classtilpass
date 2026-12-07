@@ -1,0 +1,52 @@
+# Aplicativo local do ClassTilpass
+
+## O que esta versão entrega
+
+A versão 0.8.0 liga as peças já existentes em um fluxo funcional para o professor:
+
+1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
+2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
+3. escolha direta de barreiras observadas ou de perfis sugeridos (TDAH, autismo, dislexia e discalculia);
+4. geração determinística de propostas pelo provedor simulado;
+5. revisão de cada proposta como aceita, editada ou rejeitada;
+6. registro do responsável e da data da validação;
+7. exportação de uma cópia adaptada e de um relatório de auditoria;
+8. histórico guardado somente no computador em `local/trabalhos/`.
+
+Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudante e não aplicam adaptações automaticamente. O professor continua responsável por confirmar as barreiras e decidir cada mudança.
+
+## Formatos e limites atuais
+
+| Entrada | Leitura e revisão | Saída no mesmo formato |
+|---|---:|---:|
+| HTML, inclusive do ClassAtelier | sim | sim |
+| DOCX | sim | sim |
+| PDF | sim | ainda não |
+| PPTX | sim | ainda não |
+
+Nos formatos PDF e PPTX, a revisão pode ser salva, mas o aplicativo explica que a exportação depende do gerador correspondente. O arquivo original nunca é sobrescrito.
+
+## Como executar
+
+Requer Python 3.11 ou mais recente. Na raiz do repositório:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python aplicativo.py
+```
+
+Abra `http://127.0.0.1:5000`. O servidor é de desenvolvimento e deve permanecer acessível apenas no computador local; ele não é uma implantação de produção.
+
+Opcionalmente, defina `CLASSTILPASS_SECRET_KEY` no ambiente antes de iniciar. Se ela não for definida, o aplicativo gera uma chave aleatória a cada processo. Chaves de APIs de IA não são usadas nesta versão.
+
+## Prazos e permanência dos dados
+
+Esta versão local não possui prazo automático de expurgo. Os materiais, resultados e relatórios permanecem em `local/trabalhos/` até que o professor os apague do computador. Essa pasta está ignorada pelo Git e não deve ser publicada. Antes de qualquer hospedagem, será necessário definir e implementar retenção, exclusão, consentimento e controle de acesso.
+
+## Verificação
+
+O teste `test_aplicativo.py` cobre os fluxos completos de HTML e DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
+
+Ainda é necessária inspeção visual manual em tela larga e em 390 px. A tentativa automatizada local pode falhar porque o navegador isolado da ferramenta de inspeção não alcança o servidor `127.0.0.1` do processo de desenvolvimento; isso não indica defeito do aplicativo.

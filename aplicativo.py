@@ -1,0 +1,234 @@
+"""Aplicativo local do ClassTilpass: upload, barreiras, revisão e exportação."""
+import json
+import os
+import re
+import secrets
+import uuid
+from datetime import date
+from pathlib import Path
+
+from flask import Flask, abort, flash, redirect, render_template, request, send_file, url_for
+from werkzeug.utils import secure_filename
+
+from geradores.gerar_docx import gerar_docx
+from geradores.gerar_html import gerar_html
+from modelo.leitor_docx import ler_docx
+from modelo.leitor_html import ler_html
+from modelo.leitor_pdf import ler_pdf
+from modelo.leitor_pptx import ler_pptx
+from motor.motor import executar
+
+RAIZ = Path(__file__).resolve().parent
+TRABALHOS = RAIZ / "local" / "trabalhos"
+FORMATOS = {"pdf", "html", "htm", "pptx", "docx"}
+EXPORTAVEIS = {"html", "docx"}
+ID_VALIDO = re.compile(r"^[0-9a-f]{32}$")
+BARREIRAS = {
+    "dificuldade_de_sequenciar_etapas": "Dificuldade de sequenciar etapas",
+    "perda_do_fio_em_tarefas_longas": "Perda do fio em tarefas longas",
+    "sobrecarga_de_instrucao_textual": "Sobrecarga de instrução textual",
+    "dificuldade_com_problemas_de_texto": "Dificuldade com problemas de texto",
+    "dificuldade_de_manter_o_foco": "Dificuldade de manter o foco",
+    "dificuldade_de_acompanhar_o_proprio_progresso": "Dificuldade de acompanhar o próprio progresso",
+    "dificuldade_de_representar_quantidades": "Dificuldade de representar quantidades",
+    "dificuldade_com_procedimentos_matematicos": "Dificuldade com procedimentos matemáticos",
+    "dificuldade_de_generalizar_estrategias": "Dificuldade de generalizar estratégias",
+    "baixo_interesse_na_tarefa": "Baixo interesse na tarefa",
+    "dificuldade_de_conectar_o_conteudo_a_experiencias": "Dificuldade de conectar conteúdo a experiências",
+    "dificuldade_de_leitura": "Dificuldade de leitura",
+}
+PERFIS = {
+    "tdah": ["dificuldade_de_manter_o_foco", "perda_do_fio_em_tarefas_longas", "dificuldade_de_acompanhar_o_proprio_progresso"],
+    "autismo": ["dificuldade_de_sequenciar_etapas", "sobrecarga_de_instrucao_textual"],
+    "dislexia": ["dificuldade_de_leitura", "sobrecarga_de_instrucao_textual"],
+    "discalculia": ["dificuldade_com_problemas_de_texto", "dificuldade_de_representar_quantidades", "dificuldade_com_procedimentos_matematicos"],
+}
+
+app = Flask(__name__, template_folder="templates", static_folder="prototipo/assets", static_url_path="/assets")
+app.config.update(
+    MAX_CONTENT_LENGTH=25 * 1024 * 1024,
+    SECRET_KEY=os.environ.get("CLASSTILPASS_SECRET_KEY") or secrets.token_hex(32),
+)
+
+
+def _pasta(trabalho_id):
+    if not ID_VALIDO.fullmatch(trabalho_id):
+        abort(404)
+    pasta = TRABALHOS / trabalho_id
+    if not pasta.is_dir():
+        abort(404)
+    return pasta
+
+
+def _ler_json(pasta, nome):
+    return json.loads((pasta / nome).read_text(encoding="utf-8"))
+
+
+def _gravar_json(pasta, nome, dados):
+    (pasta / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _ler_arquivo(caminho, formato, contexto):
+    argumentos = (caminho, contexto["tipo"], contexto["nivel"], contexto["objetivo"], contexto.get("disciplina"), contexto.get("ano"))
+    if formato == "docx":
+        return ler_docx(*argumentos)
+    if formato in ("html", "htm"):
+        return ler_html(*argumentos, classatelier=contexto.get("classatelier", False))
+    if formato == "pdf":
+        return ler_pdf(*argumentos)
+    if formato == "pptx":
+        return ler_pptx(*argumentos)
+    raise ValueError("Formato não suportado")
+
+
+@app.get("/")
+def inicio():
+    return render_template("inicio.html", versao=(RAIZ / "VERSION").read_text().strip())
+
+
+@app.post("/materiais")
+def enviar_material():
+    arquivo = request.files.get("arquivo")
+    nome = secure_filename(arquivo.filename or "") if arquivo else ""
+    formato = Path(nome).suffix.lower().lstrip(".")
+    if not arquivo or not nome or formato not in FORMATOS:
+        flash("Escolha um arquivo PDF, HTML, PPTX ou DOCX.", "erro")
+        return redirect(url_for("inicio"))
+    contexto = {
+        "arquivo_original": nome, "formato": formato, "tipo": request.form["tipo"],
+        "nivel": request.form["nivel"], "objetivo": request.form["objetivo"].strip(),
+        "disciplina": request.form.get("disciplina", "").strip(),
+        "ano": request.form.get("ano", "").strip(),
+        "familiaridade": request.form["familiaridade"],
+        "classatelier": request.form.get("classatelier") == "sim",
+        "criado_em": date.today().isoformat(), "status": "material_lido",
+    }
+    if not contexto["objetivo"]:
+        flash("Informe o objetivo de aprendizagem.", "erro")
+        return redirect(url_for("inicio"))
+    trabalho_id = uuid.uuid4().hex
+    pasta = TRABALHOS / trabalho_id
+    pasta.mkdir(parents=True)
+    original = pasta / f"original.{formato}"
+    arquivo.save(original)
+    try:
+        material = _ler_arquivo(original, formato, contexto)
+    except Exception:
+        original.unlink(missing_ok=True)
+        pasta.rmdir()
+        flash("Não foi possível ler o arquivo. Confira se ele está íntegro e sem proteção.", "erro")
+        return redirect(url_for("inicio"))
+    _gravar_json(pasta, "contexto.json", contexto)
+    _gravar_json(pasta, "material.json", material)
+    return redirect(url_for("barreiras", trabalho_id=trabalho_id))
+
+
+@app.route("/trabalhos/<trabalho_id>/barreiras", methods=["GET", "POST"])
+def barreiras(trabalho_id):
+    pasta = _pasta(trabalho_id)
+    contexto = _ler_json(pasta, "contexto.json")
+    material = _ler_json(pasta, "material.json")
+    if request.method == "GET":
+        return render_template("barreiras.html", trabalho_id=trabalho_id, contexto=contexto,
+                               barreiras=BARREIRAS, perfis=PERFIS, total_blocos=sum(len(u["blocos"]) for u in material["unidades"]))
+    perfis = request.form.getlist("perfis")
+    escolhidas = set(request.form.getlist("barreiras"))
+    for perfil in perfis:
+        escolhidas.update(PERFIS.get(perfil, []))
+    interesses = [i.strip() for i in request.form.get("interesses", "").split(",") if i.strip()]
+    contexto_motor = {
+        "tipo_material": contexto["tipo"], "familiaridade": contexto["familiaridade"],
+        "disciplina": contexto["disciplina"], "interesses": interesses, "perfis": perfis,
+    }
+    resultado = executar(material, sorted(escolhidas), contexto_motor,
+                         incluir_lacunas=request.form.get("incluir_lacunas") == "sim")
+    material["mudancas"] = resultado["mudancas"]
+    contexto.update({"barreiras": sorted(escolhidas), "perfis": perfis, "interesses": interesses,
+                     "avisos": resultado["avisos"], "descartes": resultado["descartes"],
+                     "regras_enviadas": resultado["regras_enviadas"], "status": "em_revisao"})
+    _gravar_json(pasta, "contexto.json", contexto)
+    _gravar_json(pasta, "material.json", material)
+    return redirect(url_for("revisao", trabalho_id=trabalho_id))
+
+
+@app.route("/trabalhos/<trabalho_id>/revisao", methods=["GET", "POST"])
+def revisao(trabalho_id):
+    pasta = _pasta(trabalho_id)
+    contexto = _ler_json(pasta, "contexto.json")
+    material = _ler_json(pasta, "material.json")
+    blocos = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
+    if request.method == "GET":
+        return render_template("revisao.html", trabalho_id=trabalho_id, contexto=contexto,
+                               material=material, blocos=blocos, exportavel=contexto["formato"] in EXPORTAVEIS)
+    validador = request.form.get("validado_por", "").strip()
+    if not validador:
+        flash("Informe quem validou as decisões.", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    for mudanca in material.get("mudancas", []):
+        decisao = request.form.get(f"decisao_{mudanca['id']}", "pendente")
+        if decisao not in ("aceita", "editada", "rejeitada"):
+            decisao = "pendente"
+        mudanca["decisao"] = decisao
+        if decisao == "editada":
+            texto = request.form.get(f"texto_{mudanca['id']}", "").strip()
+            if texto:
+                mudanca["depois"] = texto
+        if decisao != "pendente":
+            mudanca["validado_por"] = validador
+            mudanca["data"] = date.today().isoformat()
+    _gravar_json(pasta, "material.json", material)
+    if contexto["formato"] not in EXPORTAVEIS:
+        flash(f"A revisão foi salva, mas a exportação {contexto['formato'].upper()} ainda não está implementada.", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    original = pasta / f"original.{contexto['formato']}"
+    destino = pasta / f"adaptado.{contexto['formato']}"
+    relatorio = gerar_docx(original, material, destino) if contexto["formato"] == "docx" else gerar_html(original, material, destino)
+    _gravar_json(pasta, "relatorio.json", relatorio)
+    contexto["status"] = "exportado"
+    _gravar_json(pasta, "contexto.json", contexto)
+    return redirect(url_for("resultado", trabalho_id=trabalho_id))
+
+
+@app.get("/trabalhos/<trabalho_id>/resultado")
+def resultado(trabalho_id):
+    pasta = _pasta(trabalho_id)
+    return render_template("resultado.html", trabalho_id=trabalho_id, contexto=_ler_json(pasta, "contexto.json"))
+
+
+@app.get("/trabalhos/<trabalho_id>/baixar/<tipo>")
+def baixar(trabalho_id, tipo):
+    pasta = _pasta(trabalho_id)
+    contexto = _ler_json(pasta, "contexto.json")
+    if tipo == "arquivo":
+        caminho = pasta / f"adaptado.{contexto['formato']}"
+        nome = f"{Path(contexto['arquivo_original']).stem}-adaptado.{contexto['formato']}"
+    elif tipo == "relatorio":
+        caminho, nome = pasta / "relatorio.json", "relatorio-classtilpass.json"
+    else:
+        abort(404)
+    if not caminho.is_file():
+        abort(404)
+    return send_file(caminho, as_attachment=True, download_name=nome)
+
+
+@app.get("/historico")
+def historico():
+    itens = []
+    if TRABALHOS.exists():
+        for pasta in TRABALHOS.iterdir():
+            contexto = pasta / "contexto.json"
+            if contexto.is_file():
+                dados = json.loads(contexto.read_text(encoding="utf-8"))
+                itens.append({"id": pasta.name, **dados})
+    itens.sort(key=lambda item: item.get("criado_em", ""), reverse=True)
+    return render_template("historico.html", itens=itens)
+
+
+@app.errorhandler(413)
+def arquivo_grande(_erro):
+    return render_template("erro.html", mensagem="O arquivo excede o limite de 25 MB."), 413
+
+
+if __name__ == "__main__":
+    TRABALHOS.mkdir(parents=True, exist_ok=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)

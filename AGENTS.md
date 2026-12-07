@@ -66,6 +66,10 @@ python modelo/test_leitor_html.py
 python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
 python motor/test_motor.py
+python test_aplicativo.py
+
+# aplicativo local (http://127.0.0.1:5000)
+python aplicativo.py
 ```
 
 ## Primeira tarefa

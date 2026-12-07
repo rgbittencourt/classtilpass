@@ -28,22 +28,22 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 9. O arquivo final é o original mais as mudanças aceitas. Nenhuma mudança silenciosa.
 10. Reordenar leitura ou marcar título em slide só depois que o professor confirmar qual texto é o título.
 
-## Estado do repositório (2026-12-06)
+## Estado do repositório (2026-12-07)
 
 | Peça | Estado |
 |---|---|
-| `prototipo/` (HTML estático 0.3.x) | Maquete. Não lê arquivo. Telas alteradas nunca foram renderizadas; alinhamento em 390 px não verificado. Versões inconsistentes entre telas |
-| `data/rules.yaml` | 13 regras em rascunho. Não há verificação de `regra_id` contra ele nos modelos |
+| `prototipo/` | Maquete de referência visual sincronizada com a versão 0.8.0; o fluxo funcional usa `templates/` e `prototipo/assets/app.css`. Inspeção em 390 px ainda pendente |
+| `data/rules.yaml` | 13 regras em rascunho. O validador e o motor recusam identificadores de regra inexistentes |
 | `data/teorias.yaml` | 3 teorias (T-001 a T-003). R-002, R-004 e R-008 constam como lacuna teórica; a base está agora em `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` e precisa migrar (M1) |
 | `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
-| `modelo/material.schema.json` | Versão enviada aceita origem `pdf`, `classatelier`, `classelenchos`. **Inconsistente com o leitor de PPTX** (ver M0) |
-| `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Leitores iniciais, com testes sintéticos e testes manuais anteriores documentados |
+| `modelo/material.schema.json` | Consistente com as quatro origens aprovadas e com os metadados usados por leitores, motor e geradores |
+| `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Leitores iniciais com testes sintéticos e testes manuais anteriores documentados |
 | `modelo/leitor_docx.py`, `modelo/leitor_html.py` | Leitores estruturais iniciais com localizadores dos elementos e testes sintéticos; ainda não testados com arquivos reais do professor/ClassAtelier |
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
 | Motor de sugestões | Primeira versão determinística com provedor simulado e validação estrita; sem IA real |
-| Aplicativo | **Não está no repositório.** Especificado em `docs/especificacao/` |
-| Geradores de PDF, HTML, PPTX e DOCX | Não existem. Há só prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
+| Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML e DOCX e histórico em pasta ignorada pelo Git |
+| Geradores | HTML e DOCX implementados e integrados ao aplicativo; PDF e PPTX ainda não existem. Há prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
 
 ## Plano de construção
 
@@ -55,7 +55,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M3. Motor de sugestões.** Núcleo e provedor simulado implementados. Toda proposta inválida é descartada com motivo e nada passa de pendente sem ação do professor. Provedores externos só entram depois do aplicativo local e da decisão de consentimento.
 
-**M4. Aplicativo local** (Python, poucas dependências): envio de arquivo, formulário, revisão, download. Testar fluxo completo com o provedor simulado e depois com chave real. Verificar a interface em navegador, em 390 px e em tela larga.
+**M4. Aplicativo local.** Primeira versão funcional implementada em Flask: envio de PDF, HTML, PPTX ou DOCX; contexto pedagógico; condições/perfis e barreiras; propostas pelo provedor simulado; revisão individual; histórico local; auditoria e download. O fluxo completo de exportação está automatizado para HTML e DOCX. PDF e PPTX podem ser lidos e revisados, mas aguardam os respectivos geradores. Ainda falta verificar visualmente a interface em navegador, em 390 px e em tela larga, e decidir consentimento antes de integrar IA real.
 
 **M5. Geradores no formato original.** DOCX, HTML e PPTX por edição de uma cópia no lugar; PDF por estratégia própria e recusa quando a fidelidade não puder ser garantida. Conferir renderização antes e depois e avisar qualquer alteração fora do esperado.
 
@@ -82,6 +82,10 @@ python modelo/test_leitor_html.py
 python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
 python motor/test_motor.py
+python test_aplicativo.py
+
+# aplicativo local (abre em http://127.0.0.1:5000)
+python aplicativo.py
 ```
 
 ## Pendências que dependem do dono do projeto
