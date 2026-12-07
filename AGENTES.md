@@ -40,7 +40,8 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Leitores iniciais, com testes sintéticos e testes manuais anteriores documentados |
 | `modelo/leitor_docx.py`, `modelo/leitor_html.py` | Leitores estruturais iniciais com localizadores dos elementos e testes sintéticos; ainda não testados com arquivos reais do professor/ClassAtelier |
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
-| Gerador de DOCX, motor de sugestões, aplicativo | **Não estão no repositório.** Existiram em ambiente temporário. Especificados em `docs/especificacao/` |
+| Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
+| Motor de sugestões e aplicativo | **Não estão no repositório.** Especificados em `docs/especificacao/` |
 | Geradores de PDF, HTML, PPTX e DOCX | Não existem. Há só prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
 
 ## Plano de construção
@@ -49,7 +50,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M1. Base teórica nos dados.** Migrar T-004 (aprendizagem multimídia) e T-005 (autorregulação) de `BASE-TEORICA-POR-ADAPTACAO.md` para `data/teorias.yaml` e as fontes novas para `docs/evidence/sources.bib`; tirar R-002, R-004 e R-008 de `lacunas_teoricas` e ligá-las às teorias; rodar `ferramentas/validar_dados.py`. Corrigir a contagem de efeito de R-008 (ver ficha da regra).
 
-**M2. Gerador de DOCX** conforme `COMO-VAI-FUNCIONAR.md`, com auditoria e testes. Critério de aceite: o texto do DOCX gerado, sem mudanças, tem exatamente as mesmas palavras, na mesma ordem, que os blocos do modelo; só mudanças aceitas ou editadas entram; mudança em bloco não editável é recusada pelo validador.
+**M2. Geradores de DOCX e HTML.** Primeira versão implementada com auditoria e testes sintéticos. Próximo critério de aceite: testar em arquivos reais, comparar renderização e confirmar que somente mudanças aceitas ou editadas entram.
 
 **M3. Motor de sugestões** conforme `MOTOR-DE-SUGESTOES.md`, com provedor simulado para teste e provedores OpenAI e Anthropic. Critério de aceite: toda resposta inválida da IA é descartada com motivo registrado, e nada passa de pendente sem ação do professor.
 
