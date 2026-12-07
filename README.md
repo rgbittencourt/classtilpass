@@ -10,7 +10,7 @@ Professores de ensino fundamental, médio e superior recebem alunos com barreira
 
 O professor envia o arquivo (PDF, HTML do ClassAtelier, PPTX ou DOCX), informa nível, objetivo e familiaridade da turma e escolhe condições/perfis ou as barreiras que observa. Condições como TDAH, autismo, dislexia e discalculia funcionam como atalhos para barreiras que o professor confirma; não são diagnóstico nem receita automática. O professor revisa as alterações e baixa o material adaptado **no mesmo formato da entrada**. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada silenciosamente. Em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
 
-Hoje o repositório contém a **base de evidências, a maquete da interface, o modelo interno, leitores iniciais de PDF, HTML, PPTX e DOCX e geradores iniciais de HTML e DOCX**. O aplicativo funcional, o motor de sugestões, a integração com IA e os geradores de PPTX e PDF ainda **não existem**. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado. Quase todas as fontes foram lidas só em resumo ou trecho.
+Hoje o repositório contém a **base de evidências, a maquete da interface, o modelo interno, leitores iniciais dos quatro formatos, geradores iniciais de HTML e DOCX e o motor determinístico com provedor simulado**. O aplicativo funcional, a integração com IA real e os geradores de PPTX e PDF ainda **não existem**. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado. Quase todas as fontes foram lidas só em resumo ou trecho.
 
 ## Onde ler
 
@@ -115,6 +115,7 @@ CLAUDE.md            importa AGENTS.md e AGENTES.md (Claude Code)
 /data                rules.yaml, teorias.yaml, regras-arquivo.yaml, normas.yaml
 /modelo              esquema, leitores de PDF/HTML/PPTX/DOCX, validador e testes
 /geradores           aplicação das mudanças aprovadas em cópias de DOCX e HTML
+/motor               seleção de regras, provedor simulado e validação das propostas
 /ferramentas         verificação de consistência dos dados
 /prototipo           maquete da interface (HTML estático)
 ```

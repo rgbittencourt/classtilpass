@@ -63,6 +63,9 @@ python modelo/test_leitor_pdf.py
 python modelo/test_leitor_pptx.py
 python modelo/test_leitor_docx.py
 python modelo/test_leitor_html.py
+python geradores/test_gerar_docx.py
+python geradores/test_gerar_html.py
+python motor/test_motor.py
 ```
 
 ## Primeira tarefa

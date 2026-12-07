@@ -67,6 +67,11 @@ def test_regra_com_id_invalido():
     assert variante(lambda m: m["mudancas"][0].update(regra_id="R3"))
 
 
+def test_regra_bem_formatada_mas_inexistente():
+    achados = variante(lambda m: m["mudancas"][0].update(regra_id="R-999"))
+    assert any("regra inexistente" in achado for achado in achados)
+
+
 def test_bloco_repetido():
     assert variante(lambda m: blocos(m).append(copy.deepcopy(blocos(m)[0])))
 

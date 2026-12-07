@@ -8,8 +8,16 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+import yaml
 
 AQUI = Path(__file__).parent
+
+
+def _ids_de_regra():
+    raiz = AQUI.parent
+    regras = yaml.safe_load((raiz / "data" / "rules.yaml").read_text(encoding="utf-8"))
+    arquivo = yaml.safe_load((raiz / "data" / "regras-arquivo.yaml").read_text(encoding="utf-8"))
+    return {regra["id"] for regra in regras + arquivo}
 
 
 def _repetidos(ids):
@@ -31,6 +39,7 @@ def erros(material: dict) -> list[str]:
         for repetido in _repetidos(ids):
             achados.append(f"id de {rotulo} repetido: {repetido}")
     por_id = {b["id"]: b for b in blocos}
+    regras_existentes = _ids_de_regra()
     for b in blocos:
         pai = b.get("pai")
         if pai is not None:
@@ -39,6 +48,8 @@ def erros(material: dict) -> list[str]:
             elif por_id[pai]["tipo"] != "questao":
                 achados.append(f"bloco {b['id']} tem pai que não é questão: {pai}")
     for m in material.get("mudancas", []):
+        if m["regra_id"] not in regras_existentes:
+            achados.append(f"mudança {m['id']} usa regra inexistente: {m['regra_id']}")
         bloco = por_id.get(m["bloco_id"])
         if bloco is None:
             achados.append(f"mudança {m['id']} aponta para bloco inexistente: {m['bloco_id']}")

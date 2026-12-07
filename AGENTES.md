@@ -41,7 +41,8 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `modelo/leitor_docx.py`, `modelo/leitor_html.py` | Leitores estruturais iniciais com localizadores dos elementos e testes sintéticos; ainda não testados com arquivos reais do professor/ClassAtelier |
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
-| Motor de sugestões e aplicativo | **Não estão no repositório.** Especificados em `docs/especificacao/` |
+| Motor de sugestões | Primeira versão determinística com provedor simulado e validação estrita; sem IA real |
+| Aplicativo | **Não está no repositório.** Especificado em `docs/especificacao/` |
 | Geradores de PDF, HTML, PPTX e DOCX | Não existem. Há só prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
 
 ## Plano de construção
@@ -52,7 +53,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M2. Geradores de DOCX e HTML.** Primeira versão implementada com auditoria e testes sintéticos. Próximo critério de aceite: testar em arquivos reais, comparar renderização e confirmar que somente mudanças aceitas ou editadas entram.
 
-**M3. Motor de sugestões** conforme `MOTOR-DE-SUGESTOES.md`, com provedor simulado para teste e provedores OpenAI e Anthropic. Critério de aceite: toda resposta inválida da IA é descartada com motivo registrado, e nada passa de pendente sem ação do professor.
+**M3. Motor de sugestões.** Núcleo e provedor simulado implementados. Toda proposta inválida é descartada com motivo e nada passa de pendente sem ação do professor. Provedores externos só entram depois do aplicativo local e da decisão de consentimento.
 
 **M4. Aplicativo local** (Python, poucas dependências): envio de arquivo, formulário, revisão, download. Testar fluxo completo com o provedor simulado e depois com chave real. Verificar a interface em navegador, em 390 px e em tela larga.
 
@@ -78,6 +79,9 @@ python modelo/test_leitor_pdf.py
 python modelo/test_leitor_pptx.py
 python modelo/test_leitor_docx.py
 python modelo/test_leitor_html.py
+python geradores/test_gerar_docx.py
+python geradores/test_gerar_html.py
+python motor/test_motor.py
 ```
 
 ## Pendências que dependem do dono do projeto
