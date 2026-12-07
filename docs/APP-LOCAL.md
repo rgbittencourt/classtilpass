@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.8.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.9.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -22,9 +22,9 @@ Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudant
 | HTML, inclusive do ClassAtelier | sim | sim |
 | DOCX | sim | sim |
 | PDF | sim | ainda não |
-| PPTX | sim | ainda não |
+| PPTX | sim | sim, com conferência visual obrigatória |
 
-Nos formatos PDF e PPTX, a revisão pode ser salva, mas o aplicativo explica que a exportação depende do gerador correspondente. O arquivo original nunca é sobrescrito.
+No formato PDF, a revisão pode ser salva, mas o aplicativo explica que a exportação depende do gerador correspondente. No PPTX, reescritas preservam a formatação principal da caixa e inserções criam uma nova caixa abaixo da original; o relatório sempre pede conferência de quebras de linha, sobreposição e encaixe. O arquivo original nunca é sobrescrito.
 
 ## Como executar
 
@@ -47,6 +47,6 @@ Esta versão local não possui prazo automático de expurgo. Os materiais, resul
 
 ## Verificação
 
-O teste `test_aplicativo.py` cobre os fluxos completos de HTML e DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
+O teste `test_aplicativo.py` cobre os fluxos completos de HTML, DOCX e PPTX, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
 
 Ainda é necessária inspeção visual manual em tela larga e em 390 px. A tentativa automatizada local pode falhar porque o navegador isolado da ferramenta de inspeção não alcança o servidor `127.0.0.1` do processo de desenvolvimento; isso não indica defeito do aplicativo.

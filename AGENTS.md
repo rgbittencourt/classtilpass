@@ -65,6 +65,7 @@ python modelo/test_leitor_docx.py
 python modelo/test_leitor_html.py
 python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
+python geradores/test_gerar_pptx.py
 python motor/test_motor.py
 python test_aplicativo.py
 

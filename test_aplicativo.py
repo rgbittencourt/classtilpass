@@ -5,6 +5,8 @@ from pathlib import Path
 
 import aplicativo
 from docx import Document
+from pptx import Presentation
+from pptx.util import Inches, Pt
 
 
 HTML = b"""<!doctype html><html><body><h1>Aula</h1><p>Leia o enunciado. Depois resolva a atividade.</p></body></html>"""
@@ -105,6 +107,38 @@ def test_fluxo_docx_preserva_formato_e_exporta_copia():
         adaptado.write_bytes(download.data)
         textos = [p.text for p in Document(adaptado).paragraphs]
         assert any("Passo 1" in texto for texto in textos)
+    finally:
+        pasta.cleanup()
+
+
+def test_fluxo_pptx_preserva_formato_e_exporta_copia():
+    pasta, cliente = cliente_temporario()
+    try:
+        arquivo = Path(pasta.name) / "slides.pptx"
+        apresentacao = Presentation()
+        slide = apresentacao.slides.add_slide(apresentacao.slide_layouts[6])
+        caixa = slide.shapes.add_textbox(Inches(0.8), Inches(1), Inches(7), Inches(1))
+        caixa.text_frame.paragraphs[0].text = "Leia o enunciado. Depois resolva a atividade."
+        caixa.text_frame.paragraphs[0].runs[0].font.size = Pt(18)
+        apresentacao.save(arquivo)
+        resposta = cliente.post("/materiais", data={
+            "arquivo": (io.BytesIO(arquivo.read_bytes()), "slides.pptx"),
+            "tipo": "aula", "nivel": "medio", "objetivo": "Compreender a sequência",
+            "disciplina": "Matemática", "ano": "1º ano", "familiaridade": "iniciante",
+        }, content_type="multipart/form-data")
+        trabalho_id = resposta.headers["Location"].split("/")[2]
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas",
+        })
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+            "decisao_m1": "aceita", "validado_por": "Prof. Teste",
+        })
+        assert resposta.headers["Location"].endswith("/resultado")
+        download = cliente.get(f"/trabalhos/{trabalho_id}/baixar/arquivo")
+        adaptado = Path(pasta.name) / "adaptado.pptx"
+        adaptado.write_bytes(download.data)
+        textos = [s.text for s in Presentation(adaptado).slides[0].shapes if getattr(s, "has_text_frame", False)]
+        assert download.status_code == 200 and any(t.startswith("Passo 1") for t in textos)
     finally:
         pasta.cleanup()
 
