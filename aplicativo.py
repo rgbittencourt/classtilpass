@@ -8,9 +8,11 @@ import uuid
 from datetime import date
 from pathlib import Path
 
-from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_file, url_for
+from flask import Flask, abort, flash, jsonify, make_response, redirect, render_template, request, send_file, url_for
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
+
+from acesso_classclavis import AcessoNegado, DEFAULT_API, normalizar_api, trocar_concessao, verificar_sessao
 
 from geradores.gerar_docx import gerar_docx
 from geradores.gerar_docx_de_pdf import gerar_docx_de_pdf
@@ -57,6 +59,27 @@ app.config.update(
     SECRET_KEY=os.environ.get("CLASSTILPASS_SECRET_KEY") or secrets.token_hex(32),
 )
 TRABALHOS.mkdir(parents=True, exist_ok=True)
+COOKIE_CLASSCLAVIS = "classtilpass_classclavis_session"
+
+
+def _classclavis_ativo():
+    return os.environ.get("CLASSCLAVIS_ENFORCE", "false").lower() == "true"
+
+
+def _api_classclavis():
+    return normalizar_api(os.environ.get("CLASSCLAVIS_API_URL", DEFAULT_API))
+
+
+@app.before_request
+def exigir_licenca():
+    if not _classclavis_ativo() or request.endpoint in {"inicio", "saude", "static", "trocar_acesso", "verificar_acesso"}:
+        return None
+    try:
+        verificar_sessao(_api_classclavis(), request.cookies.get(COOKIE_CLASSCLAVIS))
+    except AcessoNegado:
+        if request.method == "GET":
+            return redirect(url_for("inicio"))
+        return jsonify(error="classclavis_access_required"), 401
 
 
 def _pasta(trabalho_id):
@@ -91,6 +114,11 @@ def _ler_arquivo(caminho, formato, contexto):
 
 @app.get("/")
 def inicio():
+    if _classclavis_ativo():
+        try:
+            verificar_sessao(_api_classclavis(), request.cookies.get(COOKIE_CLASSCLAVIS))
+        except AcessoNegado:
+            return render_template("acesso.html")
     return render_template("inicio.html", versao=(RAIZ / "VERSION").read_text().strip())
 
 
@@ -98,6 +126,32 @@ def inicio():
 def saude():
     """Sinal mínimo para o balanceador, sem expor chaves ou materiais."""
     return jsonify(status="ok", app="classtilpass", version=(RAIZ / "VERSION").read_text().strip())
+
+
+@app.post("/acesso/trocar")
+def trocar_acesso():
+    body = request.get_json(silent=True) or {}
+    try:
+        # Em hospedagem, o navegador nunca escolhe o servidor de autorização.
+        # Isso evita que uma entrada adulterada transforme a troca em uma
+        # requisição do servidor para outro destino, inclusive localhost.
+        api = _api_classclavis() if _classclavis_ativo() else normalizar_api(body.get("apiBase"))
+        sessao = trocar_concessao(api, body.get("grant"))
+    except AcessoNegado as error:
+        return jsonify(error=str(error)), 403
+    response = make_response(jsonify(status="autorizado", permanent=bool(sessao.get("permanent"))))
+    response.set_cookie(COOKIE_CLASSCLAVIS, sessao["sessionToken"], httponly=True, secure=_classclavis_ativo(),
+                        samesite="Lax", max_age=315360000 if sessao.get("permanent") else None)
+    return response
+
+
+@app.post("/acesso/verificar")
+def verificar_acesso():
+    try:
+        verificar_sessao(_api_classclavis(), request.cookies.get(COOKIE_CLASSCLAVIS))
+        return jsonify(status="autorizado")
+    except AcessoNegado as error:
+        return jsonify(error=str(error)), 403
 
 
 @app.post("/materiais")

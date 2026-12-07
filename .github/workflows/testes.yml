@@ -29,4 +29,5 @@ jobs:
       - run: python geradores/test_gerar_docx_de_pdf.py
       - run: python motor/test_motor.py
       - run: python motor/test_provedores.py
+      - run: python test_acesso_classclavis.py
       - run: python test_aplicativo.py

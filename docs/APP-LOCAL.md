@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.13.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.15.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -47,7 +47,9 @@ O repositório inclui `render.yaml` para um serviço Python gratuito executado c
 
 As chaves OpenAI e Anthropic devem ser cadastradas como variáveis secretas no painel da hospedagem, nunca gravadas no repositório. O arquivo `.env.local` deste computador não é enviado.
 
-**A presença da configuração não autoriza uma publicação aberta.** Antes da primeira implantação acessível pela internet, o ClassTilpass deve trocar a concessão curta do ClassAtrium por uma sessão própria validada pelo ClassClavis e proteger todas as rotas de materiais, histórico, revisão e download.
+**A presença das chaves dos provedores não autoriza uma publicação aberta.** A hospedagem somente é segura com `CLASSCLAVIS_ENFORCE=true`.
+
+Desde a versão 0.15.0, a portaria do ClassClavis está implementada. Em hospedagem, o endereço direto mostra **Validando seu acesso…**, troca a concessão curta entregue pelo ClassAtrium por uma sessão própria em cookie `HttpOnly` e revalida a licença no ClassClavis antes de cada rota funcional. A sessão do único proprietário é permanente; as demais seguem o prazo devolvido pelo ClassClavis. No desenvolvimento local, a proteção fica desligada por padrão.
 
 ### Estrutura local escolhida pelo professor
 
@@ -96,7 +98,7 @@ Em 7 de dezembro de 2026, as duas integrações foram autenticadas e testadas co
 
 ## Prazos e permanência dos dados
 
-Esta versão local não possui prazo automático de expurgo. Os materiais, resultados e relatórios permanecem em `local/trabalhos/` até que o professor os apague do computador. Essa pasta está ignorada pelo Git e não deve ser publicada. Antes de qualquer hospedagem, será necessário definir e implementar retenção, exclusão, consentimento e controle de acesso.
+O histórico permanente fica no diretório `ClassTilpass` escolhido pelo professor e não possui expurgo automático: originais, resultados e relatórios permanecem no computador até que o professor os apague. Em hospedagem, o servidor usa somente uma cópia temporária para processar o trabalho; a rota de finalização elimina essa cópia depois que o pacote é guardado localmente. A portaria do ClassClavis protege o acesso, mas não substitui o consentimento explícito exigido antes de enviar conteúdo a um provedor externo de IA.
 
 ## Verificação
 
