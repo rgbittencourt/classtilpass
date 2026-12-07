@@ -3,6 +3,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import uuid
 from datetime import date
 from pathlib import Path
@@ -119,7 +120,8 @@ def enviar_material():
     if not contexto["objetivo"]:
         flash("Informe o objetivo de aprendizagem.", "erro")
         return redirect(url_for("inicio"))
-    trabalho_id = uuid.uuid4().hex
+    cliente_id = request.form.get("trabalho_id", "")
+    trabalho_id = cliente_id if ID_VALIDO.fullmatch(cliente_id) and not (TRABALHOS / cliente_id).exists() else uuid.uuid4().hex
     pasta = TRABALHOS / trabalho_id
     pasta.mkdir(parents=True)
     original = pasta / f"original.{formato}"
@@ -246,6 +248,17 @@ def baixar(trabalho_id, tipo):
     if not caminho.is_file():
         abort(404)
     return send_file(caminho, as_attachment=True, download_name=nome)
+
+
+@app.post("/trabalhos/<trabalho_id>/finalizar")
+def finalizar(trabalho_id):
+    """Remove a cópia temporária após o navegador confirmar o salvamento local."""
+    pasta = _pasta(trabalho_id)
+    contexto = _ler_json(pasta, "contexto.json")
+    if contexto.get("status") != "exportado":
+        return jsonify(error="trabalho_nao_exportado"), 409
+    shutil.rmtree(pasta)
+    return jsonify(status="removido", trabalhoId=trabalho_id)
 
 
 @app.get("/historico")

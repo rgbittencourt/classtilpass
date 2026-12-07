@@ -43,11 +43,32 @@ Opcionalmente, defina `CLASSTILPASS_SECRET_KEY` no ambiente antes de iniciar. Se
 
 ## Preparação para homologação hospedada
 
-O repositório inclui `render.yaml` para um serviço Python executado com Gunicorn, verificação em `/saude` e disco persistente montado em `local/`. O diretório pode ser alterado por `CLASSTILPASS_DATA_DIR`. A configuração usa um único processo com quatro threads porque os trabalhos ainda são organizados em arquivos locais; aumentar o número de processos antes de migrar o estado para banco e armazenamento de objetos poderia produzir concorrência insegura.
+O repositório inclui `render.yaml` para um serviço Python gratuito executado com Gunicorn e verificação em `/saude`. O diretório temporário pode ser alterado por `CLASSTILPASS_DATA_DIR`. A configuração usa um único processo com quatro threads porque cada trabalho permanece temporariamente em arquivos locais durante o fluxo; aumentar o número de processos exigiria outro mecanismo de coordenação.
 
-O disco persistente do Render exige um serviço pago. As chaves OpenAI e Anthropic devem ser cadastradas como variáveis secretas no painel da hospedagem, nunca gravadas no repositório. O arquivo `.env.local` deste computador não é enviado.
+As chaves OpenAI e Anthropic devem ser cadastradas como variáveis secretas no painel da hospedagem, nunca gravadas no repositório. O arquivo `.env.local` deste computador não é enviado.
 
-**A presença da configuração não autoriza uma publicação aberta.** Antes da primeira implantação acessível pela internet, o ClassTilpass deve trocar a concessão curta do ClassAtrium por uma sessão própria validada pelo ClassClavis e proteger todas as rotas de materiais, histórico, revisão e download. Também é necessário configurar retenção, exclusão e backups para o armazenamento hospedado.
+**A presença da configuração não autoriza uma publicação aberta.** Antes da primeira implantação acessível pela internet, o ClassTilpass deve trocar a concessão curta do ClassAtrium por uma sessão própria validada pelo ClassClavis e proteger todas as rotas de materiais, histórico, revisão e download.
+
+### Estrutura local escolhida pelo professor
+
+Em Chrome ou Edge, sob HTTPS, o professor escolhe um diretório pai e o aplicativo cria automaticamente:
+
+```text
+ClassTilpass/
+├── LEIA-ME.txt
+└── trabalhos/
+    └── ANO/
+        └── DATA_material_identificador/
+            ├── original/
+            │   └── arquivo enviado
+            ├── adaptado/
+            │   └── cópia adaptada
+            ├── relatorios/
+            │   └── relatorio-classtilpass.json
+            └── registro.json
+```
+
+O navegador só grava nessa árvore depois da autorização explícita do professor. O original é copiado antes do envio. Ao final, o botão **Guardar pacote na pasta ClassTilpass** busca a adaptação e o relatório, grava ambos no computador e solicita ao servidor a eliminação da cópia temporária. Se o navegador não oferecer a API de diretórios ou a permissão for recusada, os downloads separados continuam disponíveis.
 
 ## OpenAI e Anthropic
 

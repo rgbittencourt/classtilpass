@@ -29,7 +29,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.13.0" in resposta.data
+        assert b"v0.14.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -39,7 +39,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.13.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.14.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -73,6 +73,9 @@ def test_fluxo_html_da_entrada_ao_download():
         assert download.status_code == 200 and b"Passo 1" in download.data
         relatorio = cliente.get(f"/trabalhos/{trabalho_id}/baixar/relatorio")
         assert relatorio.status_code == 200 and b'"total_aplicadas": 1' in relatorio.data
+        finalizacao = cliente.post(f"/trabalhos/{trabalho_id}/finalizar")
+        assert finalizacao.status_code == 200 and finalizacao.json["status"] == "removido"
+        assert cliente.get(f"/trabalhos/{trabalho_id}/resultado").status_code == 404
     finally:
         pasta.cleanup()
 
