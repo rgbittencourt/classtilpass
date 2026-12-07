@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.15.1 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.15.2 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -49,7 +49,7 @@ As chaves OpenAI e Anthropic devem ser cadastradas como variáveis secretas no p
 
 **A presença das chaves dos provedores não autoriza uma publicação aberta.** A hospedagem somente é segura com `CLASSCLAVIS_ENFORCE=true`.
 
-Desde a versão 0.15.1, a portaria do ClassClavis está implementada. Em hospedagem, o endereço direto mostra **Validando seu acesso…**, troca a concessão curta entregue pelo ClassAtrium por uma sessão própria em cookie `HttpOnly` e revalida a licença no ClassClavis antes de cada rota funcional. A sessão do único proprietário é permanente; as demais seguem o prazo devolvido pelo ClassClavis. No desenvolvimento local, a proteção fica desligada por padrão.
+Desde a versão 0.15.2, a portaria do ClassClavis está implementada. Em hospedagem, o endereço direto mostra **Validando seu acesso…**, troca a concessão curta entregue pelo ClassAtrium por uma sessão própria em cookie `HttpOnly` e revalida a licença no ClassClavis antes de cada rota funcional. A sessão do único proprietário é permanente; as demais seguem o prazo devolvido pelo ClassClavis. No desenvolvimento local, a proteção fica desligada por padrão.
 
 ### Estrutura local escolhida pelo professor
 

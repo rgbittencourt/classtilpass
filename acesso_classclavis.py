@@ -45,7 +45,17 @@ def trocar_concessao(api, concessao, opener=urlopen):
         raise AcessoNegado("classclavis_grant_missing")
     status, result = _post(api, "/application-sessions", concessao, opener)
     if status not in (200, 201) or result.get("app") != APP or CAPABILITY not in result.get("capabilities", []) or not result.get("sessionToken"):
-        raise AcessoNegado(result.get("error", "classtilpass_authorization_denied"))
+        reason = result.get("error")
+        if not reason:
+            safe_shape = {
+                "status": status,
+                "app": result.get("app"),
+                "capabilities": result.get("capabilities", []),
+                "sessionToken": bool(result.get("sessionToken")),
+                "keys": sorted(result.keys()),
+            }
+            reason = f"classtilpass_authorization_denied:{json.dumps(safe_shape, separators=(',', ':'))}"
+        raise AcessoNegado(reason)
     return result
 
 
