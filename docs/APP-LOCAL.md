@@ -2,12 +2,12 @@
 
 ## O que esta versão entrega
 
-A versão 0.9.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.10.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
 3. escolha direta de barreiras observadas ou de perfis sugeridos (TDAH, autismo, dislexia e discalculia);
-4. geração determinística de propostas pelo provedor simulado;
+4. escolha entre provedor simulado local, OpenAI ou Anthropic;
 5. revisão de cada proposta como aceita, editada ou rejeitada;
 6. registro do responsável e da data da validação;
 7. exportação de uma cópia adaptada e de um relatório de auditoria;
@@ -39,7 +39,29 @@ python aplicativo.py
 
 Abra `http://127.0.0.1:5000`. O servidor é de desenvolvimento e deve permanecer acessível apenas no computador local; ele não é uma implantação de produção.
 
-Opcionalmente, defina `CLASSTILPASS_SECRET_KEY` no ambiente antes de iniciar. Se ela não for definida, o aplicativo gera uma chave aleatória a cada processo. Chaves de APIs de IA não são usadas nesta versão.
+Opcionalmente, defina `CLASSTILPASS_SECRET_KEY` no ambiente antes de iniciar. Se ela não for definida, o aplicativo gera uma chave aleatória a cada processo. As chaves dos provedores externos são opcionais: sem elas, o modo simulado local continua funcionando.
+
+## OpenAI e Anthropic
+
+As chaves ficam somente em `.env.local`, ignorado pelo Git. Nunca são colocadas no formulário, no histórico, no material ou nos relatórios.
+
+```bash
+# A chave OpenAI pode ser criada pelo fluxo seguro do Codex.
+# Para gravar uma chave Anthropic já criada, sem exibi-la no terminal:
+python configurar_chave_anthropic.py
+```
+
+Modelos são configuração, não regra fixa no código. Os padrões atuais estão documentados em `.env.example` e podem ser substituídos por `OPENAI_MODEL` e `ANTHROPIC_MODEL`.
+
+Na etapa Barreiras, o professor escolhe:
+
+- **Simulado local:** não envia conteúdo, não consome API e é a opção padrão;
+- **OpenAI:** envia o pedido estruturado à Responses API;
+- **Anthropic:** envia o pedido estruturado à Messages API.
+
+Para OpenAI ou Anthropic, o professor precisa autorizar naquela execução o envio do texto reconhecido, contexto pedagógico, barreiras e interesses informados. O aplicativo não envia o arquivo binário. O provedor gera somente propostas; o motor local valida identificadores, operações, regras, respostas indevidas e alterações numéricas antes de mostrá-las. Evidências, fontes e limitações continuam vindo dos arquivos versionados do ClassTilpass.
+
+O uso das APIs pode gerar cobrança na conta do proprietário. Consulte a [documentação oficial da OpenAI](https://platform.openai.com/docs/overview) e a [documentação oficial da Anthropic](https://docs.anthropic.com/en/api/messages).
 
 ## Prazos e permanência dos dados
 

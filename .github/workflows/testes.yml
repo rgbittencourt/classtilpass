@@ -26,4 +26,5 @@ jobs:
       - run: python geradores/test_gerar_html.py
       - run: python geradores/test_gerar_pptx.py
       - run: python motor/test_motor.py
+      - run: python motor/test_provedores.py
       - run: python test_aplicativo.py

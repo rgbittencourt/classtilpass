@@ -65,6 +65,22 @@ def test_extensao_nao_permitida_e_recusada():
         pasta.cleanup()
 
 
+def test_provedor_externo_exige_consentimento_por_execucao():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas", "provedor": "openai",
+        })
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/barreiras")
+        pagina = cliente.get(resposta.headers["Location"])
+        assert "Confirme o envio do conteúdo" in pagina.get_data(as_text=True)
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert contexto["status"] == "material_lido" and "provedor" not in contexto
+    finally:
+        pasta.cleanup()
+
+
 def test_objetivo_obrigatorio_nao_deixa_trabalho_orfao():
     pasta, cliente = cliente_temporario()
     try:

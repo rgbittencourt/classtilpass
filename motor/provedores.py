@@ -1,0 +1,114 @@
+"""Provedores externos de propostas; evidências continuam sob controle do motor."""
+import json
+import os
+import re
+
+
+class ErroProvedor(RuntimeError):
+    pass
+
+
+ESQUEMA_RESPOSTA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["mudancas"],
+    "properties": {
+        "mudancas": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["bloco_id", "operacao", "depois", "regra_id", "justificativa", "alertas"],
+                "properties": {
+                    "bloco_id": {"type": "string"},
+                    "operacao": {"enum": ["reescrever", "adicionar"]},
+                    "depois": {"type": "string"},
+                    "regra_id": {"type": "string"},
+                    "justificativa": {"type": "string"},
+                    "alertas": {"type": "array", "items": {"type": "string"}},
+                },
+            },
+        }
+    },
+}
+
+INSTRUCOES = """Você propõe adaptações pedagógicas para revisão de um professor.
+Use somente os blocos e regras enviados. Não invente evidências, fontes ou diagnósticos.
+Não resolva exercícios, não forneça respostas ou gabaritos e não altere números ou o objetivo de aprendizagem.
+Cada proposta deve usar reescrever ou adicionar. Seja econômico: proponha apenas mudanças necessárias.
+Retorne exclusivamente o objeto JSON solicitado."""
+
+
+def provedores_disponiveis():
+    return {
+        "simulado": True,
+        "openai": bool(os.environ.get("OPENAI_API_KEY")),
+        "anthropic": bool(os.environ.get("ANTHROPIC_API_KEY")),
+    }
+
+
+def _entrada(pedido):
+    texto = json.dumps(pedido, ensure_ascii=False, separators=(",", ":"))
+    if len(texto) > 200_000:
+        raise ErroProvedor("O material excede o limite desta integração. Divida-o em partes menores.")
+    return texto
+
+
+def _extrair_json(texto):
+    texto = (texto or "").strip()
+    bloco = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", texto, re.DOTALL | re.IGNORECASE)
+    if bloco:
+        texto = bloco.group(1)
+    try:
+        return json.loads(texto)
+    except json.JSONDecodeError as erro:
+        raise ErroProvedor("O provedor não devolveu JSON válido.") from erro
+
+
+def provedor_openai(pedido):
+    if not os.environ.get("OPENAI_API_KEY"):
+        raise ErroProvedor("A chave da OpenAI não está configurada.")
+    try:
+        from openai import OpenAI
+        resposta = OpenAI().responses.create(
+            model=os.environ.get("OPENAI_MODEL", "gpt-6.2-sol"),
+            instructions=INSTRUCOES,
+            input=_entrada(pedido),
+            text={"format": {"type": "json_schema", "name": "propostas_classtilpass",
+                              "schema": ESQUEMA_RESPOSTA, "strict": True}},
+        )
+        return _extrair_json(resposta.output_text)
+    except ErroProvedor:
+        raise
+    except Exception as erro:
+        raise ErroProvedor("A OpenAI não conseguiu gerar as propostas. Tente novamente.") from erro
+
+
+def provedor_anthropic(pedido):
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise ErroProvedor("A chave da Anthropic não está configurada.")
+    try:
+        from anthropic import Anthropic
+        resposta = Anthropic().messages.create(
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+            max_tokens=5000,
+            system=INSTRUCOES + "\nO JSON deve obedecer a este esquema: " + json.dumps(ESQUEMA_RESPOSTA),
+            messages=[{"role": "user", "content": _entrada(pedido)}],
+        )
+        texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", "") == "text")
+        return _extrair_json(texto)
+    except ErroProvedor:
+        raise
+    except Exception as erro:
+        raise ErroProvedor("A Anthropic não conseguiu gerar as propostas. Tente novamente.") from erro
+
+
+PROVEDORES = {"openai": provedor_openai, "anthropic": provedor_anthropic}
+
+
+def obter_provedor(nome):
+    if nome not in PROVEDORES:
+        raise ErroProvedor("Provedor externo desconhecido.")
+    if not provedores_disponiveis()[nome]:
+        raise ErroProvedor(f"A chave de {nome.title()} não está configurada.")
+    return PROVEDORES[nome]

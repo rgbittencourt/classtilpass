@@ -10,7 +10,7 @@ Professores de ensino fundamental, médio e superior recebem alunos com barreira
 
 O professor envia o arquivo (PDF, HTML do ClassAtelier, PPTX ou DOCX), informa nível, objetivo e familiaridade da turma e escolhe condições/perfis ou as barreiras que observa. Condições como TDAH, autismo, dislexia e discalculia funcionam como atalhos para barreiras que o professor confirma; não são diagnóstico nem receita automática. O professor revisa as alterações e baixa o material adaptado **no mesmo formato da entrada**. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada silenciosamente. Em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
 
-Hoje o repositório contém a **base de evidências, o modelo interno, leitores iniciais dos quatro formatos, geradores de HTML, DOCX e PPTX, o motor determinístico com provedor simulado e um aplicativo local funcional**. O fluxo completo já pode ser testado com HTML, DOCX e PPTX. A integração com IA real e o gerador de PDF ainda **não existem**. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado. Quase todas as fontes foram lidas só em resumo ou trecho.
+Hoje o repositório contém a **base de evidências, o modelo interno, leitores iniciais dos quatro formatos, geradores de HTML, DOCX e PPTX, o motor determinístico e um aplicativo local funcional**. O professor escolhe entre o provedor simulado local, OpenAI ou Anthropic; provedores externos só são acionados com chave configurada e consentimento explícito para aquela adaptação. O fluxo completo já pode ser testado com HTML, DOCX e PPTX. O gerador de PDF ainda **não existe**. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado. Quase todas as fontes foram lidas só em resumo ou trecho.
 
 ## Onde ler
 
@@ -121,6 +121,7 @@ CLAUDE.md            importa AGENTS.md e AGENTES.md (Claude Code)
 /prototipo           maquete da interface (HTML estático)
 /templates           telas do aplicativo local funcional
 aplicativo.py         servidor local Flask e fluxo completo do professor
+configurar_chave_anthropic.py  grava a chave da Anthropic sem exibi-la
 ```
 
 ## Próximos passos

@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, send_file, url_for
+from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 
 from geradores.gerar_docx import gerar_docx
@@ -18,8 +19,10 @@ from modelo.leitor_html import ler_html
 from modelo.leitor_pdf import ler_pdf
 from modelo.leitor_pptx import ler_pptx
 from motor.motor import executar
+from motor.provedores import ErroProvedor, obter_provedor, provedores_disponiveis
 
 RAIZ = Path(__file__).resolve().parent
+load_dotenv(RAIZ / ".env.local")
 TRABALHOS = RAIZ / "local" / "trabalhos"
 FORMATOS = {"pdf", "html", "htm", "pptx", "docx"}
 EXPORTAVEIS = {"html", "docx", "pptx"}
@@ -131,7 +134,8 @@ def barreiras(trabalho_id):
     material = _ler_json(pasta, "material.json")
     if request.method == "GET":
         return render_template("barreiras.html", trabalho_id=trabalho_id, contexto=contexto,
-                               barreiras=BARREIRAS, perfis=PERFIS, total_blocos=sum(len(u["blocos"]) for u in material["unidades"]))
+                               barreiras=BARREIRAS, perfis=PERFIS, provedores=provedores_disponiveis(),
+                               total_blocos=sum(len(u["blocos"]) for u in material["unidades"]))
     perfis = request.form.getlist("perfis")
     escolhidas = set(request.form.getlist("barreiras"))
     for perfil in perfis:
@@ -141,10 +145,22 @@ def barreiras(trabalho_id):
         "tipo_material": contexto["tipo"], "familiaridade": contexto["familiaridade"],
         "disciplina": contexto["disciplina"], "interesses": interesses, "perfis": perfis,
     }
-    resultado = executar(material, sorted(escolhidas), contexto_motor,
-                         incluir_lacunas=request.form.get("incluir_lacunas") == "sim")
+    nome_provedor = request.form.get("provedor", "simulado")
+    if nome_provedor != "simulado" and request.form.get("consentimento_ia") != "sim":
+        flash("Confirme o envio do conteúdo ao provedor de IA escolhido.", "erro")
+        return redirect(url_for("barreiras", trabalho_id=trabalho_id))
+    try:
+        provedor = None if nome_provedor == "simulado" else obter_provedor(nome_provedor)
+        argumentos = {"incluir_lacunas": request.form.get("incluir_lacunas") == "sim"}
+        if provedor is not None:
+            argumentos["provedor"] = provedor
+        resultado = executar(material, sorted(escolhidas), contexto_motor, **argumentos)
+    except ErroProvedor as erro:
+        flash(str(erro), "erro")
+        return redirect(url_for("barreiras", trabalho_id=trabalho_id))
     material["mudancas"] = resultado["mudancas"]
     contexto.update({"barreiras": sorted(escolhidas), "perfis": perfis, "interesses": interesses,
+                     "provedor": nome_provedor,
                      "avisos": resultado["avisos"], "descartes": resultado["descartes"],
                      "regras_enviadas": resultado["regras_enviadas"], "status": "em_revisao"})
     _gravar_json(pasta, "contexto.json", contexto)

@@ -1,0 +1,59 @@
+"""Testes dos adaptadores de provedores sem chamadas externas."""
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from motor.provedores import ErroProvedor, _entrada, _extrair_json, obter_provedor, provedores_disponiveis
+
+
+def test_extrai_json_puro_e_cercado():
+    assert _extrair_json('{"mudancas":[]}') == {"mudancas": []}
+    assert _extrair_json('```json\n{"mudancas":[]}\n```') == {"mudancas": []}
+
+
+def test_recusa_resposta_invalida():
+    try:
+        _extrair_json("não é JSON")
+        assert False
+    except ErroProvedor:
+        pass
+
+
+def test_limite_de_entrada():
+    try:
+        _entrada({"texto": "x" * 200_001})
+        assert False
+    except ErroProvedor:
+        pass
+
+
+def test_disponibilidade_depende_das_variaveis():
+    anterior_openai, anterior_anthropic = os.environ.pop("OPENAI_API_KEY", None), os.environ.pop("ANTHROPIC_API_KEY", None)
+    try:
+        assert provedores_disponiveis() == {"simulado": True, "openai": False, "anthropic": False}
+        os.environ["OPENAI_API_KEY"] = "teste-seguro"
+        assert provedores_disponiveis()["openai"] is True
+    finally:
+        if anterior_openai is not None: os.environ["OPENAI_API_KEY"] = anterior_openai
+        else: os.environ.pop("OPENAI_API_KEY", None)
+        if anterior_anthropic is not None: os.environ["ANTHROPIC_API_KEY"] = anterior_anthropic
+
+
+def test_nao_entrega_provedor_sem_chave():
+    anterior = os.environ.pop("ANTHROPIC_API_KEY", None)
+    try:
+        try: obter_provedor("anthropic"); assert False
+        except ErroProvedor: pass
+    finally:
+        if anterior is not None: os.environ["ANTHROPIC_API_KEY"] = anterior
+
+
+if __name__ == "__main__":
+    falhas = 0
+    for nome, funcao in list(globals().items()):
+        if nome.startswith("test_"):
+            try: funcao(); print("ok  ", nome)
+            except Exception as erro: falhas += 1; print("FALHA", nome, "-", erro)
+    sys.exit(1 if falhas else 0)

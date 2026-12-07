@@ -67,6 +67,7 @@ python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
 python geradores/test_gerar_pptx.py
 python motor/test_motor.py
+python motor/test_provedores.py
 python test_aplicativo.py
 
 # aplicativo local (http://127.0.0.1:5000)
