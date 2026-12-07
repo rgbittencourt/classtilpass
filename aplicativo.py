@@ -138,6 +138,7 @@ def trocar_acesso():
         api = _api_classclavis() if _classclavis_ativo() else normalizar_api(body.get("apiBase"))
         sessao = trocar_concessao(api, body.get("grant"))
     except AcessoNegado as error:
+        app.logger.warning("Troca de concessão recusada: %s", error)
         return jsonify(error=str(error)), 403
     response = make_response(jsonify(status="autorizado", permanent=bool(sessao.get("permanent"))))
     response.set_cookie(COOKIE_CLASSCLAVIS, sessao["sessionToken"], httponly=True, secure=_classclavis_ativo(),

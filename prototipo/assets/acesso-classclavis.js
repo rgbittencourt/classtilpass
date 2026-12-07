@@ -12,13 +12,15 @@
     const endpoint = apiBase && grant ? "/acesso/trocar" : "/acesso/verificar";
     const body = apiBase && grant ? { apiBase, grant } : {};
     const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!response.ok) throw new Error("access_denied");
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "access_denied");
     const remaining = Math.max(0, 900 - (Date.now() - started));
     await new Promise(resolve => setTimeout(resolve, remaining));
     location.replace("/");
   }
 
-  validate().catch(() => {
+  validate().catch((error) => {
+    console.warn("ClassTilpass: acesso recusado pelo ClassClavis", error.message);
     document.body.classList.add("classclavis-denied");
     title.textContent = "Abra o ClassTilpass pelo ClassAtrium";
     message.textContent = "O endereço direto não libera a adaptação de materiais. Entre pelo ClassAtrium para confirmar sua identidade e sua licença.";
