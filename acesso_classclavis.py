@@ -26,7 +26,12 @@ def normalizar_api(valor):
 
 def _post(api, caminho, token, opener=urlopen):
     request = Request(f"{normalizar_api(api)}{caminho}", data=b"{}", method="POST",
-                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Content-Type": "application/json",
+                          "Accept": "application/json",
+                          "User-Agent": "ClassTilpass/0.15.3 (+https://github.com/rgbittencourt/classtilpass)",
+                      })
     try:
         with opener(request, timeout=10) as response:
             return response.status, json.loads(response.read().decode("utf-8"))
