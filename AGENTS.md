@@ -12,7 +12,7 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 6. Em prova, toda reescrita de enunciado traz alerta de construto. Nunca resolver a atividade nem usar o item avaliado como exemplo resolvido.
 7. Regras de lacuna (R-005, R-011, R-013) e qualquer adaptação sem evidência só por opção do professor, com o aviso fixo: "A evidência levantada não sustenta esta adaptação."
 8. R-001 e R-006: por decisão do dono (2026-12-06), podem ser oferecidas apenas como opção explícita com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência. Enquanto `rules.yaml` e os testes não forem atualizados (tarefa de M1), o motor as trata como proibição.
-9. Formatos vinculados: PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX. O original nunca é sobrescrito. A única integração de conteúdo possível é com o ClassAtelier, pelo HTML; os demais aplicativos não são origem nem destino.
+9. Formatos vinculados: HTML→HTML, PPTX→PPTX e DOCX→DOCX; PDF oferece PDF adaptado ou DOCX editável reconstruído. O original nunca é sobrescrito. A única integração de conteúdo possível é com o ClassAtelier, pelo HTML; os demais aplicativos não são origem nem destino.
 10. Não adicionar regra sem fonte nem subir nível de evidência sem ler a fonte primária. Não editar `rules.yaml` sem o dono do projeto.
 
 ## Mapa dos documentos
@@ -67,6 +67,7 @@ python geradores/test_gerar_docx.py
 python geradores/test_gerar_html.py
 python geradores/test_gerar_pptx.py
 python geradores/test_gerar_pdf.py
+python geradores/test_gerar_docx_de_pdf.py
 python motor/test_motor.py
 python motor/test_provedores.py
 python test_aplicativo.py

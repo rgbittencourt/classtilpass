@@ -4,16 +4,16 @@ Estado: decisão do responsável pelo projeto em 2026-12-07.
 
 ## Finalidade
 
-O ClassTilpass recebe um material didático existente, aplica adaptações escolhidas pelo professor e devolve o material **no mesmo formato em que entrou**. Ele não é uma ferramenta de autoria do zero, diagnóstico ou avaliação.
+O ClassTilpass recebe um material didático existente, aplica adaptações escolhidas pelo professor e devolve uma cópia. HTML, PPTX e DOCX mantêm o formato; PDF pode permanecer PDF ou virar um DOCX textual editável reconstruído. Ele não é uma ferramenta de autoria do zero, diagnóstico ou avaliação.
 
 | Material recebido | Formato | Material devolvido |
 |---|---|---|
-| Aula ou outro documento fechado | PDF | PDF adaptado |
+| Aula ou outro documento fechado | PDF | PDF adaptado ou DOCX editável reconstruído |
 | Aula exportada pelo ClassAtelier | HTML | HTML adaptado |
 | Apresentação de slides | PPTX | PPTX adaptado |
 | Exercícios, atividades ou avaliações editáveis | DOCX | DOCX adaptado |
 
-Não há conversão escolhida livremente entre formatos. O relatório de alterações pode ser baixado separadamente, mas não substitui o arquivo adaptado.
+Não há conversão livre entre formatos. A única exceção é PDF→DOCX, oferecida quando a editabilidade for mais importante que a fidelidade visual. O relatório de alterações pode ser baixado separadamente, mas não substitui o arquivo adaptado.
 
 ## Como o professor informa a necessidade
 
@@ -47,7 +47,7 @@ Não haverá integração de conteúdo com ClassAuthor, ClassElenchos, ClassAcer
 
 ## Requisitos de preservação
 
-- O formato de saída é sempre igual ao formato de entrada.
+- O formato de saída é igual ao de entrada, exceto pela opção explícita PDF→DOCX editável.
 - O original nunca é sobrescrito; o resultado é um novo arquivo.
 - Somente partes explicitamente editáveis podem mudar.
 - Elementos não alterados devem conservar conteúdo, ordem e, na medida tecnicamente possível, aparência, estilos, mídia, metadados e acessibilidade.
@@ -62,5 +62,5 @@ Não haverá integração de conteúdo com ClassAuthor, ClassElenchos, ClassAcer
 - escolher adaptação apenas pelo nome de uma condição;
 - avaliar ou atribuir nota;
 - entregar respostas de exercícios;
-- converter livremente entre PDF, HTML, PPTX e DOCX;
+- converter livremente entre formatos, além da opção controlada PDF→DOCX;
 - integrar conteúdo com aplicativos diferentes do ClassAtelier.

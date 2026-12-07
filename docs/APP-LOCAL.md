@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.11.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.12.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -17,14 +17,14 @@ Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudant
 
 ## Formatos e limites atuais
 
-| Entrada | Leitura e revisão | Saída no mesmo formato |
+| Entrada | Leitura e revisão | Saída disponível |
 |---|---:|---:|
 | HTML, inclusive do ClassAtelier | sim | sim |
 | DOCX | sim | sim |
-| PDF com texto selecionável | sim | sim, com estratégia conservadora e conferência visual obrigatória |
+| PDF com texto selecionável | sim | PDF conservador ou DOCX editável reconstruído |
 | PPTX | sim | sim, com conferência visual obrigatória |
 
-No PPTX, reescritas preservam a formatação principal da caixa e inserções criam uma nova caixa abaixo da original; o relatório sempre pede conferência de quebras de linha, sobreposição e encaixe. No PDF, o gerador remove de fato o texto original antes de inserir o adaptado, para não deixar conteúdo oculto prejudicando busca e leitores de tela. Ele recusa texto que não cabe na área e novas inserções quando não detecta espaço livre suficiente. Fundos complexos e tipografia podem não ser preservados, portanto a conferência visual é obrigatória. PDF digitalizado sem texto selecionável continua fora do escopo. O arquivo original nunca é sobrescrito.
+No PPTX, reescritas preservam a formatação principal da caixa e inserções criam uma nova caixa abaixo da original; o relatório sempre pede conferência de quebras de linha, sobreposição e encaixe. No PDF, o professor escolhe entre duas saídas. O PDF conservador remove de fato o texto original antes de inserir o adaptado, recusa texto que não cabe e novas inserções sem espaço livre. O DOCX editável reconstrói a ordem textual, aplica as mudanças aprovadas e facilita ajustes posteriores, mas não preserva integralmente layout, figuras, fórmulas ou paginação. As duas opções exigem comparação com o PDF original. PDF digitalizado sem texto selecionável continua fora do escopo. O arquivo original nunca é sobrescrito.
 
 ## Como executar
 
@@ -71,6 +71,6 @@ Esta versão local não possui prazo automático de expurgo. Os materiais, resul
 
 ## Verificação
 
-O teste `test_aplicativo.py` cobre os fluxos completos de HTML, DOCX, PPTX e PDF, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
+O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
 
 Ainda é necessária inspeção visual manual em tela larga e em 390 px. A tentativa automatizada local pode falhar porque o navegador isolado da ferramenta de inspeção não alcança o servidor `127.0.0.1` do processo de desenvolvimento; isso não indica defeito do aplicativo.

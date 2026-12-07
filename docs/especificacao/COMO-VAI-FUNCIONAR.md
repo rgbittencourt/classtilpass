@@ -10,7 +10,7 @@ O que aparece como testado foi testado em ambiente temporário com LibreOffice, 
 4. **Conferir o que foi lido.** Lista de blocos por página ou slide, com o que é editável e o que não é. O professor corrige o que foi lido errado, por exemplo qual texto é o título do slide.
 5. **Receber sugestões.** O motor (ver `MOTOR-DE-SUGESTOES.md`) devolve mudanças pendentes.
 6. **Decidir.** Para cada mudança: aceitar, editar e aceitar, ou rejeitar. Ao exportar, pede nome de quem validou e data.
-7. **Baixar.** O resultado conserva o formato da entrada: PDF→PDF, HTML→HTML, PPTX→PPTX ou DOCX→DOCX. O arquivo traz o original mais as mudanças aceitas. Vem junto um relatório curto: o que mudou, por quê, base e alertas.
+7. **Baixar.** HTML, PPTX e DOCX conservam o formato. Para PDF, o professor escolhe PDF adaptado ou DOCX editável reconstruído. O arquivo traz somente mudanças aceitas e vem acompanhado de relatório de auditoria e alertas de fidelidade.
 
 ## 2. Telas
 
@@ -47,9 +47,9 @@ O modelo interno (`modelo/material.schema.json`) é neutro. Cada bloco tem tipo,
 
 ### Regra comum de saída
 
-O formato da saída é o mesmo da entrada. PPTX, DOCX e HTML são alterados sobre uma cópia do original. PDF continua sendo PDF, mas o aplicativo deve advertir quando não conseguir preservar com segurança sua estrutura ou aparência. Não há exportação XLSX ou Google Drive no escopo aprovado.
+PPTX, DOCX e HTML são alterados sobre uma cópia do original. PDF pode continuar PDF ou gerar um DOCX textual reconstruído. A opção DOCX prioriza editabilidade e precisa advertir que layout, figuras, fórmulas e paginação podem não ser preservados. Não há exportação XLSX ou Google Drive no escopo aprovado.
 
-### DOCX
+### DOCX reconstruído de PDF
 
 Reconstruído a partir dos blocos, não copiado: muda o desenho da página, não o conteúdo nem a ordem.
 
@@ -96,4 +96,4 @@ Histórico inicialmente local. Sem dados de alunos. Interesses só se o professo
 
 ## 9. Fora do escopo
 
-Criar conteúdo completo, avaliar alunos, diagnosticar, gerar imagens (primeira versão), converter livremente entre formatos ou integrar conteúdo com qualquer aplicativo diferente do ClassAtelier.
+Criar conteúdo completo, avaliar alunos, diagnosticar, gerar imagens (primeira versão), converter livremente entre formatos além de PDF→DOCX ou integrar conteúdo com qualquer aplicativo diferente do ClassAtelier.

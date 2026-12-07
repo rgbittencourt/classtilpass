@@ -196,6 +196,39 @@ def test_fluxo_pdf_remove_texto_antigo_e_exporta_copia():
         pasta.cleanup()
 
 
+def test_fluxo_pdf_pode_entregar_docx_editavel_reconstruido():
+    pasta, cliente = cliente_temporario()
+    try:
+        arquivo = Path(pasta.name) / "atividade.pdf"
+        desenho = canvas.Canvas(str(arquivo), pagesize=A4)
+        desenho.setFont("Helvetica", 12)
+        desenho.drawString(50, 760, "Leia o enunciado. Depois resolva a atividade.")
+        desenho.drawString(50, 700, "Este trecho deve permanecer igual.")
+        desenho.save()
+        resposta = cliente.post("/materiais", data={
+            "arquivo": (io.BytesIO(arquivo.read_bytes()), "atividade.pdf"),
+            "tipo": "atividade", "nivel": "medio", "objetivo": "Compreender a sequência",
+            "disciplina": "Matemática", "ano": "1º ano", "familiaridade": "iniciante",
+        }, content_type="multipart/form-data")
+        trabalho_id = resposta.headers["Location"].split("/")[2]
+        cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas",
+        })
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+            "decisao_m1": "aceita", "validado_por": "Prof. Teste", "saida_pdf": "docx",
+        })
+        assert resposta.headers["Location"].endswith("/resultado")
+        download = cliente.get(f"/trabalhos/{trabalho_id}/baixar/arquivo")
+        adaptado = Path(pasta.name) / "adaptado.docx"
+        adaptado.write_bytes(download.data)
+        texto = "\n".join(p.text for p in Document(adaptado).paragraphs)
+        assert download.status_code == 200 and "Passo 1" in texto
+        assert "Este trecho deve permanecer igual." in texto
+        assert "reconstruída pelo ClassTilpass" in texto
+    finally:
+        pasta.cleanup()
+
+
 def test_identificador_invalido_retorna_404():
     pasta, cliente = cliente_temporario()
     try:

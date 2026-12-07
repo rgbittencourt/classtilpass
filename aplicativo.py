@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 
 from geradores.gerar_docx import gerar_docx
+from geradores.gerar_docx_de_pdf import gerar_docx_de_pdf
 from geradores.gerar_html import gerar_html
 from geradores.gerar_pdf import gerar_pdf
 from geradores.gerar_pptx import gerar_pptx
@@ -198,13 +199,21 @@ def revisao(trabalho_id):
     if contexto["formato"] not in EXPORTAVEIS:
         flash(f"A revisão foi salva, mas a exportação {contexto['formato'].upper()} ainda não está implementada.", "erro")
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    formato_saida = contexto["formato"]
+    if contexto["formato"] == "pdf":
+        formato_saida = request.form.get("saida_pdf", "pdf")
+        if formato_saida not in ("pdf", "docx"):
+            formato_saida = "pdf"
     original = pasta / f"original.{contexto['formato']}"
-    destino = pasta / f"adaptado.{contexto['formato']}"
+    destino = pasta / f"adaptado.{formato_saida}"
     geradores = {"docx": gerar_docx, "html": gerar_html, "htm": gerar_html,
                  "pptx": gerar_pptx, "pdf": gerar_pdf}
-    relatorio = geradores[contexto["formato"]](original, material, destino)
+    if contexto["formato"] == "pdf" and formato_saida == "docx":
+        relatorio = gerar_docx_de_pdf(original, material, destino)
+    else:
+        relatorio = geradores[contexto["formato"]](original, material, destino)
     _gravar_json(pasta, "relatorio.json", relatorio)
-    contexto["status"] = "exportado"
+    contexto.update({"status": "exportado", "formato_saida": formato_saida})
     _gravar_json(pasta, "contexto.json", contexto)
     return redirect(url_for("resultado", trabalho_id=trabalho_id))
 
@@ -220,8 +229,9 @@ def baixar(trabalho_id, tipo):
     pasta = _pasta(trabalho_id)
     contexto = _ler_json(pasta, "contexto.json")
     if tipo == "arquivo":
-        caminho = pasta / f"adaptado.{contexto['formato']}"
-        nome = f"{Path(contexto['arquivo_original']).stem}-adaptado.{contexto['formato']}"
+        formato_saida = contexto.get("formato_saida", contexto["formato"])
+        caminho = pasta / f"adaptado.{formato_saida}"
+        nome = f"{Path(contexto['arquivo_original']).stem}-adaptado.{formato_saida}"
     elif tipo == "relatorio":
         caminho, nome = pasta / "relatorio.json", "relatorio-classtilpass.json"
     else:

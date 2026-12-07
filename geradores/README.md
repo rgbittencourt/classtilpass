@@ -54,6 +54,19 @@ python geradores/gerar_pdf.py original.pdf material.json adaptado.pdf --relatori
 - preserva páginas e elementos não selecionados, mas fundos complexos e tipografia exigem conferência visual;
 - recusa a exportação se o texto original mudou depois da revisão.
 
+## PDF → DOCX editável reconstruído
+
+```bash
+python geradores/gerar_docx_de_pdf.py original.pdf material.json adaptado.docx --relatorio relatorio.json
+```
+
+- reconstrói o texto em um novo DOCX, organizado por página;
+- aplica somente mudanças aceitas ou editadas;
+- mantém títulos, questões, listas, tabelas textuais e linhas de resposta em estruturas editáveis;
+- não incorpora automaticamente as figuras extraídas do PDF e deixa um aviso no ponto correspondente;
+- não promete preservar fontes, fundos, composição visual ou número de páginas;
+- inclui no próprio documento um aviso para comparação com o PDF original.
+
 ## Limites desta versão
 
 - o fluxo funcional liga leitura, revisão e exportação para os quatro formatos;

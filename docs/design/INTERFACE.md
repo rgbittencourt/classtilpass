@@ -1,6 +1,6 @@
 # Interface do ClassTilpass (rascunho 0.4.0)
 
-Escopo funcional atualizado em 2026-12-07: PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX. A única integração de conteúdo possível é com o ClassAtelier. Ver `docs/especificacao/ESCOPO-DO-PRODUTO.md`.
+Escopo funcional atualizado em 2026-12-07: PDF→PDF ou DOCX editável; HTML→HTML, PPTX→PPTX e DOCX→DOCX. A única integração de conteúdo possível é com o ClassAtelier. Ver `docs/especificacao/ESCOPO-DO-PRODUTO.md`.
 
 Fontes de design lidas em 2026-12-05:
 
@@ -61,7 +61,7 @@ As três etapas aparecem numa barra no topo das telas de trabalho: `01 Material`
 
 ### 3.1 Entrada
 
-Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Título: "Adapte o material, *sem mudar o que ele ensina.*" O cartão aceita **PDF, HTML, PPTX ou DOCX**, identifica o formato, pede o tipo (aula, atividade, exercícios ou prova) e informa que a saída terá o mesmo formato. Nota: "Não envie arquivo com nome ou dados de alunos." O HTML pode vir por upload ou, futuramente, do ClassAtelier.
+Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Título: "Adapte o material, *sem mudar o que ele ensina.*" O cartão aceita **PDF, HTML, PPTX ou DOCX**, identifica o formato e pede o tipo. HTML, PPTX e DOCX mantêm o formato; PDF oferece PDF ou DOCX editável na revisão. Nota: "Não envie arquivo com nome ou dados de alunos." O HTML pode vir por upload ou, futuramente, do ClassAtelier.
 
 ### 3.2 Material
 
@@ -88,7 +88,7 @@ O original não é alterado. Duas colunas iguais, original e adaptado, com inter
 | Removido | `−` antes do item | texto tachado em `#4A5263` |
 | Reescrito | `~` antes do item | borda esquerda de 3 px em `#D3B56E` |
 
-Cada item tem `Aceitar`, `Editar` e `Rejeitar`. O painel `Currículo e construto` lista o que pode alterar o objetivo informado ou o que a questão mede. O painel `Saída` informa o formato detectado e o nome do novo arquivo no mesmo formato; oferece relatório separado das mudanças e uma referência local opcional ao plano pedagógico, sem nome do estudante. A ação principal é `Validar e exportar [FORMATO]`.
+Cada item tem `Aceitar`, `Editar` e `Rejeitar`. O painel `Currículo e construto` lista o que pode alterar o objetivo informado ou o que a questão mede. O painel `Saída` informa o formato detectado; para PDF, permite escolher PDF conservador ou DOCX reconstruído, com as diferenças explicadas. Oferece relatório separado e uma referência local opcional ao plano pedagógico, sem nome do estudante.
 
 ### 3.5 Histórico
 
