@@ -1,0 +1,80 @@
+# Instruções para agentes de código (Codex, Claude Code, Manus ou similar)
+
+Leia nesta ordem: este arquivo, `docs/especificacao/COMO-VAI-FUNCIONAR.md`, `docs/especificacao/MOTOR-DE-SUGESTOES.md`, `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`, `data/rules.yaml`, `data/regras-arquivo.yaml`, `modelo/README.md`.
+
+## Objetivo
+
+Construir o ClassTilpass: o professor envia um material que já existe (aula, atividade, exercícios ou prova), informa nível, objetivo de aprendizagem e barreiras, recebe sugestões de adaptação, decide uma a uma e baixa o material adaptado. A ferramenta não cria conteúdo do zero e não avalia alunos. Cada sugestão mostra a regra, o nível de evidência e as limitações, vindos de `data/rules.yaml` e nunca do texto da IA.
+
+## Decisões já tomadas (não reabrir sem o dono do projeto)
+
+- Entrada: **PDF para documentos** (aulas, provas, listas) e **PPTX para slides**. PDF de slides não é lido: testado com dois conjuntos de 58 slides, o leitor produziu cerca de 3 vezes mais títulos que slides, tratou caixas decorativas como tabelas e misturou colunas.
+- O ClassAuthor nunca será integrado. ClassAtelier e ClassElenchos talvez no futuro; o esquema já aceita `classatelier` e `classelenchos` como origem.
+- Saídas desejadas: PDF, DOCX, PPTX, XLSX e formatos do Google Drive. Ordem de construção: DOCX, PPTX, PDF, depois XLSX e Drive.
+- Atende ensino fundamental, médio e superior. A intensidade das adaptações depende da familiaridade da turma com o assunto (ver base teórica, efeito de reversão de expertise).
+- Provedores de IA: OpenAI e/ou Anthropic, com chave do dono do projeto em variável de ambiente. O nome do modelo é configuração, não vai fixo no código.
+- Histórico inicialmente local. Sem decisão sobre hospedagem institucional, escopos do Google Drive e consentimento; não decidir sozinho.
+
+## Invariantes (testes devem garantir)
+
+1. Nenhuma mudança vale sem decisão do professor. Toda sugestão nasce `pendente`. Aceitar, editar ou rejeitar exige nome de quem validou e data.
+2. Evidência, aplicabilidade, limitações e fontes vêm de `rules.yaml` e `teorias.yaml`. A IA nunca cita fonte nem afirma evidência.
+3. Só blocos `editavel: true` mudam. Figura, fórmula, linha de resposta e rodapé nunca.
+4. Sem dados de alunos no repositório, nos logs, nos prompts ou nos arquivos de teste. Interesses do aluno (R-012) só o mínimo, validados pelo professor, com consentimento (LGPD).
+5. Chave de API só em variável de ambiente. Nunca em formulário, arquivo versionado ou log.
+6. Em prova, toda mudança de enunciado traz alerta de que pode alterar o que a questão mede. A ferramenta nunca resolve a atividade nem dá a resposta, e nunca coloca exemplo resolvido do próprio item avaliado.
+7. Regras de lacuna (R-005, R-011, R-013) só aparecem se o professor marcar, com o rótulo "sem evidência direta".
+8. R-001 e R-006 são proibições: nada de estilo de aprendizagem, fonte "para dislexia", cor ou filtro como adaptação baseada em evidência.
+9. O arquivo final é o original mais as mudanças aceitas. Nenhuma mudança silenciosa.
+10. Reordenar leitura ou marcar título em slide só depois que o professor confirmar qual texto é o título.
+
+## Estado do repositório (2026-12-06)
+
+| Peça | Estado |
+|---|---|
+| `prototipo/` (HTML estático 0.3.x) | Maquete. Não lê arquivo. Telas alteradas nunca foram renderizadas; alinhamento em 390 px não verificado. Versões inconsistentes entre telas |
+| `data/rules.yaml` | 13 regras em rascunho. Não há verificação de `regra_id` contra ele nos modelos |
+| `data/teorias.yaml` | 3 teorias (T-001 a T-003). R-002, R-004 e R-008 constam como lacuna teórica; a base está agora em `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` e precisa migrar (M1) |
+| `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
+| `modelo/material.schema.json` | Versão enviada aceita origem `pdf`, `classatelier`, `classelenchos`. **Inconsistente com o leitor de PPTX** (ver M0) |
+| `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Enviados e funcionando em teste manual com uma prova de 4 páginas, duas aulas em PDF (33 e 27 páginas) e dois conjuntos de 58 slides |
+| `modelo/test_*.py` | O repositório tem 14 testes do validador e 6 do leitor de PDF (versão antiga) |
+| Gerador de DOCX, motor de sugestões, aplicativo | **Não estão no repositório.** Existiram em ambiente temporário. Especificados em `docs/especificacao/` |
+| Gerador de PPTX, PDF, XLSX, Drive | Não existem. Há só prova de conceito de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
+
+## Plano de construção
+
+**M0. Consertar a consistência do modelo.** Atualizar `material.schema.json`: origem `pptx`; tipos de bloco `rodape` (não editável) e `nota`; mudança com `justificativa` (texto) e `alertas` (lista de textos); `regra_id` com padrão `^[RA]-[0-9]{3}$` (famílias R e A); `origem.forma_id` opcional no bloco (identificador da forma no PPTX). Atualizar o leitor de PDF para a versão descrita no `modelo/README.md` (ignorar retângulo maior que 60% da página como tabela; margem pela moda das posições; título só por fonte maior ou negrito a partir de 14 pt, juntando linhas de título; fórmula por símbolos matemáticos). Testes alvo: validador 17, leitor de PDF 10 (inclui retângulo de fundo, número de página na margem, título por fonte, fórmula não editável), leitor de PPTX 10 (título pelo maior texto, figura traz texto alternativo e não é editável, rodapé não editável, diagnóstico conta slides sem marcador de título e figura só com nome de arquivo como texto alternativo). Todos com arquivos sintéticos gerados na hora.
+
+**M1. Base teórica nos dados.** Migrar T-004 (aprendizagem multimídia) e T-005 (autorregulação) de `BASE-TEORICA-POR-ADAPTACAO.md` para `data/teorias.yaml` e as fontes novas para `docs/evidence/sources.bib`; tirar R-002, R-004 e R-008 de `lacunas_teoricas` e ligá-las às teorias; rodar `ferramentas/validar_dados.py`. Corrigir a contagem de efeito de R-008 (ver ficha da regra).
+
+**M2. Gerador de DOCX** conforme `COMO-VAI-FUNCIONAR.md`, com auditoria e testes. Critério de aceite: o texto do DOCX gerado, sem mudanças, tem exatamente as mesmas palavras, na mesma ordem, que os blocos do modelo; só mudanças aceitas ou editadas entram; mudança em bloco não editável é recusada pelo validador.
+
+**M3. Motor de sugestões** conforme `MOTOR-DE-SUGESTOES.md`, com provedor simulado para teste e provedores OpenAI e Anthropic. Critério de aceite: toda resposta inválida da IA é descartada com motivo registrado, e nada passa de pendente sem ação do professor.
+
+**M4. Aplicativo local** (Python, poucas dependências): envio de arquivo, formulário, revisão, download. Testar fluxo completo com o provedor simulado e depois com chave real. Verificar a interface em navegador, em 390 px e em tela larga.
+
+**M5. Gerador de PPTX** por edição no lugar, depois PDF (DOCX para PDF com LibreOffice ou equivalente), depois XLSX e Google Drive. Conferir renderização antes e depois por diferença de pixels e avisar slide alterado fora do esperado.
+
+**M6. Qualidade e piloto.** Leitor de tela real, contraste automático integral, teste com professores, piloto com grupo controle e testes de retenção. Os contrastes abaixo de AA no padrão central continuam sem decisão do dono do projeto.
+
+## Não fazer
+
+- Não adicionar regra sem fonte e nível de evidência. Não subir o nível de uma regra sem ler a fonte primária.
+- Não gerar imagens automaticamente na primeira versão.
+- Não usar PDF de slides como entrada.
+- Não gravar materiais dos professores no repositório. Fixtures são sintéticos.
+- Não prometer em texto de interface o que a base teórica não sustenta. Use os textos de limitação das fichas.
+
+## Como rodar o que existe
+
+```
+pip install pyyaml jsonschema pdfplumber python-pptx python-docx reportlab pillow
+python ferramentas/validar_dados.py
+python modelo/test_validar.py
+python modelo/test_leitor_pdf.py
+```
+
+## Pendências que dependem do dono do projeto
+
+Hospedagem institucional e provedor; escopos do Google Drive e consentimento; contrastes abaixo de AA; quais barreiras e perfis entram na primeira versão (`profiles.yaml` ainda não existe); o que XLSX deve exportar; teste dos DOCX e PPTX gerados no Word e no PowerPoint (só foram renderizados no LibreOffice).

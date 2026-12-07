@@ -1,0 +1,85 @@
+# Verificações técnicas do arquivo. Família A, independente das barreiras do aluno.
+# Nível: pratica_normativa. Orientação publicada, não prova de efeito na aprendizagem.
+# Nenhuma correção é aplicada sem o professor. Rascunho 0.3, 2026-12-06.
+# regra_id das mudanças deve aceitar o padrão ^[RA]-[0-9]{3}$ (ver AGENTES.md, M0).
+
+- id: A-001
+  aplica_a: pptx
+  verificacao: Todo slide tem texto no marcador de título do PowerPoint.
+  resultado_medido: 58 de 58 slides sem marcador de título em dois conjuntos testados.
+  correcao: com_confirmacao
+  nota: Não converter texto em marcador de título sem teste no PowerPoint. O título inferido pelo maior texto errou em 3 de 58 slides.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://www.ssa.gov/accessibility/checklists/MS_PowerPoint_508_Compliance_Checklist.pdf
+
+- id: A-002
+  aplica_a: pptx
+  verificacao: O título é o primeiro na ordem de leitura do slide.
+  resultado_medido: Título primeiro em 1 de 58 slides.
+  correcao: com_confirmacao
+  nota: A ordem de leitura é a ordem dos objetos no arquivo. Reordenar muda a sobreposição visual; conferir a renderização.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://www.alberta.ca/system/files/psc-myaps-guide-accessible-powerpoint.pdf
+    - https://support.microsoft.com/en-us/powerpoint/make-slides-easier-to-read-by-using-the-reading-order-pane
+
+- id: A-003
+  aplica_a: pptx
+  verificacao: Texto com 18 pt ou mais.
+  resultado_medido: 72 a 73% dos trechos com tamanho explícito abaixo de 18 pt; menor fonte 10 pt.
+  correcao: com_confirmacao
+  nota: Aumentar fonte pode estourar a caixa; medir antes e depois.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://support.microsoft.com/pt-br/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities
+
+- id: A-004
+  aplica_a: [docx, pptx]
+  verificacao: Toda figura com significado tem texto alternativo que a descreve, e não só o nome do arquivo.
+  resultado_medido: Slides testados com texto alternativo útil em todas as figuras; logotipo da prova sem texto alternativo.
+  correcao: nunca_automatica
+  nota: A descrição é do professor. Figura decorativa pode ser marcada como decorativa.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities
+
+- id: A-005
+  aplica_a: docx
+  verificacao: Títulos com estilos de título, em ordem lógica e sem pular nível.
+  correcao: automatica_no_gerador
+  nota: Em prova sem título identificado, o documento fica sem Título 1 e o gerador avisa.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities
+    - https://www.wipo.int/documents/d/accessibility/docs-accessible-word-and-pdf-creation.pdf
+
+- id: A-006
+  aplica_a: docx
+  verificacao: Tabelas só para dados, com linha de cabeçalho e sem células mescladas ou vazias.
+  resultado_medido: Tabela de cabeçalho da prova testada com 16 células vazias e sem linha de cabeçalho identificável.
+  correcao: com_confirmacao
+  nota: Tabelas de layout, como cabeçalho de prova, merecem decisão do professor.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities
+    - https://www.wipo.int/documents/d/accessibility/docs-accessible-word-and-pdf-creation.pdf
+
+- id: A-007
+  aplica_a: docx
+  verificacao: Sem parágrafos vazios para espaçamento e sem sequências de sublinhados em formulários impressos.
+  correcao: automatica_no_gerador
+  nota: Linhas de resposta viram parágrafos com guia sublinhada. Não testado com leitor de tela.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://www.wipo.int/documents/d/accessibility/docs-accessible-word-and-pdf-creation.pdf
+    - https://digital-accessibility.northeastern.edu/document-accessibility-checklist-microsoft-word/
+
+- id: A-008
+  aplica_a: docx
+  verificacao: Idioma do documento definido e título do documento preenchido nas propriedades.
+  correcao: automatica_no_gerador
+  nota: Idioma pt-BR.
+  nivel_evidencia: pratica_normativa
+  fontes_url:
+    - https://doit.illinois.gov/initiatives/accessibility/guides/word.html
