@@ -75,6 +75,26 @@ def test_origem_classauthor_recusada():
     assert variante(lambda m: m["origem"].update(tipo="classauthor"))
 
 
+def test_quatro_formatos_de_entrada_aceitos():
+    for formato in ("pdf", "html", "pptx", "docx"):
+        assert variante(lambda m, f=formato: m["origem"].update(tipo=f)) == []
+
+
+def test_regra_de_acessibilidade_aceita():
+    assert variante(lambda m: m["mudancas"][0].update(regra_id="A-001")) == []
+
+
+def test_rodape_nao_pode_ser_editavel():
+    assert variante(lambda m: blocos(m)[0].update(tipo="rodape", editavel=True))
+
+
+def test_metadados_da_sugestao_aceitos():
+    assert variante(lambda m: m["mudancas"][0].update(
+        justificativa="Reduzir a carga extrínseca.",
+        alertas=["Conferir se o objetivo foi preservado."],
+    )) == []
+
+
 if __name__ == "__main__":
     import sys
     falhas = 0

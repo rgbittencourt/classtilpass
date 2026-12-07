@@ -12,7 +12,7 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 6. Em prova, toda reescrita de enunciado traz alerta de construto. Nunca resolver a atividade nem usar o item avaliado como exemplo resolvido.
 7. Regras de lacuna (R-005, R-011, R-013) e qualquer adaptação sem evidência só por opção do professor, com o aviso fixo: "A evidência levantada não sustenta esta adaptação."
 8. R-001 e R-006: por decisão do dono (2026-12-06), podem ser oferecidas apenas como opção explícita com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência. Enquanto `rules.yaml` e os testes não forem atualizados (tarefa de M1), o motor as trata como proibição.
-9. Entrada: PDF para documentos, PPTX para slides. PDF de slides não é lido. O ClassAuthor nunca é origem.
+9. Formatos vinculados: PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX. O original nunca é sobrescrito. A única integração de conteúdo possível é com o ClassAtelier, pelo HTML; os demais aplicativos não são origem nem destino.
 10. Não adicionar regra sem fonte nem subir nível de evidência sem ler a fonte primária. Não editar `rules.yaml` sem o dono do projeto.
 
 ## Mapa dos documentos
@@ -60,6 +60,7 @@ pip install pyyaml jsonschema pdfplumber python-pptx python-docx reportlab pillo
 python ferramentas/validar_dados.py
 python modelo/test_validar.py
 python modelo/test_leitor_pdf.py
+python modelo/test_leitor_pptx.py
 ```
 
 ## Primeira tarefa

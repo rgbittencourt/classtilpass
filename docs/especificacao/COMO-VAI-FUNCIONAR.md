@@ -1,16 +1,16 @@
-# Como vai funcionar (especificação 0.3, 2026-12-06)
+# Como vai funcionar (especificação 0.4, 2026-12-07)
 
 O que aparece como testado foi testado em ambiente temporário com LibreOffice, nunca no Word ou no PowerPoint.
 
 ## 1. Fluxo do professor
 
-1. **Enviar o arquivo.** PDF (aula, prova, lista, atividade) ou PPTX (slides). PDF digitalizado e PDF de slides são recusados com mensagem clara.
+1. **Enviar o arquivo.** PDF, HTML gerado pelo ClassAtelier, PPTX ou DOCX. Arquivo protegido, PDF digitalizado sem OCR confiável e PDF de slides são recusados com mensagem clara.
 2. **Preencher o contexto.** Tipo do material; nível de ensino (fundamental, médio, superior, pós-graduação, outro); disciplina; ano ou período; **objetivo de aprendizagem** (obrigatório); **familiaridade da turma com o assunto** (iniciante, intermediária, avançada; obrigatória, porque muda quais regras se aplicam); observação livre.
-3. **Escolher barreiras.** Caixas de seleção montadas a partir de `barreiras_sugeridas` do `rules.yaml`. Opção separada: "incluir sugestões sem evidência direta" (regras de lacuna).
+3. **Escolher a necessidade.** O professor pode marcar condições/perfis (TDAH, autismo, dislexia, discalculia etc.) ou barreiras observadas (leitura, visão, atenção, instruções, matemática etc.). Perfis apenas pré-selecionam barreiras, que aparecem para confirmação. Opção separada: "incluir sugestões sem evidência direta" (regras de lacuna).
 4. **Conferir o que foi lido.** Lista de blocos por página ou slide, com o que é editável e o que não é. O professor corrige o que foi lido errado, por exemplo qual texto é o título do slide.
 5. **Receber sugestões.** O motor (ver `MOTOR-DE-SUGESTOES.md`) devolve mudanças pendentes.
 6. **Decidir.** Para cada mudança: aceitar, editar e aceitar, ou rejeitar. Ao exportar, pede nome de quem validou e data.
-7. **Baixar.** DOCX primeiro; depois PPTX, PDF, XLSX e Drive. O arquivo traz o original mais as mudanças aceitas. Vem junto um relatório curto: o que mudou, por quê, base e alertas.
+7. **Baixar.** O resultado conserva o formato da entrada: PDF→PDF, HTML→HTML, PPTX→PPTX ou DOCX→DOCX. O arquivo traz o original mais as mudanças aceitas. Vem junto um relatório curto: o que mudou, por quê, base e alertas.
 
 ## 2. Telas
 
@@ -24,7 +24,7 @@ Interface em português do Brasil, acessível por teclado e leitor de tela, com 
 ## 3. O que acontece por dentro
 
 ```
-arquivo -> leitor (PDF ou PPTX) -> material (modelo interno, validado no esquema)
+arquivo -> leitor (PDF, HTML, PPTX ou DOCX) -> material (modelo interno, validado no esquema)
   -> professor confere a leitura -> motor (regras + IA) -> mudanças pendentes
   -> professor decide -> mudanças aceitas -> gerador do formato -> arquivo + relatório
 ```
@@ -38,12 +38,18 @@ O modelo interno (`modelo/material.schema.json`) é neutro. Cada bloco tem tipo,
 | PDF de prova | `leitor_pdf.py` | Prova de 4 páginas: 10 questões somando 10,0 pontos, 11 subitens, 6 opções, 14 linhas de resposta, 3 tabelas e 1 figura, todos reconhecidos |
 | PDF de aula | `leitor_pdf.py` | Duas aulas (33 e 27 páginas) lidas depois de dois ajustes; ainda há falsos títulos (linhas com fórmula, legendas) |
 | PPTX | `leitor_pptx.py` | Dois conjuntos de 58 slides: 1 título, 58 notas, rodapés e figuras com texto alternativo por slide |
-| ClassAtelier, ClassElenchos | futuro | O esquema já aceita |
+| HTML | a construir | Upload de HTML, principalmente o pacote gerado pelo ClassAtelier; preservar CSS, mídia, scripts permitidos e estrutura |
+| DOCX | a construir | Exercícios, atividades e avaliações; editar uma cópia preservando estilos e estrutura |
+| ClassAtelier | integração de conteúdo opcional | Única integração prevista; também deve funcionar por upload do HTML exportado |
 | Imagem escaneada | fora do escopo | Exige OCR; bloco por OCR precisa de `confianca` |
 
 ## 5. Saídas
 
-### DOCX (primeiro a construir)
+### Regra comum de saída
+
+O formato da saída é o mesmo da entrada. PPTX, DOCX e HTML são alterados sobre uma cópia do original. PDF continua sendo PDF, mas o aplicativo deve advertir quando não conseguir preservar com segurança sua estrutura ou aparência. Não há exportação XLSX ou Google Drive no escopo aprovado.
+
+### DOCX
 
 Reconstruído a partir dos blocos, não copiado: muda o desenho da página, não o conteúdo nem a ordem.
 
@@ -68,9 +74,13 @@ Reconstruído a partir dos blocos, não copiado: muda o desenho da página, não
 - Marcar o título como marcador de título do PowerPoint: não feito; só com teste no PowerPoint.
 - Aceite: nenhum slide fora do esperado muda na renderização acima do ruído (até 0,02% dos pixels).
 
-### PDF, XLSX, Google Drive
+### HTML
 
-PDF: gerar a partir do DOCX ou do PPTX adaptado; PDF acessível (etiquetado) não foi verificado. XLSX: o que exportar está por definir (tabelas do material? relatório de mudanças?). Drive: escopos mínimos e consentimento sem decisão.
+Editar uma cópia do pacote HTML. Preservar estrutura, CSS, mídia e comportamento que não seja alvo da adaptação. As alterações devem ser identificáveis por bloco e não podem quebrar os contratos usados pelo ClassAtelier.
+
+### PDF
+
+PDF: devolver um novo PDF. PDFs com texto e estrutura recuperáveis podem ser adaptados; arquivos digitalizados, protegidos, com várias colunas ou composição impossível de preservar exigem conferência ou recusa. PDF acessível etiquetado ainda não foi verificado.
 
 ## 6. Diagnóstico técnico do arquivo
 
@@ -86,4 +96,4 @@ Histórico inicialmente local. Sem dados de alunos. Interesses só se o professo
 
 ## 9. Fora do escopo
 
-Criar conteúdo, avaliar alunos, diagnosticar, gerar imagens (primeira versão), integrar o ClassAuthor.
+Criar conteúdo completo, avaliar alunos, diagnosticar, gerar imagens (primeira versão), converter livremente entre formatos ou integrar conteúdo com qualquer aplicativo diferente do ClassAtelier.

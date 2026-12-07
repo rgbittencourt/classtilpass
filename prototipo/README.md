@@ -4,14 +4,14 @@ Cinco páginas estáticas que mostram o fluxo descrito em [`docs/design/INTERFAC
 
 | Página | Etapa |
 |---|---|
-| `index.html` | Entrada: abrir material por PDF |
-| `material.html` | 1. Confirmar o que foi lido do PDF |
+| `index.html` | Entrada: abrir PDF, HTML, PPTX ou DOCX |
+| `material.html` | 1. Confirmar o que foi lido do arquivo |
 | `barreiras.html` | 2. Marcar barreiras e ver sugestões com base teórica e base empírica |
 | `revisao.html` | 3. Revisar as mudanças e validar |
 | `historico.html` | Registro das adaptações |
 
 - Abrir `index.html` no navegador. Precisa de internet para as fontes do Google e para as imagens do rodapé (IFSC e INOVALAB), como no exemplo do padrão.
-- **Dados fictícios.** Não há leitura de PDF, lógica de adaptação, dados de alunos nem chamada a serviço de IA.
+- **Dados fictícios.** Não há leitura real de arquivo, lógica de adaptação, dados de alunos nem chamada a serviço de IA.
 - Em `barreiras.html`, o painel de fonte da primeira sugestão abre já aberto, para mostrar o conteúdo. Cada botão "Ver base teórica e fontes" abre e fecha o painel dentro do cartão.
 - O texto das sugestões e dos painéis vem de `data/rules.yaml` (R-002, R-003 e R-012) e de `data/teorias.yaml`, e precisa de revisão por especialistas.
 

@@ -31,8 +31,9 @@
         "tipo": {
           "enum": [
             "pdf",
-            "classatelier",
-            "classelenchos"
+            "html",
+            "pptx",
+            "docx"
           ]
         },
         "nome_arquivo": {
@@ -41,6 +42,11 @@
         "paginas": {
           "type": "integer",
           "minimum": 1
+        },
+        "aplicativo_origem": {
+          "enum": [
+            "classatelier"
+          ]
         }
       }
     },
@@ -145,7 +151,9 @@
             "formula",
             "tabela",
             "lista",
-            "celula"
+            "celula",
+            "rodape",
+            "nota"
           ]
         },
         "ordem": {
@@ -182,9 +190,6 @@
         "origem": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "caixa"
-          ],
           "properties": {
             "caixa": {
               "type": "array",
@@ -193,6 +198,10 @@
               },
               "minItems": 4,
               "maxItems": 4
+            },
+            "forma_id": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         }
@@ -205,7 +214,8 @@
                 "enum": [
                   "figura",
                   "formula",
-                  "linha_resposta"
+                  "linha_resposta",
+                  "rodape"
                 ]
               }
             },
@@ -290,7 +300,16 @@
         },
         "regra_id": {
           "type": "string",
-          "pattern": "^R-[0-9]{3}$"
+          "pattern": "^[RA]-[0-9]{3}$"
+        },
+        "justificativa": {
+          "type": "string"
+        },
+        "alertas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "versao_regras": {
           "type": "string"

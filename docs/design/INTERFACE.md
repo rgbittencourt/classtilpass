@@ -1,4 +1,6 @@
-# Interface do ClassTilpass (rascunho 0.3.0)
+# Interface do ClassTilpass (rascunho 0.4.0)
+
+Escopo funcional atualizado em 2026-12-07: PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX. A única integração de conteúdo possível é com o ClassAtelier. Ver `docs/especificacao/ESCOPO-DO-PRODUTO.md`.
 
 Fontes de design lidas em 2026-12-05:
 
@@ -59,18 +61,19 @@ As três etapas aparecem numa barra no topo das telas de trabalho: `01 Material`
 
 ### 3.1 Entrada
 
-Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Título: "Adapte o material, *sem mudar o que ele ensina.*" O cartão tem a ação real: enviar um **PDF** (arrastar ou escolher), escolher o tipo (aula, atividade, exercícios ou prova) e `Escolher PDF`. Nota do cartão: "Não envie PDF com nome ou dados de alunos." O ClassTilpass não recebe material do ClassAuthor; ver a nota de integrações.
+Capa do padrão: coluna editorial à esquerda e cartão funcional de 360 px à direita, com espaçamento de 70 px, respiro superior de 72 px e inferior de 52 px. Abaixo de 900 px, uma coluna. Título: "Adapte o material, *sem mudar o que ele ensina.*" O cartão aceita **PDF, HTML, PPTX ou DOCX**, identifica o formato, pede o tipo (aula, atividade, exercícios ou prova) e informa que a saída terá o mesmo formato. Nota: "Não envie arquivo com nome ou dados de alunos." O HTML pode vir por upload ou, futuramente, do ClassAtelier.
 
 ### 3.2 Material
 
 Duas colunas. À esquerda, pré-visualização esquemática do PDF com os blocos detectados (questões, figura). À direita: tipo, disciplina e etapa, e o campo **"O que este material quer que o aluno aprenda?"**, escrito e confirmado pelo professor, usado para avisar quando uma mudança alterar o objetivo ou o que a questão mede. Lista "O que foi lido" (texto, questões, frações e fórmulas, figuras) com estado: lido, conferir ou mantida como está. Aviso de que PDF digitalizado usa OCR e exige conferência. Se o tipo for **prova**, aparece de imediato o aviso de que mudanças podem alterar o que a questão mede.
 
-### 3.3 Barreiras (tela central)
+### 3.3 Necessidades e barreiras (tela central)
 
 Grade de duas colunas: lista de barreiras (360 px) e cartões de adaptação sugerida (flexível), com intervalo de 24 px. Abaixo de 900 px, uma coluna, com as sugestões depois da lista.
 
-- Sem campo de diagnóstico. Barreiras por caixas de seleção e campo livre.
-- Atalho opcional `Usar perfil sugerido` (autismo, TDAH, dislexia, discalculia, combináveis): abre sugestões editáveis, rotuladas "sugestão, não regra". Nunca ativa nada sozinho.
+- Sem campo de diagnóstico. O professor escolhe por **condições/perfis** ou diretamente por **barreiras observadas**.
+- Condições/perfis (autismo, TDAH, dislexia, discalculia e outros cadastrados) usam caixas combináveis e apenas pré-selecionam barreiras prováveis. A interface mostra `Sugestões para confirmar`, e nenhuma adaptação é ativada só pelo rótulo.
+- Barreiras usam caixas de seleção agrupadas por leitura e linguagem, visão e percepção, atenção e funções executivas, matemática e organização da tarefa, além de campo livre.
 - Cada cartão de adaptação: título, o que muda, **base teórica e base empírica** (seção 4), selo de evidência, chave `Aplicar` e `Ver base teórica e fontes`.
 - Seção recolhida e desligada por padrão: `Opções sem evidência direta` (R-005, R-011, R-013).
 - Regras do tipo "não aplicar" (R-001, R-006) viram avisos, não cartões.
@@ -85,7 +88,7 @@ O original não é alterado. Duas colunas iguais, original e adaptado, com inter
 | Removido | `−` antes do item | texto tachado em `#4A5263` |
 | Reescrito | `~` antes do item | borda esquerda de 3 px em `#D3B56E` |
 
-Cada item tem `Aceitar`, `Editar` e `Rejeitar`. O painel `Currículo e construto` lista o que pode alterar o objetivo informado ou o que a questão mede. Painel `Saída`: gera um PDF novo; opção de incluir uma página final com o registro das mudanças (só para o professor); campo opcional para vincular ao plano do aluno (PAEE ou PEI) e data de revisão (N-002). Ação principal, em marinho: `Validar e exportar PDF`.
+Cada item tem `Aceitar`, `Editar` e `Rejeitar`. O painel `Currículo e construto` lista o que pode alterar o objetivo informado ou o que a questão mede. O painel `Saída` informa o formato detectado e o nome do novo arquivo no mesmo formato; oferece relatório separado das mudanças e uma referência local opcional ao plano pedagógico, sem nome do estudante. A ação principal é `Validar e exportar [FORMATO]`.
 
 ### 3.5 Histórico
 
@@ -175,3 +178,33 @@ Semântica (`header`, `nav`, `main`, `footer`), foco visível, estados sem depen
 - Levantar base teórica para R-002, R-004 e R-008 e as críticas às teorias já registradas.
 - Revisar o texto dos selos e painéis com especialistas em educação inclusiva.
 - Decidir onde o PDF é processado, qual serviço de IA gera as propostas e como o resultado é exportado (ver `ENTRADA-E-INTEGRACOES.md`).
+
+## 9. Leitura das telas de referência recebidas em 2026-12-07
+
+As capturas `prototipo-desktop`, `tela-index`, `tela-barreiras`, `tela-barreiras-base-teorica`, `tela-barreiras-tres-abertas`, `tela-revisao` e `tela-historico` foram usadas como evidência da intenção de uso, não como especificação normativa.
+
+Manter:
+
+- fluxo visível `Material → Barreiras → Revisão`;
+- frase central `Adapte o material, sem mudar o que ele ensina`;
+- seleção de várias barreiras e descrição livre;
+- base teórica e base empírica separadas;
+- indicação de evidência direta ou indireta;
+- detalhes de fontes abertos dentro do cartão, sem tooltip sobreposto;
+- opções sem evidência direta recolhidas e desligadas;
+- comparação visual entre original e adaptado;
+- decisão `Aceitar`, `Editar` ou `Rejeitar` por mudança;
+- aviso sobre currículo e construto;
+- histórico com regra, versão, decisões, data e validador.
+
+Corrigir na implementação:
+
+- substituir textos e controles exclusivos de PDF pelos quatro formatos aprovados;
+- retirar escolha de múltiplos formatos de saída, XLSX e Google Drive;
+- substituir o seletor único de perfil por opções combináveis que pré-selecionam barreiras;
+- não usar `Aplicar` já marcado como decisão final: é uma intenção para gerar proposta; a validação ocorre na revisão;
+- abrir um painel longo de evidência por vez por padrão e oferecer `Fechar detalhes`;
+- em telas estreitas, mostrar primeiro as necessidades/barreiras e depois as adaptações;
+- evitar rodapé fixo sobre conteúdo e capturas longas;
+- substituir imagens institucionais remotas por ativos locais do pacote oficial;
+- remover versões divergentes entre telas e usar uma única fonte automática de versão.

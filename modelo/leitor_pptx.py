@@ -50,14 +50,14 @@ def _itens_do_slide(slide, altura):
         caixa = [_pontos(sh.left), _pontos(sh.top), _pontos((sh.left or 0) + (sh.width or 0)), _pontos((sh.top or 0) + (sh.height or 0))]
         if sh.shape_type == 13:
             alt = sh._element.xpath(".//p:cNvPr")[0].get("descr") or ""
-            itens.append({"tipo": "figura", "texto": alt, "editavel": False, "caixa": caixa})
+            itens.append({"tipo": "figura", "texto": alt, "editavel": False, "caixa": caixa, "forma_id": sh.shape_id})
         elif getattr(sh, "has_table", False) and sh.has_table:
             linhas = [" | ".join(c.text.replace("\n", " / ") for c in r.cells) for r in sh.table.rows]
-            itens.append({"tipo": "tabela", "texto": "\n".join(linhas), "editavel": False, "caixa": caixa})
+            itens.append({"tipo": "tabela", "texto": "\n".join(linhas), "editavel": False, "caixa": caixa, "forma_id": sh.shape_id})
         elif sh.has_text_frame and sh.text_frame.text.strip():
             runs = [r for p in sh.text_frame.paragraphs for r in p.runs]
             tamanhos = [r.font.size.pt for r in runs if r.font.size]
-            itens.append({"tipo": "texto", "editavel": True, "caixa": caixa,
+            itens.append({"tipo": "texto", "editavel": True, "caixa": caixa, "forma_id": sh.shape_id,
                           "texto": "\n".join(p.text for p in sh.text_frame.paragraphs if p.text.strip()),
                           "tam": max(tamanhos) if tamanhos else 0})
     corpo = [i for i in itens if i["tipo"] == "texto" and i["caixa"][1] < RODAPE_A_PARTIR_DE * altura]
@@ -83,18 +83,22 @@ def ler_pptx(caminho, tipo, nivel_ensino, objetivo, disciplina=None, ano_ou_peri
     for num, slide in enumerate(prs.slides, 1):
         blocos = []
 
-        def adiciona(tipo_b, texto, editavel, caixa=None):
+        def adiciona(tipo_b, texto, editavel, caixa=None, forma_id=None):
             nonlocal contador
             contador += 1
             b = {"id": f"b{contador}", "tipo": tipo_b, "ordem": len(blocos) + 1, "leitura": "texto_nativo", "editavel": editavel}
             if texto is not None:
                 b["texto"] = texto
-            if caixa:
-                b["origem"] = {"caixa": caixa}
+            if caixa or forma_id is not None:
+                b["origem"] = {}
+                if caixa:
+                    b["origem"]["caixa"] = caixa
+                if forma_id is not None:
+                    b["origem"]["forma_id"] = forma_id
             blocos.append(b)
 
         for it in _itens_do_slide(slide, altura):
-            adiciona(it["tipo"], it["texto"], it["editavel"], it["caixa"])
+            adiciona(it["tipo"], it["texto"], it["editavel"], it["caixa"], it["forma_id"])
         if slide.has_notes_slide and slide.notes_slide.notes_text_frame.text.strip():
             adiciona("nota", slide.notes_slide.notes_text_frame.text.strip(), True)
         unidades.append({"id": f"u{num}", "tipo": "slide", "numero": num, "blocos": blocos})

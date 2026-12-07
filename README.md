@@ -8,7 +8,7 @@ Parte do **Ecossistema Digital de Aprendizagem Class** (INOVALAB · IFSC).
 
 Professores de ensino fundamental, médio e superior recebem alunos com barreiras de aprendizagem diferentes e precisam ajustar materiais que já existem: uma aula, uma lista de exercícios, uma prova, um conjunto de slides. O ClassTilpass parte da premissa de que esse ajuste deve ser feito **com critério visível**: cada mudança proposta mostra qual é a regra, em que teoria ou estudo ela se apoia, quão forte é a evidência e quais são os limites. Quando uma adaptação possível não tem apoio nas fontes levantadas, a ferramenta pode oferecê-la, mas informa: "A evidência levantada não sustenta esta adaptação."
 
-O professor envia o arquivo (PDF para documentos, PPTX para slides), informa nível, objetivo, familiaridade da turma e as barreiras que observa, e recebe sugestões pendentes. Ele aceita, edita ou rejeita cada uma e baixa o material adaptado. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada sem a decisão do professor. Adapta-se a barreira, não o rótulo, e adapta-se o acesso sem rebaixar o currículo: em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
+O professor envia o arquivo (PDF, HTML do ClassAtelier, PPTX ou DOCX), informa nível, objetivo e familiaridade da turma e escolhe condições/perfis ou as barreiras que observa. Condições como TDAH, autismo, dislexia e discalculia funcionam como atalhos para barreiras que o professor confirma; não são diagnóstico nem receita automática. O professor revisa as alterações e baixa o material adaptado **no mesmo formato da entrada**. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada silenciosamente. Em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
 
 Hoje o repositório contém a **base de evidências, a maquete da interface, o modelo interno do material e os leitores de PDF e PPTX**. O aplicativo funcional, o motor de sugestões, a integração com IA e os geradores de saída ainda **não existem**: estão especificados para serem construídos por um agente de código (Codex, Claude Code ou outro). Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado, que é uma etapa do projeto. Quase todas as fontes foram lidas só em resumo ou trecho.
 
@@ -36,7 +36,7 @@ O professor entrega um material (aula, atividade, exercícios ou prova). O Class
 | ClassElenchos | avalia (avaliação socrática) |
 | ClassSaga | relata a trajetória |
 
-Entrada: PDF para documentos e PPTX para slides. Saídas desejadas: DOCX, PPTX, PDF, XLSX e formatos do Google Drive. Atende ensino fundamental, médio e superior.
+Fluxos de formato: **PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX**. A única integração de conteúdo possível é com o ClassAtelier, pelo HTML que ele gera. Atende ensino fundamental, médio, superior e pós-graduação. Veja o [escopo aprovado](docs/especificacao/ESCOPO-DO-PRODUTO.md).
 
 ## Origem do nome
 

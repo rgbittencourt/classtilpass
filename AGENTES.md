@@ -8,12 +8,12 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 ## Decisões já tomadas (não reabrir sem o dono do projeto)
 
-- Entrada: **PDF para documentos** (aulas, provas, listas) e **PPTX para slides**. PDF de slides não é lido: testado com dois conjuntos de 58 slides, o leitor produziu cerca de 3 vezes mais títulos que slides, tratou caixas decorativas como tabelas e misturou colunas.
-- O ClassAuthor nunca será integrado. ClassAtelier e ClassElenchos talvez no futuro; o esquema já aceita `classatelier` e `classelenchos` como origem.
-- Saídas desejadas: PDF, DOCX, PPTX, XLSX e formatos do Google Drive. Ordem de construção: DOCX, PPTX, PDF, depois XLSX e Drive.
+- Formatos vinculados: **PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX**. PDF de slides não é lido. O original nunca é sobrescrito.
+- A única integração de conteúdo possível é com o ClassAtelier, pelo HTML gerado por ele. Não integrar conteúdo com ClassAuthor, ClassElenchos, ClassAcervo, Drive ou outros aplicativos.
+- O professor pode selecionar condições/perfis ou barreiras observadas. Condições apenas pré-selecionam barreiras para confirmação; nunca funcionam como diagnóstico ou receita automática.
 - Atende ensino fundamental, médio e superior. A intensidade das adaptações depende da familiaridade da turma com o assunto (ver base teórica, efeito de reversão de expertise).
 - Provedores de IA: OpenAI e/ou Anthropic, com chave do dono do projeto em variável de ambiente. O nome do modelo é configuração, não vai fixo no código.
-- Histórico inicialmente local. Sem decisão sobre hospedagem institucional, escopos do Google Drive e consentimento; não decidir sozinho.
+- Histórico inicialmente local. Sem decisão sobre hospedagem institucional e consentimento para envio à IA; não decidir sozinho. Google Drive não integra o escopo aprovado.
 
 ## Invariantes (testes devem garantir)
 
@@ -38,13 +38,13 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
 | `modelo/material.schema.json` | Versão enviada aceita origem `pdf`, `classatelier`, `classelenchos`. **Inconsistente com o leitor de PPTX** (ver M0) |
 | `modelo/leitor_pdf.py`, `modelo/leitor_pptx.py` | Enviados e funcionando em teste manual com uma prova de 4 páginas, duas aulas em PDF (33 e 27 páginas) e dois conjuntos de 58 slides |
-| `modelo/test_*.py` | O repositório tem 14 testes do validador e 6 do leitor de PDF (versão antiga) |
+| `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Gerador de DOCX, motor de sugestões, aplicativo | **Não estão no repositório.** Existiram em ambiente temporário. Especificados em `docs/especificacao/` |
-| Gerador de PPTX, PDF, XLSX, Drive | Não existem. Há só prova de conceito de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
+| Geradores de PDF, HTML, PPTX e DOCX | Não existem. Há só prova de conceito anterior de edição de PPTX (ver COMO-VAI-FUNCIONAR) |
 
 ## Plano de construção
 
-**M0. Consertar a consistência do modelo.** Atualizar `material.schema.json`: origem `pptx`; tipos de bloco `rodape` (não editável) e `nota`; mudança com `justificativa` (texto) e `alertas` (lista de textos); `regra_id` com padrão `^[RA]-[0-9]{3}$` (famílias R e A); `origem.forma_id` opcional no bloco (identificador da forma no PPTX). Atualizar o leitor de PDF para a versão descrita no `modelo/README.md` (ignorar retângulo maior que 60% da página como tabela; margem pela moda das posições; título só por fonte maior ou negrito a partir de 14 pt, juntando linhas de título; fórmula por símbolos matemáticos). Testes alvo: validador 17, leitor de PDF 10 (inclui retângulo de fundo, número de página na margem, título por fonte, fórmula não editável), leitor de PPTX 10 (título pelo maior texto, figura traz texto alternativo e não é editável, rodapé não editável, diagnóstico conta slides sem marcador de título e figura só com nome de arquivo como texto alternativo). Todos com arquivos sintéticos gerados na hora.
+**M0. Consertar a consistência do modelo.** Atualizar `material.schema.json`: origens `pdf`, `html`, `pptx` e `docx`; tipos de bloco `rodape` (não editável) e `nota`; mudança com `justificativa` (texto) e `alertas` (lista de textos); `regra_id` com padrão `^[RA]-[0-9]{3}$` (famílias R e A); `origem.forma_id` opcional no bloco (identificador da forma no PPTX). Atualizar o leitor de PDF para a versão descrita no `modelo/README.md` (ignorar retângulo maior que 60% da página como tabela; margem pela moda das posições; título só por fonte maior ou negrito a partir de 14 pt, juntando linhas de título; fórmula por símbolos matemáticos). Construir leitores de HTML e DOCX que conservem identificadores estruturais. Testes alvo: validador, leitor de PDF e leitor de PPTX com arquivos sintéticos gerados na hora; depois leitores de HTML e DOCX.
 
 **M1. Base teórica nos dados.** Migrar T-004 (aprendizagem multimídia) e T-005 (autorregulação) de `BASE-TEORICA-POR-ADAPTACAO.md` para `data/teorias.yaml` e as fontes novas para `docs/evidence/sources.bib`; tirar R-002, R-004 e R-008 de `lacunas_teoricas` e ligá-las às teorias; rodar `ferramentas/validar_dados.py`. Corrigir a contagem de efeito de R-008 (ver ficha da regra).
 
@@ -54,7 +54,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M4. Aplicativo local** (Python, poucas dependências): envio de arquivo, formulário, revisão, download. Testar fluxo completo com o provedor simulado e depois com chave real. Verificar a interface em navegador, em 390 px e em tela larga.
 
-**M5. Gerador de PPTX** por edição no lugar, depois PDF (DOCX para PDF com LibreOffice ou equivalente), depois XLSX e Google Drive. Conferir renderização antes e depois por diferença de pixels e avisar slide alterado fora do esperado.
+**M5. Geradores no formato original.** DOCX, HTML e PPTX por edição de uma cópia no lugar; PDF por estratégia própria e recusa quando a fidelidade não puder ser garantida. Conferir renderização antes e depois e avisar qualquer alteração fora do esperado.
 
 **M6. Qualidade e piloto.** Leitor de tela real, contraste automático integral, teste com professores, piloto com grupo controle e testes de retenção. Os contrastes abaixo de AA no padrão central continuam sem decisão do dono do projeto.
 
@@ -73,8 +73,9 @@ pip install pyyaml jsonschema pdfplumber python-pptx python-docx reportlab pillo
 python ferramentas/validar_dados.py
 python modelo/test_validar.py
 python modelo/test_leitor_pdf.py
+python modelo/test_leitor_pptx.py
 ```
 
 ## Pendências que dependem do dono do projeto
 
-Hospedagem institucional e provedor; escopos do Google Drive e consentimento; contrastes abaixo de AA; quais barreiras e perfis entram na primeira versão (`profiles.yaml` ainda não existe); o que XLSX deve exportar; teste dos DOCX e PPTX gerados no Word e no PowerPoint (só foram renderizados no LibreOffice).
+Hospedagem institucional e provedor; consentimento para envio à IA; contrastes abaixo de AA; quais barreiras e perfis entram na primeira versão (`profiles.yaml` ainda não existe); teste dos DOCX e PPTX gerados no Word e no PowerPoint.

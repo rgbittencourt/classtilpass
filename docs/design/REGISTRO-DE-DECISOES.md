@@ -1,12 +1,14 @@
-# Registro de decisões, hipóteses e pendências (2026-12-06)
+# Registro de decisões, hipóteses e pendências (atualizado em 2026-12-07)
 
 Separa o que é decisão do dono do projeto, hipótese, evidência reportada, pendência e limitação. Itens marcados como reportados foram afirmados em sessões de trabalho anteriores e **não foram revalidados** neste registro. Para qualquer afirmação pública, reexecutar os testes e reler as fontes.
 
 ## Decisões do dono do projeto
-- Entrada: PDF para aulas e documentos; PPTX para slides (aprovado).
-- ClassAuthor nunca será integrado. ClassAtelier e ClassElenchos talvez no futuro.
+- 2026-12-07: entradas e saídas ficam vinculadas pelo mesmo formato: PDF→PDF, HTML→HTML, PPTX→PPTX e DOCX→DOCX. O original nunca é sobrescrito.
+- 2026-12-07: HTML representa principalmente aulas geradas pelo ClassAtelier; exercícios, atividades e avaliações editáveis entram em DOCX; slides entram em PPTX; aulas e documentos fechados podem entrar em PDF.
+- 2026-12-07: a seleção pode ser feita por condição/perfil (TDAH, autismo, dislexia, discalculia etc.) ou diretamente por barreira (leitura, visão, atenção, instruções, matemática etc.). A condição apenas pré-seleciona barreiras prováveis, que o professor confirma; não é diagnóstico nem receita automática.
+- 2026-12-07: a única integração de conteúdo possível é com o ClassAtelier, para HTML. Não haverá integração de conteúdo com ClassAuthor, ClassElenchos, ClassAcervo, Drive ou outros aplicativos.
 - Público: ensino fundamental, médio e superior.
-- Saídas desejadas: PDF, DOCX, PPTX, XLSX e formatos do Google Drive.
+- O escopo completo aprovado está em `docs/especificacao/ESCOPO-DO-PRODUTO.md`.
 - Cada sugestão exibe a regra e o embasamento teórico. A IA não inventa evidência: os metadados vêm das regras e fontes cadastradas.
 - A aplicação permite enviar arquivo, informar nível, objetivo e barreiras, revisar cada sugestão (aceitar, editar, rejeitar) e baixar a saída.
 - A IA pode usar OpenAI e/ou Anthropic. A API tem custo separado das assinaturas. A chave fica em variável de ambiente no servidor, nunca no frontend nem no chat.
