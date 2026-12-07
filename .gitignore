@@ -1,0 +1,24 @@
+# Segredos
+.env
+.env.*
+*.key
+secrets/
+
+# Materiais reais de professores e alunos: nunca versionar
+local/
+materiais/
+
+# Saídas geradas
+output/
+saida/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -7,11 +7,11 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 1. Nenhuma mudança vale sem decisão do professor. Toda sugestão nasce `pendente`.
 2. Evidência, limitações e fontes vêm de `data/rules.yaml` e `data/teorias.yaml`, nunca do texto da IA.
 3. Só blocos `editavel: true` mudam. Figura, fórmula, linha de resposta e rodapé nunca.
-4. Sem dados de alunos no repositório, nos logs, nos prompts ou nos testes. Fixtures são sintéticos.
+4. Sem dados de alunos no repositório, nos logs, nos prompts ou nos testes. Fixtures são sintéticos. Materiais reais do professor ficam fora do Git (pasta `local/`, ignorada).
 5. Chave de API só em variável de ambiente. Nunca em arquivo versionado, formulário ou log.
 6. Em prova, toda reescrita de enunciado traz alerta de construto. Nunca resolver a atividade nem usar o item avaliado como exemplo resolvido.
-7. Regras de lacuna (R-005, R-011, R-013) só por opção do professor, com o rótulo "sem evidência direta".
-8. R-001 e R-006 são proibições. Nada de estilo de aprendizagem, fonte "para dislexia", cor ou filtro como adaptação baseada em evidência.
+7. Regras de lacuna (R-005, R-011, R-013) e qualquer adaptação sem evidência só por opção do professor, com o aviso fixo: "A evidência levantada não sustenta esta adaptação."
+8. R-001 e R-006: por decisão do dono (2026-12-06), podem ser oferecidas apenas como opção explícita com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência. Enquanto `rules.yaml` e os testes não forem atualizados (tarefa de M1), o motor as trata como proibição.
 9. Entrada: PDF para documentos, PPTX para slides. PDF de slides não é lido. O ClassAuthor nunca é origem.
 10. Não adicionar regra sem fonte nem subir nível de evidência sem ler a fonte primária. Não editar `rules.yaml` sem o dono do projeto.
 
@@ -19,13 +19,17 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 
 | Para saber | Leia |
 |---|---|
+| Visão geral em uma página | `docs/RESUMO-EXECUTIVO.md` |
 | O que construir e em que ordem | `AGENTES.md` |
+| Decisões, hipóteses, pendências e limites | `docs/design/REGISTRO-DE-DECISOES.md` |
 | O que implementar, baseado em quê | `docs/especificacao/GUIA-DE-IMPLEMENTACAO.md` |
 | Fluxo do professor, telas, saídas | `docs/especificacao/COMO-VAI-FUNCIONAR.md` |
 | Pedido à IA e validação da resposta | `docs/especificacao/MOTOR-DE-SUGESTOES.md` |
 | Teoria e limites de cada regra | `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md` |
 | O que cada regra cobre por condição | `docs/evidence/COBERTURA-POR-CONDICAO.md` |
-| Links de todas as fontes | `README.md`, seção Fontes |
+| Adaptações possíveis por condição e barreira | `docs/evidence/ADAPTACOES-POSSIVEIS-POR-CONDICAO.md` |
+| Links dos artigos por condição | `docs/evidence/LINKS-DOS-ARTIGOS.md` |
+| Links de todas as fontes de regras e teorias | `README.md`, seção Fontes |
 | Verificações técnicas do arquivo | `data/regras-arquivo.yaml` |
 | Configurar o Claude Code | `docs/especificacao/CLAUDE-CODE-ESTRUTURA.md` |
 

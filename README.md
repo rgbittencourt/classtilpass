@@ -4,7 +4,26 @@ Adaptação de materiais, atividades e avaliações **já existentes** por barre
 
 Parte do **Ecossistema Digital de Aprendizagem Class** (INOVALAB · IFSC).
 
-> Status (2026-12-06): base de evidências, protótipo de interface (maquete), modelo interno e leitores de PDF e PPTX. **O aplicativo ainda não existe**; está especificado para ser construído por um agente de código. Comece por [`AGENTES.md`](AGENTES.md) e depois por [`docs/especificacao/GUIA-DE-IMPLEMENTACAO.md`](docs/especificacao/GUIA-DE-IMPLEMENTACAO.md), que diz o que implementar, baseado em quê.
+## Introdução
+
+Professores de ensino fundamental, médio e superior recebem alunos com barreiras de aprendizagem diferentes e precisam ajustar materiais que já existem: uma aula, uma lista de exercícios, uma prova, um conjunto de slides. O ClassTilpass parte da premissa de que esse ajuste deve ser feito **com critério visível**: cada mudança proposta mostra qual é a regra, em que teoria ou estudo ela se apoia, quão forte é a evidência e quais são os limites. Quando uma adaptação possível não tem apoio nas fontes levantadas, a ferramenta pode oferecê-la, mas informa: "A evidência levantada não sustenta esta adaptação."
+
+O professor envia o arquivo (PDF para documentos, PPTX para slides), informa nível, objetivo, familiaridade da turma e as barreiras que observa, e recebe sugestões pendentes. Ele aceita, edita ou rejeita cada uma e baixa o material adaptado. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada sem a decisão do professor. Adapta-se a barreira, não o rótulo, e adapta-se o acesso sem rebaixar o currículo: em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
+
+Hoje o repositório contém a **base de evidências, a maquete da interface, o modelo interno do material e os leitores de PDF e PPTX**. O aplicativo funcional, o motor de sugestões, a integração com IA e os geradores de saída ainda **não existem**: estão especificados para serem construídos por um agente de código (Codex, Claude Code ou outro). Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado, que é uma etapa do projeto. Quase todas as fontes foram lidas só em resumo ou trecho.
+
+## Onde ler
+
+| Se você quer | Leia |
+|---|---|
+| Uma página com tudo | [`docs/RESUMO-EXECUTIVO.md`](docs/RESUMO-EXECUTIVO.md) |
+| Implementar (agente de código) | [`AGENTS.md`](AGENTS.md), [`AGENTES.md`](AGENTES.md) e [`docs/especificacao/GUIA-DE-IMPLEMENTACAO.md`](docs/especificacao/GUIA-DE-IMPLEMENTACAO.md) |
+| Entender o fluxo do professor | [`docs/especificacao/COMO-VAI-FUNCIONAR.md`](docs/especificacao/COMO-VAI-FUNCIONAR.md) |
+| Ver a base de cada regra | [`docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`](docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md) |
+| Ver o que cada regra cobre por condição | [`docs/evidence/COBERTURA-POR-CONDICAO.md`](docs/evidence/COBERTURA-POR-CONDICAO.md) |
+| Ver adaptações possíveis e links dos artigos | [`docs/evidence/ADAPTACOES-POSSIVEIS-POR-CONDICAO.md`](docs/evidence/ADAPTACOES-POSSIVEIS-POR-CONDICAO.md) e [`docs/evidence/LINKS-DOS-ARTIGOS.md`](docs/evidence/LINKS-DOS-ARTIGOS.md) |
+| Saber o que foi decidido e o que falta | [`docs/design/REGISTRO-DE-DECISOES.md`](docs/design/REGISTRO-DE-DECISOES.md) |
+| Configurar o Claude Code | [`docs/especificacao/CLAUDE-CODE-ESTRUTURA.md`](docs/especificacao/CLAUDE-CODE-ESTRUTURA.md) |
 
 ## O que é
 
@@ -27,10 +46,10 @@ Entrada: PDF para documentos e PPTX para slides. Saídas desejadas: DOCX, PPTX, 
 
 1. **Adaptar por barreira, não por rótulo.** A entrada principal é a barreira observada pelo professor. Perfis por condição são atalhos que sugerem barreiras prováveis; o professor confirma, remove ou acrescenta. Laudo é entrada opcional. A política nacional de educação especial inclusiva dispensa laudo para matrícula e apoio (fontes na seção Normas). Numeração e texto legais devem ser conferidos nas fontes oficiais.
 2. **Adaptar o acesso, não rebaixar o currículo.** Toda adaptação é de *acesso* (mesma habilidade avaliada, outro formato) ou *curricular* (muda o que se avalia). A ferramenta avisa quando uma mudança altera o que a questão mede.
-3. **Toda regra tem fonte.** Nenhuma adaptação entra sem referência e nível de evidência (ver `docs/evidence/POLITICA.md`). O embasamento mostrado vem dos dados do repositório, nunca da IA.
-4. **Sem estilos de aprendizagem.** Classificar alunos como visuais, auditivos ou cinestésicos para escolher o formato não tem respaldo em evidência e fica fora da ferramenta.
+3. **Toda regra tem fonte.** Nenhuma adaptação entra sem referência e nível de evidência (ver `docs/evidence/POLITICA.md`). O embasamento mostrado vem dos dados do repositório, nunca da IA. Opções sem evidência direta podem ser oferecidas, rotuladas com o aviso fixo.
+4. **Sem estilos de aprendizagem como padrão.** Classificar alunos como visuais, auditivos ou cinestésicos para escolher o formato não tem respaldo em evidência. Por decisão do dono do projeto (2026-12-06), isso só pode aparecer como opção explícita, com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência.
 5. **Professor no circuito.** Nada é aplicado sem revisão e aprovação docente.
-6. **Privacidade.** Dados de saúde são sensíveis (LGPD). Dados de alunos não ficam neste repositório.
+6. **Privacidade.** Dados de saúde são sensíveis (LGPD). Dados de alunos e materiais reais de professores não ficam neste repositório.
 
 ## Três eixos de adaptação
 
@@ -46,7 +65,7 @@ Há evidência para **práticas pedagógicas específicas**. Não há, nas fonte
 
 ## Fontes que embasam a ferramenta
 
-Legenda: (R) resumo ou trecho; (P) leitura parcial; (S) fonte secundária ou de baixa confiança; (c) dados bibliográficos a confirmar. Detalhes de uso por regra: [`docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`](docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md). Registro bibliográfico: `docs/evidence/sources.bib`.
+Legenda: (R) resumo ou trecho; (P) leitura parcial; (S) fonte secundária ou de baixa confiança; (c) dados bibliográficos a confirmar. Detalhes de uso por regra: [`docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`](docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md). Registro bibliográfico: `docs/evidence/sources.bib`. Fontes das condições levantadas depois (deficiências visual, auditiva e intelectual, altas habilidades, transtornos de linguagem, ansiedade, multilíngues): [`docs/evidence/LINKS-DOS-ARTIGOS.md`](docs/evidence/LINKS-DOS-ARTIGOS.md).
 
 ### Para as regras de adaptação (data/rules.yaml)
 
@@ -83,11 +102,15 @@ Legenda: (R) resumo ou trecho; (P) leitura parcial; (S) fonte secundária ou de 
 ## Estrutura
 
 ```
-AGENTES.md           instruções para agentes de código
-/docs/especificacao  guia de implementação, motor de sugestões, como vai funcionar
-/docs/evidence       política de evidências, fontes, base teórica
+AGENTS.md            instruções para agentes de código (Codex lê direto)
+AGENTES.md           plano M0 a M6, decisões, estado do repositório
+CLAUDE.md            importa AGENTS.md e AGENTES.md (Claude Code)
+.gitignore           segredos, pasta local/ de materiais reais, saídas
+/docs                RESUMO-EXECUTIVO.md
+/docs/especificacao  guia de implementação, como vai funcionar, motor, Claude Code
+/docs/evidence       política, fontes, base teórica, cobertura, adaptações, links dos artigos
 /docs/normas         normas
-/docs/design         decisões de projeto e interface
+/docs/design         decisões de projeto, interface, registro de decisões
 /docs/arquitetura    hospedagem e integrações
 /data                rules.yaml, teorias.yaml, regras-arquivo.yaml, normas.yaml
 /modelo              esquema do material, leitores de PDF e PPTX, validador, testes
@@ -97,4 +120,4 @@ AGENTES.md           instruções para agentes de código
 
 ## Próximos passos
 
-Ver o plano M0 a M6 em [`AGENTES.md`](AGENTES.md).
+Ver o plano M0 a M6 em [`AGENTES.md`](AGENTES.md) e as pendências em [`docs/design/REGISTRO-DE-DECISOES.md`](docs/design/REGISTRO-DE-DECISOES.md).
