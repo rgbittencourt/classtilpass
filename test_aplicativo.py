@@ -23,6 +23,17 @@ def cliente_temporario():
     return pasta, aplicativo.app.test_client()
 
 
+def test_capa_explica_saida_docx_para_pdf():
+    pasta, cliente = cliente_temporario()
+    try:
+        resposta = cliente.get("/")
+        assert resposta.status_code == 200
+        assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
+        assert b"v0.12.1" in resposta.data
+    finally:
+        pasta.cleanup()
+
+
 def enviar_html(cliente):
     resposta = cliente.post("/materiais", data={
         "arquivo": (io.BytesIO(HTML), "aula.html"), "tipo": "aula", "nivel": "superior",

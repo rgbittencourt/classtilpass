@@ -130,12 +130,16 @@ body { margin: 0; min-height: 100vh; padding-bottom: var(--class-rodape-altura);
 
 @media (max-width: 620px) {
   :root { --class-cabecalho-altura: 62px; }
+  body { padding-bottom: 0; }
   .class-header__inner { width: min(calc(100% - 20px), var(--class-largura)); gap: 10px; }
   .class-header__icon { width: 34px; height: 34px; flex-basis: 34px; }
   .class-header__wordmark { font-size: 20px; }
   .class-status { display: none; }
   .class-button { min-height: 44px; padding-inline: 11px; }
-  .class-footer__inner { gap: 8px; font-size: 11px; }
+  .class-footer { height: auto; min-height: var(--class-rodape-altura); padding-block: 8px; overflow: visible; }
+  .class-footer__inner { flex-wrap: wrap; gap: 4px 8px; font-size: 11px; line-height: 1.35; text-align: center; }
+  .class-footer__item { max-width: 100%; white-space: normal; }
+  .class-footer__separator { display: none; }
   .class-footer__label { display: none; }
 }
 

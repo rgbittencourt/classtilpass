@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.12.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.12.1 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -73,4 +73,4 @@ Esta versão local não possui prazo automático de expurgo. Os materiais, resul
 
 O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos e identificadores inválidos. A integração contínua executa esse teste junto com os validadores, leitores, geradores e motor.
 
-Ainda é necessária inspeção visual manual em tela larga e em 390 px. A tentativa automatizada local pode falhar porque o navegador isolado da ferramenta de inspeção não alcança o servidor `127.0.0.1` do processo de desenvolvimento; isso não indica defeito do aplicativo.
+Em 7 de dezembro de 2026, a interface foi inspecionada no Chrome em tela larga e com viewport de 390 × 844 px. A validação confirmou a disposição em uma coluna no celular e levou à correção do rodapé para quebrar linhas sem ultrapassar a largura da tela. A capa também passou a explicar explicitamente que uma entrada PDF pode gerar PDF conservador ou DOCX editável reconstruído.
