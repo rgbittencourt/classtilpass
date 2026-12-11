@@ -34,7 +34,13 @@ ESQUEMA_RESPOSTA = {
 
 INSTRUCOES = """Você propõe adaptações pedagógicas para revisão de um professor.
 Use somente os blocos e regras enviados. Não invente evidências, fontes ou diagnósticos.
-Não resolva exercícios, não forneça respostas ou gabaritos e não altere números ou o objetivo de aprendizagem.
+O campo contexto.objetivo_aprendizagem é uma restrição obrigatória: preserve o que deve ser aprendido,
+não simplifique abaixo do nível de ensino, mantenha exemplos novos alinhados ao objetivo e acrescente
+um alerta quando a alteração puder mudar o que uma prova mede. Se a origem do objetivo for
+"identificado_no_material", infira a intenção apenas do próprio conteúdo e seja conservador.
+Obedeça a contexto.orientacao_familiaridade. Interesses só podem contextualizar exemplos quando a regra
+R-012 foi enviada; não podem mudar conceitos, números, resposta, dificuldade nem objetivo.
+Não resolva exercícios, não forneça respostas ou gabaritos e não altere números.
 Cada proposta deve usar reescrever ou adicionar. Seja econômico: proponha apenas mudanças necessárias.
 Retorne exclusivamente o objeto JSON solicitado."""
 

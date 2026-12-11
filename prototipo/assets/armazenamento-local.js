@@ -4,6 +4,8 @@
   const DB_NAME = "classtilpass-local";
   const STORE = "configuracao";
   const ROOT_KEY = "diretorio-pai";
+  const OBJECTIVES_KEY = "objetivos-por-disciplina";
+  const LAST_OBJECTIVE_KEY = "ultimo-objetivo";
 
   function openDatabase() {
     return new Promise((resolve, reject) => {
@@ -63,6 +65,30 @@
   function newWorkId() {
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+  }
+
+  function disciplineKey(value) {
+    return (value || "").trim().toLocaleLowerCase("pt-BR") || "sem disciplina";
+  }
+
+  async function refreshObjectiveLibrary(form) {
+    const selector = form.querySelector("[data-objective-library]");
+    const discipline = form.querySelector("[data-discipline-field]");
+    if (!selector) return;
+    const library = await storedValue(OBJECTIVES_KEY) || {};
+    const options = library[disciplineKey(discipline?.value)] || [];
+    selector.replaceChildren(new Option(options.length ? "Selecione um objetivo já usado" : "Nenhum objetivo salvo para esta disciplina", ""));
+    options.forEach(objective => selector.add(new Option(objective, objective)));
+  }
+
+  async function rememberObjective(form) {
+    const objective = form.querySelector("[data-objective-field]")?.value.trim();
+    if (!objective) return;
+    const discipline = disciplineKey(form.querySelector("[data-discipline-field]")?.value);
+    const library = await storedValue(OBJECTIVES_KEY) || {};
+    library[discipline] = [objective, ...(library[discipline] || []).filter(item => item !== objective)].slice(0, 20);
+    await storeValue(OBJECTIVES_KEY, library);
+    await storeValue(LAST_OBJECTIVE_KEY, objective);
   }
 
   async function workDirectory(root, date, id, originalName) {
@@ -126,12 +152,25 @@
   document.querySelectorAll("[data-local-work-form]").forEach(form => {
     const idField = form.querySelector("[data-local-work-id]");
     idField.value = newWorkId();
+    const discipline = form.querySelector("[data-discipline-field]");
+    const objective = form.querySelector("[data-objective-field]");
+    const selector = form.querySelector("[data-objective-library]");
+    const lastButton = form.querySelector("[data-use-last-objective]");
+    refreshObjectiveLibrary(form).catch(() => {});
+    discipline?.addEventListener("change", () => refreshObjectiveLibrary(form).catch(() => {}));
+    selector?.addEventListener("change", () => { if (selector.value) objective.value = selector.value; });
+    lastButton?.addEventListener("click", async () => {
+      const last = await storedValue(LAST_OBJECTIVE_KEY);
+      if (last) objective.value = last;
+      else lastButton.textContent = "Nenhum objetivo anterior neste navegador";
+    });
     form.addEventListener("submit", async event => {
       if (form.dataset.localPrepared === "true") return;
       const file = form.querySelector('input[type="file"]')?.files?.[0];
       if (!file) return;
       event.preventDefault();
       try {
+        await rememberObjective(form);
         const root = await writableRoot(true);
         if (root) {
           const date = new Date().toISOString().slice(0, 10);

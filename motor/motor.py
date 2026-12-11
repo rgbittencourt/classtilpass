@@ -9,6 +9,16 @@ TIPOS_EDITAVEIS = {"titulo", "paragrafo", "questao", "subitem", "opcao", "altern
 RE_NUMERO = re.compile(r"(?<!\w)[+-]?(?:\d+[.,]?\d*|\d*[.,]\d+)(?!\w)")
 PADROES_RESPOSTA = re.compile(r"\b(?:a resposta|o resultado|gabarito)\s+(?:é|:)", re.IGNORECASE)
 RAIZ = Path(__file__).resolve().parents[1]
+FAMILIARIDADES = {
+    "iniciante": "primeiro_contato", "intermediaria": "conhecimentos_basicos", "avancada": "dominio_principal",
+    "primeiro_contato": "primeiro_contato", "conhecimentos_basicos": "conhecimentos_basicos",
+    "dominio_principal": "dominio_principal",
+}
+ORIENTACOES_FAMILIARIDADE = {
+    "primeiro_contato": "Use apoios explícitos, vocabulário acessível e passos completos; não reduza o objetivo nem a complexidade conceitual.",
+    "conhecimentos_basicos": "Use apoios concisos e parcialmente retirados; evite exemplo completamente resolvido e preserve o desafio adequado.",
+    "dominio_principal": "Não acrescente andaimes introdutórios; preserve autonomia, precisão e desafio, intervindo apenas na barreira selecionada.",
+}
 
 
 def carregar_regras(caminho=None):
@@ -22,7 +32,7 @@ def versao_catalogo(regras):
 def selecionar_regras(regras, barreiras, contexto, incluir_lacunas=False):
     barreiras = set(barreiras)
     adaptacoes, lacunas, restricoes, avisos = [], [], [], []
-    familiaridade = contexto.get("familiaridade")
+    familiaridade = FAMILIARIDADES.get(contexto.get("familiaridade"), "primeiro_contato")
     tipo_material = contexto.get("tipo_material")
     disciplina = contexto.get("disciplina", "").casefold()
     interesses = contexto.get("interesses", [])
@@ -44,7 +54,9 @@ def selecionar_regras(regras, barreiras, contexto, incluir_lacunas=False):
             continue
         if not barreiras.intersection(regra.get("barreiras_sugeridas", [])):
             continue
-        if familiaridade == "avancada" and rid in {"R-002", "R-003", "R-009"}:
+        if familiaridade == "conhecimentos_basicos" and rid == "R-009":
+            continue
+        if familiaridade == "dominio_principal" and rid in {"R-002", "R-003", "R-009"}:
             continue
         if tipo_material == "prova" and rid in {"R-004", "R-009"}:
             continue
@@ -63,8 +75,12 @@ def montar_pedido(material, barreiras, contexto, selecao):
             if bloco["editavel"] and bloco["tipo"] in TIPOS_EDITAVEIS and bloco.get("texto", "").strip():
                 blocos.append({chave: bloco[chave] for chave in ("id", "tipo", "texto")})
     regras = selecao["adaptacoes"] + selecao["lacunas"]
+    contexto_pedido = dict(contexto)
+    familiaridade = FAMILIARIDADES.get(contexto_pedido.get("familiaridade"), "primeiro_contato")
+    contexto_pedido["familiaridade"] = familiaridade
+    contexto_pedido["orientacao_familiaridade"] = ORIENTACOES_FAMILIARIDADE[familiaridade]
     return {
-        "contexto": contexto,
+        "contexto": contexto_pedido,
         "barreiras": list(barreiras),
         "blocos": blocos,
         "regras": [{"id": r["id"], "instrucao": r.get("adaptacao", r.get("descricao", "")),
@@ -119,6 +135,7 @@ def validar_resposta(resposta, material, regras_enviadas, versao_regras):
             alertas.append("Os números do texto mudaram; confira.")
         if material["tipo"] == "prova" and proposta["operacao"] == "reescrever":
             alertas.append("Pode alterar o que a questão mede; confira o construto antes de aceitar.")
+        alertas.append("Confira se a proposta preserva o objetivo de aprendizagem e o nível de exigência.")
         mudanca = {"id": f"m{len(mudancas) + 1}", "bloco_id": bloco["id"],
                    "operacao": proposta["operacao"], "depois": depois.strip(),
                    "regra_id": proposta["regra_id"], "versao_regras": versao_regras,

@@ -34,7 +34,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.19.1" in resposta.data
+        assert b"v0.20.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -44,7 +44,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.19.1"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.20.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -78,7 +78,7 @@ def enviar_html(cliente):
     resposta = cliente.post("/materiais", data={
         "arquivo": (io.BytesIO(HTML), "aula.html"), "tipo": "aula", "nivel": "superior",
         "objetivo": "Compreender a sequência", "disciplina": "Didática", "ano": "1º período",
-        "familiaridade": "iniciante", "classatelier": "sim",
+        "familiaridade": "primeiro_contato", "classatelier": "sim",
     }, content_type="multipart/form-data")
     assert resposta.status_code == 302
     return resposta.headers["Location"].split("/")[2]
@@ -169,15 +169,48 @@ def test_provedor_externo_exige_consentimento_por_execucao():
         pasta.cleanup()
 
 
-def test_objetivo_obrigatorio_nao_deixa_trabalho_orfao():
+def test_objetivo_opcional_usa_fallback_sem_perder_protecao():
     pasta, cliente = cliente_temporario()
     try:
         resposta = cliente.post("/materiais", data={
             "arquivo": (io.BytesIO(HTML), "aula.html"), "tipo": "aula", "nivel": "superior",
-            "objetivo": "   ", "familiaridade": "iniciante",
+            "objetivo": "   ", "familiaridade": "primeiro_contato",
         }, content_type="multipart/form-data")
         assert resposta.status_code == 302
-        assert not any(aplicativo.TRABALHOS.iterdir())
+        trabalho_id = resposta.headers["Location"].split("/")[2]
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert contexto["objetivo_origem"] == "identificado_no_material"
+        assert "próprio material" in contexto["objetivo"]
+    finally:
+        pasta.cleanup()
+
+
+def test_outra_barreira_so_usa_correspondencia_catalogada():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "outra_barreira": "Dificuldade para seguir as etapas na ordem correta",
+        })
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert contexto["outra_barreira_correspondencias"] == ["dificuldade_de_sequenciar_etapas"]
+        assert "dificuldade_de_sequenciar_etapas" in contexto["barreiras"]
+        assert b"R-003" in cliente.get(resposta.headers["Location"]).data
+    finally:
+        pasta.cleanup()
+
+
+def test_outra_barreira_sem_regra_registra_lacuna_sem_inventar():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "outra_barreira": "Precisa de mais espaço físico para escrever cálculos",
+        })
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert contexto["outra_barreira_status"] == "sem_correspondencia"
+        assert contexto["regras_enviadas"] == []
+        assert "Nenhuma adaptação foi inventada" in cliente.get(resposta.headers["Location"]).get_data(as_text=True)
     finally:
         pasta.cleanup()
 

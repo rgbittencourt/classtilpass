@@ -46,6 +46,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Geradores | HTML, DOCX, PPTX e PDF implementados e integrados. PDF oferece também DOCX textual reconstruído. A saída recebe verificação textual pós-geração, hashes e alertas; a inspeção visual continua obrigatória |
 | Acessibilidade | Base estrutural automatizada: atalho para o conteúdo, foco visível, rótulos programáticos, regiões de status/alerta, cabeçalhos de tabela e nomes acessíveis na revisão. Leitor de tela real e auditoria manual integral continuam pendentes |
 | Qualidade pedagógica | Rubrica docente de dez dimensões preservada no código, mas desabilitada por decisão do proprietário. Não aparece, não bloqueia e não entra no relatório enquanto `CLASSTILPASS_QUALITY_RUBRIC=false` |
+| Contexto pedagógico | v0.20.0: objetivo opcional chega aos provedores; biblioteca de objetivos fica no navegador; os três níveis de conhecimento prévio retiram apoios progressivamente; interesses só atuam pela R-012; barreira livre só mapeia regras existentes |
 
 ## Plano de construção
 

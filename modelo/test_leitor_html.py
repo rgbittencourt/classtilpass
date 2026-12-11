@@ -53,6 +53,26 @@ def test_rodape_protegido():
     finally: pasta.cleanup()
 
 
+def test_objetivo_importado_do_html_classatelier():
+    pasta = tempfile.TemporaryDirectory()
+    try:
+        caminho = Path(pasta.name) / "aula.html"
+        caminho.write_text('<meta name="learning-objective" content="Analisar ecos de radar"><p>Conteúdo.</p>', encoding="utf-8")
+        material = ler_html(caminho, "aula", "superior", "", classatelier=True)
+        assert material["objetivo_aprendizagem"] == "Analisar ecos de radar"
+    finally: pasta.cleanup()
+
+
+def test_objetivo_em_branco_recebe_fallback_conservador():
+    pasta = tempfile.TemporaryDirectory()
+    try:
+        caminho = Path(pasta.name) / "aula.html"
+        caminho.write_text("<p>Conteúdo.</p>", encoding="utf-8")
+        material = ler_html(caminho, "aula", "superior", "")
+        assert "identificados no próprio material" in material["objetivo_aprendizagem"]
+    finally: pasta.cleanup()
+
+
 if __name__ == "__main__":
     import sys
     falhas = 0

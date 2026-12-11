@@ -10,7 +10,8 @@ from motor.motor import carregar_regras, executar, selecionar_regras, validar_re
 
 BASE = json.loads((Path(__file__).parents[1] / "modelo/exemplos/atividade-fracoes.json").read_text(encoding="utf-8"))
 REGRAS = carregar_regras()
-CONTEXTO = {"tipo_material": "atividade", "familiaridade": "iniciante", "disciplina": "Matemática", "interesses": []}
+CONTEXTO = {"tipo_material": "atividade", "familiaridade": "primeiro_contato", "disciplina": "Matemática", "interesses": [],
+            "objetivo_aprendizagem": "Resolver frações sem alterar o raciocínio exigido.", "objetivo_origem": "informado"}
 
 
 def resposta(propostas):
@@ -55,10 +56,21 @@ def test_lacunas_so_com_opcao_explicita():
     assert not sem["lacunas"] and {r["id"] for r in com["lacunas"]} == {"R-005", "R-011", "R-013"}
 
 
-def test_familiaridade_avancada_desliga_andaimes():
-    contexto = {**CONTEXTO, "familiaridade": "avancada"}
-    selecao = selecionar_regras(REGRAS, ["dificuldade_de_sequenciar_etapas"], contexto)
-    assert "R-003" not in {r["id"] for r in selecao["adaptacoes"]}
+def test_tres_familiaridades_produzem_andaimes_distintos():
+    barreiras = ["dificuldade_de_sequenciar_etapas", "dificuldade_com_procedimentos_matematicos"]
+    primeiro = {r["id"] for r in selecionar_regras(REGRAS, barreiras, {**CONTEXTO, "familiaridade": "primeiro_contato"})["adaptacoes"]}
+    basico = {r["id"] for r in selecionar_regras(REGRAS, barreiras, {**CONTEXTO, "familiaridade": "conhecimentos_basicos"})["adaptacoes"]}
+    dominio = {r["id"] for r in selecionar_regras(REGRAS, barreiras, {**CONTEXTO, "familiaridade": "dominio_principal"})["adaptacoes"]}
+    assert "R-009" in primeiro and "R-009" not in basico
+    assert "R-003" in basico and "R-003" not in dominio
+
+
+def test_pedido_leva_objetivo_e_orientacao_de_familiaridade():
+    capturado = {}
+    executar(BASE, ["dificuldade_de_sequenciar_etapas"], CONTEXTO,
+             provedor=lambda pedido: capturado.update(pedido) or {"mudancas": []})
+    assert capturado["contexto"]["objetivo_aprendizagem"].startswith("Resolver frações")
+    assert "passos completos" in capturado["contexto"]["orientacao_familiaridade"]
 
 
 def test_prova_recebe_alerta_de_construto():

@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.19.1 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.20.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -14,8 +14,22 @@ A versão 0.19.1 liga as peças já existentes em um fluxo funcional para o prof
 8. histórico guardado somente no computador em `local/trabalhos/`.
 9. conferência textual pós-geração, com hashes do original e da saída, confirmações e alertas no relatório.
 10. base de acessibilidade estrutural para navegação por teclado e tecnologias assistivas.
+11. objetivo opcional, enviado efetivamente à OpenAI ou Anthropic e usado como restrição pedagógica;
+12. três níveis reais de conhecimento prévio, com retirada progressiva dos apoios;
+13. reutilização, no navegador, do último objetivo e dos objetivos já usados por disciplina;
+14. barreira livre com correspondência segura: somente regras existentes podem ser ativadas.
 
 Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudante e não aplicam adaptações automaticamente. O professor continua responsável por confirmar as barreiras e decidir cada mudança.
+
+### Objetivo, conhecimento prévio, interesses e barreira livre
+
+O **objetivo de aprendizagem é opcional**, mas recomendado. Quando preenchido, ele vai no contexto estruturado do provedor e funciona como restrição: a proposta não pode rebaixar o que deve ser aprendido, trocar a intenção pedagógica, desalinhavar um exemplo ou mudar silenciosamente o que uma prova mede. Se o campo ficar vazio, o ClassTilpass usa a instrução conservadora “preservar o objetivo e a intenção pedagógica identificados no próprio material”. Isso permite continuar, mas oferece menos informação para a conferência pedagógica. O navegador guarda localmente até 20 objetivos por disciplina e o último objetivo; eles não são enviados ao servidor até que o professor escolha usá-los. HTMLs do ClassAtelier podem fornecer o objetivo por metadado ou pelo JSON pedagógico incorporado.
+
+O campo antes chamado “familiaridade” agora pergunta pelo **conhecimento prévio da turma**. “Primeiro contato” permite apoios completos; “já possui conhecimentos básicos” retira exemplos totalmente resolvidos e pede apoios mais concisos; “já domina os conceitos principais” também retira passos e apoios introdutórios. Essa diferenciação regula andaimes, não reduz objetivo nem dificuldade curricular.
+
+**Interesses** só são usados quando há pelo menos um interesse, quando foi marcada a barreira “Baixo interesse na tarefa” ou “Dificuldade de conectar conteúdo a experiências” e quando o provedor é OpenAI ou Anthropic. O Simulado local não personaliza exemplos. Mesmo ativos, os interesses só podem contextualizar exemplos pela R-012; não podem mudar conceito, números, resposta, dificuldade ou objetivo. Campo vazio significa nenhuma personalização por interesse.
+
+Em **Outra barreira observada**, o professor escreve livremente. Um mapeador determinístico procura somente barreiras cadastradas. Se houver correspondência, as regras existentes relacionadas entram normalmente; se não houver, a descrição fica registrada como lacuna e nenhuma adaptação ou evidência é inventada.
 
 ### Controle docente de qualidade — desabilitado
 
@@ -110,7 +124,7 @@ O histórico permanente fica no diretório `ClassTilpass` escolhido pelo profess
 
 ## Verificação
 
-O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos, identificadores inválidos, rubrica ausente por padrão e integração da conferência pós-geração. `test_qualidade.py` preserva a cobertura da rubrica desabilitada, e um teste isolado confirma seu comportamento somente quando a configuração é ligada explicitamente. `geradores/test_verificar_saida.py` cobre confirmações textuais, alertas e hashes. A integração contínua executa esses testes junto com os validadores, leitores, geradores e motor.
+O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo opcional com fallback, barreira livre correspondida e não correspondida, identificadores inválidos, rubrica ausente por padrão e integração da conferência pós-geração. Os testes do motor confirmam que os três níveis de conhecimento prévio selecionam apoios distintos e que o objetivo chega ao pedido do provedor. `test_qualidade.py` preserva a cobertura da rubrica desabilitada, e um teste isolado confirma seu comportamento somente quando a configuração é ligada explicitamente. `geradores/test_verificar_saida.py` cobre confirmações textuais, alertas e hashes. A integração contínua executa esses testes junto com os validadores, leitores, geradores e motor.
 
 O teste `test_acessibilidade.py` verifica a presença do atalho **Pular para o conteúdo principal**, destino de foco em todas as telas funcionais, rótulos associados aos campos, regiões de status e alerta anunciáveis, legenda e cabeçalhos da tabela de histórico e nomes acessíveis dos controles de revisão. O foco de teclado usa contorno sólido de alto contraste. Essa cobertura evita regressões estruturais, mas não substitui a navegação manual com VoiceOver ou NVDA, nem constitui certificação de conformidade WCAG.
 

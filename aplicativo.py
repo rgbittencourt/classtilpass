@@ -21,10 +21,11 @@ from geradores.gerar_pdf import gerar_pdf
 from geradores.gerar_pptx import gerar_pptx
 from geradores.verificar_saida import verificar_saida
 from modelo.leitor_docx import ler_docx
-from modelo.leitor_html import ler_html
+from modelo.leitor_html import OBJETIVO_PADRAO, ler_html
 from modelo.leitor_pdf import ler_pdf
 from modelo.leitor_pptx import ler_pptx
 from motor.motor import executar
+from motor.barreiras import corresponder_barreira
 from motor.provedores import ErroProvedor, obter_provedor, provedores_disponiveis
 from qualidade import carregar_rubrica, ler_avaliacao, reprovacoes_criticas
 
@@ -172,16 +173,18 @@ def enviar_material():
         return redirect(url_for("inicio"))
     contexto = {
         "arquivo_original": nome, "formato": formato, "tipo": request.form["tipo"],
-        "nivel": request.form["nivel"], "objetivo": request.form["objetivo"].strip(),
+        "nivel": request.form["nivel"], "objetivo": request.form.get("objetivo", "").strip(),
         "disciplina": request.form.get("disciplina", "").strip(),
         "ano": request.form.get("ano", "").strip(),
-        "familiaridade": request.form["familiaridade"],
+        "familiaridade": request.form.get("familiaridade", "primeiro_contato"),
         "classatelier": request.form.get("classatelier") == "sim",
         "criado_em": date.today().isoformat(), "status": "material_lido",
     }
-    if not contexto["objetivo"]:
-        flash("Informe o objetivo de aprendizagem.", "erro")
-        return redirect(url_for("inicio"))
+    objetivo_informado = bool(contexto["objetivo"])
+    # Nos formatos sem metadados pedagógicos, o texto explícito continua opcional:
+    # o fallback manda o motor preservar conservadoramente o que identifica no material.
+    if not contexto["objetivo"] and formato not in ("html", "htm"):
+        contexto["objetivo"] = OBJETIVO_PADRAO
     cliente_id = request.form.get("trabalho_id", "")
     trabalho_id = cliente_id if ID_VALIDO.fullmatch(cliente_id) and not (TRABALHOS / cliente_id).exists() else uuid.uuid4().hex
     pasta = TRABALHOS / trabalho_id
@@ -195,6 +198,10 @@ def enviar_material():
         pasta.rmdir()
         flash("Não foi possível ler o arquivo. Confira se ele está íntegro e sem proteção.", "erro")
         return redirect(url_for("inicio"))
+    contexto["objetivo"] = material["objetivo_aprendizagem"]
+    contexto["objetivo_origem"] = ("informado" if objetivo_informado else
+        "classatelier" if contexto.get("classatelier") and contexto["objetivo"] != OBJETIVO_PADRAO
+        else "identificado_no_material")
     _gravar_json(pasta, "contexto.json", contexto)
     _gravar_json(pasta, "material.json", material)
     return redirect(url_for("barreiras", trabalho_id=trabalho_id))
@@ -214,9 +221,14 @@ def barreiras(trabalho_id):
     for perfil in perfis:
         escolhidas.update(PERFIS.get(perfil, []))
     interesses = [i.strip() for i in request.form.get("interesses", "").split(",") if i.strip()]
+    outra_barreira = request.form.get("outra_barreira", "").strip()
+    correspondencias = corresponder_barreira(outra_barreira)
+    escolhidas.update(correspondencias)
     contexto_motor = {
         "tipo_material": contexto["tipo"], "familiaridade": contexto["familiaridade"],
         "disciplina": contexto["disciplina"], "interesses": interesses, "perfis": perfis,
+        "nivel_ensino": contexto["nivel"], "ano_ou_periodo": contexto["ano"],
+        "objetivo_aprendizagem": contexto["objetivo"], "objetivo_origem": contexto["objetivo_origem"],
     }
     nome_provedor = request.form.get("provedor", "simulado")
     if nome_provedor != "simulado" and request.form.get("consentimento_ia") != "sim":
@@ -232,7 +244,20 @@ def barreiras(trabalho_id):
         flash(str(erro), "erro")
         return redirect(url_for("barreiras", trabalho_id=trabalho_id))
     material["mudancas"] = resultado["mudancas"]
+    barreiras_interesse = {"baixo_interesse_na_tarefa", "dificuldade_de_conectar_o_conteudo_a_experiencias"}
+    if not interesses:
+        interesses_uso = "nao_informados"
+    elif not escolhidas.intersection(barreiras_interesse):
+        interesses_uso = "barreira_nao_selecionada"
+    elif nome_provedor == "simulado":
+        interesses_uso = "provedor_simulado"
+    else:
+        interesses_uso = "ativados"
     contexto.update({"barreiras": sorted(escolhidas), "perfis": perfis, "interesses": interesses,
+                     "interesses_uso": interesses_uso, "outra_barreira": outra_barreira,
+                     "outra_barreira_correspondencias": correspondencias,
+                     "outra_barreira_status": "correspondida" if correspondencias else
+                                              "sem_correspondencia" if outra_barreira else "nao_informada",
                      "provedor": nome_provedor,
                      "avisos": resultado["avisos"], "descartes": resultado["descartes"],
                      "regras_enviadas": resultado["regras_enviadas"], "status": "em_revisao"})
