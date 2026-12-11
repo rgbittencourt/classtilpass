@@ -45,7 +45,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML, DOCX, PPTX e PDF e histórico em pasta ignorada pelo Git |
 | Geradores | HTML, DOCX, PPTX e PDF implementados e integrados. PDF oferece também DOCX textual reconstruído. A saída recebe verificação textual pós-geração, hashes e alertas; a inspeção visual continua obrigatória |
 | Acessibilidade | Base estrutural automatizada: atalho para o conteúdo, foco visível, rótulos programáticos, regiões de status/alerta, cabeçalhos de tabela e nomes acessíveis na revisão. Leitor de tela real e auditoria manual integral continuam pendentes |
-| Qualidade pedagógica | Rubrica docente de dez dimensões, baseada no relatório Learn Your Way, registrada na auditoria. Reprovação em fidelidade, cobertura ou objetivo interrompe a exportação |
+| Qualidade pedagógica | Rubrica docente de dez dimensões preservada no código, mas desabilitada por decisão do proprietário. Não aparece, não bloqueia e não entra no relatório enquanto `CLASSTILPASS_QUALITY_RUBRIC=false` |
 
 ## Plano de construção
 
@@ -61,7 +61,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M5. Geradores.** Primeira versão completa: DOCX, HTML, PPTX e PDF editam uma cópia. PPTX registra avisos de layout. PDF remove realmente o texto substituído, mantém o novo selecionável, recusa texto que não cabe e adições sem espaço livre. Como alternativa, PDF pode gerar DOCX textual editável reconstruído, sem prometer fidelidade visual nem incorporação automática de figuras. Desde a versão 0.17.0, o relatório contém hashes do original e da saída e uma verificação textual pós-geração das mudanças aprovadas. Ainda falta validar com arquivos reais e comparar visualmente a renderização antes/depois no Word, PowerPoint e leitores de PDF.
 
-**M6. Qualidade e piloto — em andamento na versão 0.19.0.** As telas funcionais possuem base estrutural de acessibilidade, protegida por `test_acessibilidade.py`. A revisão inclui a rubrica pedagógica de dez dimensões adaptada do relatório Learn Your Way; fidelidade, cobertura e alinhamento ao objetivo são critérios críticos de liberação e toda a avaliação fica na auditoria. O artigo testou o pacote completo, não cada função isolada. Ainda faltam testes manuais com VoiceOver/NVDA, auditoria automática integral de contraste, teste com professores, piloto com grupo controle e testes de retenção. Esta etapa não equivale a certificação WCAG nem prova a eficácia do ClassTilpass.
+**M6. Qualidade e piloto — em andamento.** As telas funcionais possuem base estrutural de acessibilidade, protegida por `test_acessibilidade.py`. A rubrica pedagógica criada na versão 0.19.0 foi desabilitada na versão 0.19.1 por decisão do proprietário; não deve reaparecer no fluxo sem nova autorização. O artigo testou o pacote completo, não cada função isolada. Ainda faltam testes manuais com VoiceOver/NVDA, auditoria automática integral de contraste, teste com professores, piloto com grupo controle e testes de retenção. Esta etapa não equivale a certificação WCAG nem prova a eficácia do ClassTilpass.
 
 ## Não fazer
 

@@ -34,7 +34,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.19.0" in resposta.data
+        assert b"v0.19.1" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -44,7 +44,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.19.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.19.1"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -94,7 +94,8 @@ def test_fluxo_html_da_entrada_ao_download():
         assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/revisao")
         pagina = cliente.get(resposta.headers["Location"])
         assert b"Passo 1" in pagina.data and b"R-003" in pagina.data
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
+        assert "CONTROLE DOCENTE DE QUALIDADE" not in pagina.get_data(as_text=True)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
             "decisao_m1": "aceita", "validado_por": "Prof. Teste",
         })
         assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/resultado")
@@ -104,8 +105,7 @@ def test_fluxo_html_da_entrada_ao_download():
         assert relatorio.status_code == 200 and b'"total_aplicadas": 1' in relatorio.data
         dados_relatorio = json.loads(relatorio.data)
         assert dados_relatorio["verificacao_saida"]["status"] == "confirmada"
-        assert dados_relatorio["avaliacao_qualidade"]["fonte"] == "learnlm2025"
-        assert len(dados_relatorio["avaliacao_qualidade"]["respostas"]) == 10
+        assert "avaliacao_qualidade" not in dados_relatorio
         assert len(dados_relatorio["verificacao_saida"]["hash_original_sha256"]) == 64
         resultado = cliente.get(f"/trabalhos/{trabalho_id}/resultado")
         assert "CONFER\u00caNCIA P\u00d3S-GERA\u00c7\u00c3O".encode() in resultado.data
@@ -116,19 +116,20 @@ def test_fluxo_html_da_entrada_ao_download():
         pasta.cleanup()
 
 
-def test_rubrica_bloqueia_exportacao_quando_fidelidade_e_reprovada():
+def test_rubrica_so_bloqueia_quando_ligada_explicitamente():
     pasta, cliente = cliente_temporario()
     try:
         trabalho_id = enviar_html(cliente)
         resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
             "barreiras": "dificuldade_de_sequenciar_etapas",
         })
-        pagina = cliente.get(resposta.headers["Location"])
-        assert "CONTROLE DOCENTE DE QUALIDADE" in pagina.get_data(as_text=True)
-        avaliacao = {**RUBRICA_OK, "qualidade_fidelidade": "nao_atende"}
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**avaliacao,
-            "decisao_m1": "aceita", "validado_por": "Prof. Teste",
-        })
+        with patch.dict("os.environ", {"CLASSTILPASS_QUALITY_RUBRIC": "true"}):
+            pagina = cliente.get(resposta.headers["Location"])
+            assert "CONTROLE DOCENTE DE QUALIDADE" in pagina.get_data(as_text=True)
+            avaliacao = {**RUBRICA_OK, "qualidade_fidelidade": "nao_atende"}
+            resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**avaliacao,
+                "decisao_m1": "aceita", "validado_por": "Prof. Teste",
+            })
         assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/revisao")
         assert not (aplicativo.TRABALHOS / trabalho_id / "adaptado.html").exists()
         pagina = cliente.get(resposta.headers["Location"])

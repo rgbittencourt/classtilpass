@@ -18,6 +18,8 @@ services:
         value: "true"
       - key: CLASSCLAVIS_API_URL
         value: https://classclavis-homologacao.rogerio-bittencourt-1a9.workers.dev/api/v1
+      - key: CLASSTILPASS_QUALITY_RUBRIC
+        value: "false"
       - key: OPENAI_API_KEY
         sync: false
       - key: ANTHROPIC_API_KEY

@@ -22,7 +22,7 @@ Experimento do Google Research e do Google Labs, com a equipe LearnLM. O aluno e
 
 Três especialistas avaliaram cada componente gerado em dez dimensões: fidelidade/exatidão, cobertura, ênfase, engajamento, carga cognitiva, aprendizagem ativa, metacognição, motivação e curiosidade, adaptabilidade/personalização e clareza do objetivo e dos critérios de sucesso. A escala era atende, parcial/neutro, não atende, além de não se aplica ou não foi possível avaliar.
 
-O ClassTilpass adotou uma versão resumida e redigida em linguagem própria dessa rubrica em `data/rubrica-qualidade.yaml`. Trata-se de um controle docente e de auditoria, não de uma nova regra de adaptação nem de evidência de eficácia. Fidelidade, cobertura e alinhamento ao objetivo são critérios de liberação: uma reprovação interrompe a exportação até que as propostas sejam corrigidas ou rejeitadas.
+O ClassTilpass mantém uma versão resumida e redigida em linguagem própria dessa rubrica em `data/rubrica-qualidade.yaml`. A interface criada na versão 0.19.0 foi desabilitada na versão 0.19.1 por decisão do proprietário. A rubrica não aparece, não bloqueia exportações e não entra nos relatórios enquanto a configuração permanecer desligada.
 
 ## Comparação de escopo com o ClassTilpass
 
@@ -36,4 +36,4 @@ O ClassTilpass adotou uma versão resumida e redigida em linguagem própria dess
 
 ## Decisão de projeto (2026-12-11)
 
-A personalização por interesse permanece limitada à troca de exemplos, definida pelo professor com o aluno, com conferência de que conceito, dados e dificuldade se mantêm. A reescrita por série continua como opção separada e sem evidência direta isolada, com alerta de construto. Quizzes e feedback estudantil pertencem ao ClassElenchos, não ao ClassTilpass. A rubrica pedagógica passa a integrar a revisão e o relatório de auditoria.
+A personalização por interesse permanece limitada à troca de exemplos, definida pelo professor com o aluno, com conferência de que conceito, dados e dificuldade se mantêm. A reescrita por série continua como opção separada e sem evidência direta isolada, com alerta de construto. Quizzes e feedback estudantil pertencem ao ClassElenchos, não ao ClassTilpass. A rubrica pedagógica fica preservada apenas para eventual decisão futura.
