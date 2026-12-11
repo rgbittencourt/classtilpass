@@ -13,7 +13,8 @@ main.tp { width: min(calc(100% - 32px), var(--class-largura)); margin: 40px auto
 .tp-label { display: block; margin: 18px 0 6px; color: var(--class-texto-ui); font-size: 11px; font-weight: 700; line-height: 1.35; }
 .tp-field { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--class-borda-ui); border-radius: 6px; background: var(--class-campo); color: var(--class-texto-ui); font: 400 13px/1.4 var(--class-fonte-sans); }
 textarea.tp-field { min-height: 76px; resize: vertical; }
-.tp-field:focus-visible, .tp-check input:focus-visible, .tp-switch input:focus-visible { outline: 3px solid rgb(231 111 81 / 35%); outline-offset: 2px; }
+.tp-field:focus-visible, .tp-check input:focus-visible, .tp-switch input:focus-visible { outline: 3px solid #9f331f; outline-offset: 3px; }
+.tp-visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
 fieldset.tp-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .tp-check, .tp-switch { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--class-texto-ui); font-size: 13px; cursor: pointer; }
 .tp-check input, .tp-switch input { width: 20px; height: 20px; flex: none; accent-color: var(--class-marinho); }

@@ -31,3 +31,4 @@ jobs:
       - run: python motor/test_provedores.py
       - run: python test_acesso_classclavis.py
       - run: python test_aplicativo.py
+      - run: python test_acessibilidade.py

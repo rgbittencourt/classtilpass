@@ -32,7 +32,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.17.0" in resposta.data
+        assert b"v0.18.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -42,7 +42,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.17.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.18.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()

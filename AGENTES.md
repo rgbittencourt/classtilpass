@@ -28,7 +28,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 9. O arquivo final é o original mais as mudanças aceitas. Nenhuma mudança silenciosa.
 10. Reordenar leitura ou marcar título em slide só depois que o professor confirmar qual texto é o título.
 
-## Estado do repositório (2026-12-07)
+## Estado do repositório (2026-12-11)
 
 | Peça | Estado |
 |---|---|
@@ -42,8 +42,9 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | `modelo/test_*.py` | Há testes sintéticos do validador e dos leitores de PDF e PPTX; executar todos antes de publicar |
 | Geradores DOCX e HTML | Primeira versão no repositório: aplicam somente decisões aprovadas, preservam o original e geram auditoria; falta testar com arquivos reais |
 | Motor de sugestões | Seleção determinística, validação estrita e adaptadores para provedor simulado, OpenAI e Anthropic; ambas as integrações externas verificadas com entradas sintéticas |
-| Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML e DOCX e histórico em pasta ignorada pelo Git |
+| Aplicativo | Fluxo local funcional em `aplicativo.py`, com testes de integração de HTML, DOCX, PPTX e PDF e histórico em pasta ignorada pelo Git |
 | Geradores | HTML, DOCX, PPTX e PDF implementados e integrados. PDF oferece também DOCX textual reconstruído. A saída recebe verificação textual pós-geração, hashes e alertas; a inspeção visual continua obrigatória |
+| Acessibilidade | Base estrutural automatizada: atalho para o conteúdo, foco visível, rótulos programáticos, regiões de status/alerta, cabeçalhos de tabela e nomes acessíveis na revisão. Leitor de tela real e auditoria manual integral continuam pendentes |
 
 ## Plano de construção
 
@@ -55,11 +56,11 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 **M3. Motor de sugestões.** Núcleo, provedor simulado e adaptadores OpenAI/Anthropic implementados. Toda proposta inválida é descartada com motivo e nada passa de pendente sem ação do professor. O professor escolhe o provedor em cada adaptação; OpenAI e Anthropic exigem chave no ambiente e consentimento explícito antes do envio. As duas integrações foram verificadas com conteúdo sintético em 2026-12-07.
 
-**M4. Aplicativo local.** Primeira versão funcional implementada em Flask: envio de PDF, HTML, PPTX ou DOCX; contexto pedagógico; condições/perfis e barreiras; propostas pelo provedor simulado; revisão individual; histórico local; auditoria e download. O fluxo completo de exportação está automatizado para HTML e DOCX. PDF e PPTX podem ser lidos e revisados, mas aguardam os respectivos geradores. Ainda falta verificar visualmente a interface em navegador, em 390 px e em tela larga, e decidir consentimento antes de integrar IA real.
+**M4. Aplicativo local.** Primeira versão funcional implementada em Flask: envio de PDF, HTML, PPTX ou DOCX; contexto pedagógico; condições/perfis e barreiras; escolha entre provedor simulado, OpenAI e Anthropic; consentimento explícito por execução; revisão individual; histórico local; auditoria e download. O fluxo completo de exportação está automatizado para os quatro formatos. A interface já foi inspecionada em tela larga e em 390 px.
 
 **M5. Geradores.** Primeira versão completa: DOCX, HTML, PPTX e PDF editam uma cópia. PPTX registra avisos de layout. PDF remove realmente o texto substituído, mantém o novo selecionável, recusa texto que não cabe e adições sem espaço livre. Como alternativa, PDF pode gerar DOCX textual editável reconstruído, sem prometer fidelidade visual nem incorporação automática de figuras. Desde a versão 0.17.0, o relatório contém hashes do original e da saída e uma verificação textual pós-geração das mudanças aprovadas. Ainda falta validar com arquivos reais e comparar visualmente a renderização antes/depois no Word, PowerPoint e leitores de PDF.
 
-**M6. Qualidade e piloto.** Leitor de tela real, contraste automático integral, teste com professores, piloto com grupo controle e testes de retenção. Os contrastes abaixo de AA no padrão central continuam sem decisão do dono do projeto.
+**M6. Qualidade e piloto — em andamento na versão 0.18.0.** As telas funcionais possuem atalho de teclado para o conteúdo, destino de foco, foco visível sólido, rótulos associados aos campos, avisos anunciáveis, tabela do histórico identificada e controles de revisão nomeados por proposta. `test_acessibilidade.py` impede regressões nessa estrutura. Ainda faltam testes manuais com VoiceOver/NVDA, auditoria automática integral de contraste, teste com professores, piloto com grupo controle e testes de retenção. Esta etapa não equivale a certificação WCAG.
 
 ## Não fazer
 
@@ -87,6 +88,7 @@ python geradores/test_gerar_docx_de_pdf.py
 python motor/test_motor.py
 python motor/test_provedores.py
 python test_aplicativo.py
+python test_acessibilidade.py
 
 # aplicativo local (abre em http://127.0.0.1:5000)
 python aplicativo.py

@@ -1,0 +1,67 @@
+"""Regressões de acessibilidade estrutural das telas do ClassTilpass."""
+import tempfile
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+import aplicativo
+
+
+def _cliente():
+    temporario = tempfile.TemporaryDirectory()
+    aplicativo.TRABALHOS = Path(temporario.name) / "trabalhos"
+    aplicativo.TRABALHOS.mkdir()
+    aplicativo.app.config.update(TESTING=True)
+    return temporario, aplicativo.app.test_client()
+
+
+def test_tela_inicial_tem_atalho_main_e_rotulos_programaticos():
+    temporario, cliente = _cliente()
+    try:
+        pagina = BeautifulSoup(cliente.get("/").data, "html.parser")
+        assert pagina.select_one('a.class-skip-link[href="#conteudo-principal"]')
+        assert pagina.select_one('main#conteudo-principal[tabindex="-1"]')
+        for controle in pagina.select("input:not([type=hidden]), select, textarea"):
+            identificador = controle.get("id")
+            rotulado_por_pai = controle.find_parent("label") is not None
+            rotulado_por_for = identificador and pagina.select_one(f'label[for="{identificador}"]')
+            assert rotulado_por_pai or rotulado_por_for, f"controle sem rótulo: {controle}"
+        assert pagina.select_one('[data-local-root-status][role="status"][aria-live="polite"]')
+    finally:
+        temporario.cleanup()
+
+
+def test_historico_tem_nome_de_tabela_e_cabecalhos_com_escopo():
+    temporario, cliente = _cliente()
+    try:
+        pagina = BeautifulSoup(cliente.get("/historico").data, "html.parser")
+        tabela = pagina.select_one("table.tp-table")
+        assert tabela.select_one("caption.tp-visually-hidden")
+        assert len(tabela.select('th[scope="col"]')) == 5
+    finally:
+        temporario.cleanup()
+
+
+def test_todas_as_telas_funcionais_oferecem_destino_do_atalho():
+    raiz = Path(__file__).parent / "templates"
+    for nome in ("acesso.html", "barreiras.html", "erro.html", "historico.html", "inicio.html", "resultado.html", "revisao.html"):
+        texto = (raiz / nome).read_text(encoding="utf-8")
+        assert 'id="conteudo-principal"' in texto, nome
+        assert 'tabindex="-1"' in texto, nome
+
+
+def test_revisao_nomeia_editor_e_decisao_por_proposta():
+    texto = (Path(__file__).parent / "templates/revisao.html").read_text(encoding="utf-8")
+    assert 'aria-labelledby="proposta-{{ m.id }}"' in texto
+    assert "Decisão sobre {{ m.regra_id }}" in texto
+    assert 'for="validado-por"' in texto
+
+
+if __name__ == "__main__":
+    import sys
+    falhas = 0
+    for nome, funcao in list(globals().items()):
+        if nome.startswith("test_"):
+            try: funcao(); print("ok  ", nome)
+            except Exception as erro: falhas += 1; print("FALHA", nome, "-", erro)
+    sys.exit(1 if falhas else 0)

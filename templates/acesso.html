@@ -1,11 +1,11 @@
 {% extends "base.html" %}{% block title %}ClassTilpass · Validando acesso{% endblock %}
 {% block body_class %}classclavis-pending{% endblock %}
-{% block content %}<main class="classclavis-access-gate" aria-labelledby="classclavis-access-title">
+{% block content %}<main class="classclavis-access-gate" id="conteudo-principal" tabindex="-1" aria-labelledby="classclavis-access-title">
   <section class="classclavis-access-card">
     <img src="{{ url_for('static', filename='classtilpass-icone.svg') }}" alt="">
     <p class="tp-eyebrow">Acesso protegido pelo ClassClavis</p>
     <h1 id="classclavis-access-title">Validando seu acesso…</h1>
-    <p id="classclavis-access-message">Aguarde enquanto o ClassClavis confirma sua identidade e sua licença.</p>
+    <p id="classclavis-access-message" role="status" aria-live="polite">Aguarde enquanto o ClassClavis confirma sua identidade e sua licença.</p>
     <div class="classclavis-spinner" aria-hidden="true"></div>
     <a class="class-button class-button--primary classclavis-denial-only" href="https://rgbittencourt.github.io/classatrium/">Ir para o ClassAtrium →</a>
     <small class="classclavis-denial-only">Conhecer o endereço do ClassTilpass não concede acesso. O ClassAtrium libera somente as ferramentas incluídas na licença do professor.</small>

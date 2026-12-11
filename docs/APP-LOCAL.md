@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.17.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.18.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -13,6 +13,7 @@ A versão 0.17.0 liga as peças já existentes em um fluxo funcional para o prof
 7. exportação de uma cópia adaptada e de um relatório de auditoria;
 8. histórico guardado somente no computador em `local/trabalhos/`.
 9. conferência textual pós-geração, com hashes do original e da saída, confirmações e alertas no relatório.
+10. base de acessibilidade estrutural para navegação por teclado e tecnologias assistivas.
 
 Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudante e não aplicam adaptações automaticamente. O professor continua responsável por confirmar as barreiras e decidir cada mudança.
 
@@ -104,5 +105,7 @@ O histórico permanente fica no diretório `ClassTilpass` escolhido pelo profess
 ## Verificação
 
 O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos, identificadores inválidos e a integração da conferência pós-geração. `geradores/test_verificar_saida.py` cobre confirmações textuais, alertas e hashes. A integração contínua executa esses testes junto com os validadores, leitores, geradores e motor.
+
+O teste `test_acessibilidade.py` verifica a presença do atalho **Pular para o conteúdo principal**, destino de foco em todas as telas funcionais, rótulos associados aos campos, regiões de status e alerta anunciáveis, legenda e cabeçalhos da tabela de histórico e nomes acessíveis dos controles de revisão. O foco de teclado usa contorno sólido de alto contraste. Essa cobertura evita regressões estruturais, mas não substitui a navegação manual com VoiceOver ou NVDA, nem constitui certificação de conformidade WCAG.
 
 Em 7 de dezembro de 2026, a interface foi inspecionada no Chrome em tela larga e com viewport de 390 × 844 px. A validação confirmou a disposição em uma coluna no celular e levou à correção do rodapé para quebrar linhas sem ultrapassar a largura da tela. A capa também passou a explicar explicitamente que uma entrada PDF pode gerar PDF conservador ou DOCX editável reconstruído.

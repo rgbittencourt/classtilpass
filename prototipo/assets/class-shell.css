@@ -61,7 +61,14 @@ body { margin: 0; min-height: 100vh; padding-bottom: var(--class-rodape-altura);
   white-space: nowrap;
 }
 .class-button:hover { border-color: #aab4c5; box-shadow: 0 3px 10px rgb(20 33 61 / 8%); }
-.class-button:focus-visible { outline: 3px solid rgb(231 111 81 / 35%); outline-offset: 2px; }
+.class-button:focus-visible { outline: 3px solid #9f331f; outline-offset: 3px; }
+
+.class-skip-link {
+  position: fixed; left: 16px; top: 12px; z-index: 1000; padding: 10px 14px;
+  border-radius: 8px; background: #fff; color: #14213d; font-weight: 800;
+  transform: translateY(-180%); box-shadow: 0 6px 24px rgb(20 33 61 / 20%);
+}
+.class-skip-link:focus { transform: translateY(0); outline: 3px solid #9f331f; outline-offset: 3px; }
 .class-button--primary { border-color: var(--class-marinho); background: var(--class-marinho); color: #fff; }
 .class-button img { width: 22px; height: 22px; border-radius: 6px; object-fit: contain; }
 
