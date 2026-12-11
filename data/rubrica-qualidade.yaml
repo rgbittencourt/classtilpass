@@ -1,0 +1,52 @@
+versao: '2026-12-11'
+fonte: learnlm2025
+nota: >
+  Adaptação resumida, em linguagem própria, da rubrica de avaliação pedagógica
+  do relatório Towards an AI-Augmented Textbook. O artigo avaliou um sistema
+  completo; esta rubrica não prova a eficácia de uma mudança isolada.
+escala:
+  atende: Atende
+  parcial: Atende parcialmente
+  nao_atende: Não atende
+  nao_se_aplica: Não se aplica
+dimensoes:
+  - id: fidelidade
+    nome: Fidelidade e exatidão
+    pergunta: A adaptação preserva os conceitos, relações e afirmações corretas da fonte?
+    critica: true
+  - id: cobertura
+    nome: Cobertura
+    pergunta: Os conteúdos e vínculos essenciais do original continuam presentes?
+    critica: true
+  - id: enfase
+    nome: Ênfase
+    pergunta: A adaptação destaca o que é central, sem elevar detalhes secundários?
+    critica: false
+  - id: engajamento
+    nome: Engajamento
+    pergunta: A apresentação é acolhedora, relevante e adequada à finalidade pedagógica?
+    critica: false
+  - id: carga_cognitiva
+    nome: Carga cognitiva
+    pergunta: A organização e a linguagem ajudam a compreender sem acrescentar distrações?
+    critica: false
+  - id: aprendizagem_ativa
+    nome: Aprendizagem ativa
+    pergunta: Quando pertinente, o material convida o estudante a pensar e agir além de apenas recordar?
+    critica: false
+  - id: metacognicao
+    nome: Metacognição
+    pergunta: Quando pertinente, o material apoia o estudante a acompanhar e regular a própria aprendizagem?
+    critica: false
+  - id: motivacao
+    nome: Motivação e curiosidade
+    pergunta: O desafio e os exemplos favorecem persistência e interesse sem reduzir a exigência?
+    critica: false
+  - id: adaptabilidade
+    nome: Adaptabilidade e personalização
+    pergunta: A mudança responde às barreiras e ao contexto informados, sem presumir diagnóstico?
+    critica: false
+  - id: objetivos
+    nome: Objetivo e critérios de sucesso
+    pergunta: A adaptação continua alinhada ao objetivo de aprendizagem e deixa claro o que se espera?
+    critica: true

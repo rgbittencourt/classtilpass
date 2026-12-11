@@ -26,6 +26,7 @@ from modelo.leitor_pdf import ler_pdf
 from modelo.leitor_pptx import ler_pptx
 from motor.motor import executar
 from motor.provedores import ErroProvedor, obter_provedor, provedores_disponiveis
+from qualidade import carregar_rubrica, ler_avaliacao, reprovacoes_criticas
 
 RAIZ = Path(__file__).resolve().parent
 load_dotenv(RAIZ / ".env.local")
@@ -241,12 +242,19 @@ def revisao(trabalho_id):
     contexto = _ler_json(pasta, "contexto.json")
     material = _ler_json(pasta, "material.json")
     blocos = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
+    rubrica = carregar_rubrica()
     if request.method == "GET":
         return render_template("revisao.html", trabalho_id=trabalho_id, contexto=contexto,
-                               material=material, blocos=blocos, exportavel=contexto["formato"] in EXPORTAVEIS)
+                               material=material, blocos=blocos, rubrica=rubrica,
+                               exportavel=contexto["formato"] in EXPORTAVEIS)
     validador = request.form.get("validado_por", "").strip()
     if not validador:
         flash("Informe quem validou as decisões.", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    try:
+        avaliacao_qualidade = ler_avaliacao(request.form, rubrica)
+    except ValueError as erro:
+        flash(str(erro), "erro")
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
     for mudanca in material.get("mudancas", []):
         decisao = request.form.get(f"decisao_{mudanca['id']}", "pendente")
@@ -260,7 +268,15 @@ def revisao(trabalho_id):
         if decisao != "pendente":
             mudanca["validado_por"] = validador
             mudanca["data"] = date.today().isoformat()
+    avaliacao_qualidade.update({"validado_por": validador, "data": date.today().isoformat()})
+    contexto["avaliacao_qualidade"] = avaliacao_qualidade
     _gravar_json(pasta, "material.json", material)
+    _gravar_json(pasta, "contexto.json", contexto)
+    reprovadas = reprovacoes_criticas(avaliacao_qualidade)
+    if reprovadas:
+        flash("A exportação foi interrompida. Corrija ou rejeite as propostas que não preservam: " +
+              ", ".join(reprovadas) + ".", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
     if contexto["formato"] not in EXPORTAVEIS:
         flash(f"A revisão foi salva, mas a exportação {contexto['formato'].upper()} ainda não está implementada.", "erro")
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
@@ -278,6 +294,7 @@ def revisao(trabalho_id):
     else:
         relatorio = geradores[contexto["formato"]](original, material, destino)
     relatorio["verificacao_saida"] = verificar_saida(original, destino, material, formato_saida)
+    relatorio["avaliacao_qualidade"] = avaliacao_qualidade
     _gravar_json(pasta, "relatorio.json", relatorio)
     contexto.update({"status": "exportado", "formato_saida": formato_saida})
     _gravar_json(pasta, "contexto.json", contexto)

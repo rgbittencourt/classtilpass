@@ -229,11 +229,13 @@
     com deficiência ou transtornos. O benefício parece maior em alunos com
     baixo interesse inicial e pode ser oposto em alunos com alta
     percepção de desempenho. O único estudo com IA generativa (Learn Your
-    Way, 60 alunos) testou um pacote e foi feito pela equipe do produto.
+    Way, 60 alunos de 15 a 18 anos) testou um pacote completo em um único
+    capítulo e uma única sessão, comparado a um leitor de PDF; não isolou o
+    efeito da personalização. Foi feito pela equipe do produto.
     Risco: a troca de exemplos pode alterar a dificuldade ou o construto
     avaliado; em avaliações, sinalizar. Guardar o mínimo de dados de
     interesse (LGPD).
-  ultima_revisao: 2026-12-05
+  ultima_revisao: 2026-12-11
 
 - id: R-013
   status: lacuna_registrada
@@ -246,9 +248,10 @@
     evidência.
   nivel_evidencia: lacuna
   aplicabilidade: indireta
-  fontes: [google_lyw_blog]
+  fontes: [google_lyw_blog, learnlm2025]
   limitacoes: >
-    A evidência sobre reescrita por nível não foi levantada. O Learn Your
-    Way usa essa função, mas dentro de um pacote testado em conjunto. Risco
-    de rebaixar o currículo. Lacuna de evidência não significa ineficácia.
-  ultima_revisao: 2026-12-05
+    O Learn Your Way usa reescrita por nível e relata resultado positivo para
+    o pacote completo, mas não isolou o efeito dessa função. Não há evidência
+    direta de que a reescrita automática, sozinha, melhore a aprendizagem.
+    Risco de rebaixar o currículo. Lacuna de evidência não significa ineficácia.
+  ultima_revisao: 2026-12-11

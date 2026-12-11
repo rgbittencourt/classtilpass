@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.18.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.19.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -14,8 +14,15 @@ A versão 0.18.0 liga as peças já existentes em um fluxo funcional para o prof
 8. histórico guardado somente no computador em `local/trabalhos/`.
 9. conferência textual pós-geração, com hashes do original e da saída, confirmações e alertas no relatório.
 10. base de acessibilidade estrutural para navegação por teclado e tecnologias assistivas.
+11. rubrica docente de qualidade pedagógica, registrada no relatório antes da exportação.
 
 Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudante e não aplicam adaptações automaticamente. O professor continua responsável por confirmar as barreiras e decidir cada mudança.
+
+### Controle docente de qualidade
+
+Na revisão, depois de decidir cada proposta, o professor avalia o conjunto em dez dimensões: fidelidade, cobertura, ênfase, engajamento, carga cognitiva, aprendizagem ativa, metacognição, motivação, adaptabilidade e alinhamento ao objetivo. A escala permite “Atende”, “Atende parcialmente”, “Não atende” e “Não se aplica”. Se Fidelidade, Cobertura ou Objetivo forem reprovados, as decisões são salvas, mas a exportação é interrompida para correção. A avaliação, o responsável, a data, a versão da rubrica e a fonte ficam no relatório.
+
+A rubrica foi adaptada do relatório técnico *Towards an AI-Augmented Textbook* (LearnLM Team, 2025), no qual especialistas a usaram para avaliar componentes do sistema Learn Your Way. Isso não significa que o artigo tenha validado o ClassTilpass ou cada adaptação isolada. O estudo testou um pacote completo com 60 estudantes, um capítulo, uma sessão e um leitor de PDF como controle.
 
 ## Formatos e limites atuais
 
@@ -104,7 +111,7 @@ O histórico permanente fica no diretório `ClassTilpass` escolhido pelo profess
 
 ## Verificação
 
-O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos, identificadores inválidos e a integração da conferência pós-geração. `geradores/test_verificar_saida.py` cobre confirmações textuais, alertas e hashes. A integração contínua executa esses testes junto com os validadores, leitores, geradores e motor.
+O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, recusa de extensão não permitida, objetivo obrigatório sem resíduos, identificadores inválidos, bloqueio pelos critérios críticos da rubrica e integração da conferência pós-geração. `test_qualidade.py` cobre a estrutura, o preenchimento e as reprovações críticas da rubrica. `geradores/test_verificar_saida.py` cobre confirmações textuais, alertas e hashes. A integração contínua executa esses testes junto com os validadores, leitores, geradores e motor.
 
 O teste `test_acessibilidade.py` verifica a presença do atalho **Pular para o conteúdo principal**, destino de foco em todas as telas funcionais, rótulos associados aos campos, regiões de status e alerta anunciáveis, legenda e cabeçalhos da tabela de histórico e nomes acessíveis dos controles de revisão. O foco de teclado usa contorno sólido de alto contraste. Essa cobertura evita regressões estruturais, mas não substitui a navegação manual com VoiceOver ou NVDA, nem constitui certificação de conformidade WCAG.
 

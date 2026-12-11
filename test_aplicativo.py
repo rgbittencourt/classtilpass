@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import aplicativo
 from acesso_classclavis import AcessoNegado
+from qualidade import carregar_rubrica
 import pdfplumber
 from docx import Document
 from pptx import Presentation
@@ -16,6 +17,7 @@ from reportlab.pdfgen import canvas
 
 
 HTML = b"""<!doctype html><html><body><h1>Aula</h1><p>Leia o enunciado. Depois resolva a atividade.</p></body></html>"""
+RUBRICA_OK = {f"qualidade_{item['id']}": "atende" for item in carregar_rubrica()["dimensoes"]}
 
 
 def cliente_temporario():
@@ -32,7 +34,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.18.0" in resposta.data
+        assert b"v0.19.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -42,7 +44,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.18.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.19.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -92,7 +94,7 @@ def test_fluxo_html_da_entrada_ao_download():
         assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/revisao")
         pagina = cliente.get(resposta.headers["Location"])
         assert b"Passo 1" in pagina.data and b"R-003" in pagina.data
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
             "decisao_m1": "aceita", "validado_por": "Prof. Teste",
         })
         assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/resultado")
@@ -102,12 +104,37 @@ def test_fluxo_html_da_entrada_ao_download():
         assert relatorio.status_code == 200 and b'"total_aplicadas": 1' in relatorio.data
         dados_relatorio = json.loads(relatorio.data)
         assert dados_relatorio["verificacao_saida"]["status"] == "confirmada"
+        assert dados_relatorio["avaliacao_qualidade"]["fonte"] == "learnlm2025"
+        assert len(dados_relatorio["avaliacao_qualidade"]["respostas"]) == 10
         assert len(dados_relatorio["verificacao_saida"]["hash_original_sha256"]) == 64
         resultado = cliente.get(f"/trabalhos/{trabalho_id}/resultado")
         assert "CONFER\u00caNCIA P\u00d3S-GERA\u00c7\u00c3O".encode() in resultado.data
         finalizacao = cliente.post(f"/trabalhos/{trabalho_id}/finalizar")
         assert finalizacao.status_code == 200 and finalizacao.json["status"] == "removido"
         assert cliente.get(f"/trabalhos/{trabalho_id}/resultado").status_code == 404
+    finally:
+        pasta.cleanup()
+
+
+def test_rubrica_bloqueia_exportacao_quando_fidelidade_e_reprovada():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
+            "barreiras": "dificuldade_de_sequenciar_etapas",
+        })
+        pagina = cliente.get(resposta.headers["Location"])
+        assert "CONTROLE DOCENTE DE QUALIDADE" in pagina.get_data(as_text=True)
+        avaliacao = {**RUBRICA_OK, "qualidade_fidelidade": "nao_atende"}
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**avaliacao,
+            "decisao_m1": "aceita", "validado_por": "Prof. Teste",
+        })
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/revisao")
+        assert not (aplicativo.TRABALHOS / trabalho_id / "adaptado.html").exists()
+        pagina = cliente.get(resposta.headers["Location"])
+        assert "exportação foi interrompida" in pagina.get_data(as_text=True)
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert contexto["avaliacao_qualidade"]["respostas"][0]["valor"] == "nao_atende"
     finally:
         pasta.cleanup()
 
@@ -173,7 +200,7 @@ def test_fluxo_docx_preserva_formato_e_exporta_copia():
         })
         pagina = cliente.get(resposta.headers["Location"])
         assert b"R-003" in pagina.data
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
             "decisao_m1": "aceita", "validado_por": "Prof. Teste",
         })
         assert resposta.headers["Location"].endswith("/resultado")
@@ -206,7 +233,7 @@ def test_fluxo_pptx_preserva_formato_e_exporta_copia():
         resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
             "barreiras": "dificuldade_de_sequenciar_etapas",
         })
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
             "decisao_m1": "aceita", "validado_por": "Prof. Teste",
         })
         assert resposta.headers["Location"].endswith("/resultado")
@@ -237,7 +264,7 @@ def test_fluxo_pdf_remove_texto_antigo_e_exporta_copia():
         resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
             "barreiras": "dificuldade_de_sequenciar_etapas",
         })
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
             "decisao_m1": "aceita", "validado_por": "Prof. Teste",
         })
         assert resposta.headers["Location"].endswith("/resultado")
@@ -271,7 +298,7 @@ def test_fluxo_pdf_pode_entregar_docx_editavel_reconstruido():
         cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data={
             "barreiras": "dificuldade_de_sequenciar_etapas",
         })
-        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={
+        resposta = cliente.post(f"/trabalhos/{trabalho_id}/revisao", data={**RUBRICA_OK,
             "decisao_m1": "aceita", "validado_por": "Prof. Teste", "saida_pdf": "docx",
         })
         assert resposta.headers["Location"].endswith("/resultado")
