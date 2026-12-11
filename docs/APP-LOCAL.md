@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.20.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.21.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -18,6 +18,7 @@ A versão 0.20.0 liga as peças já existentes em um fluxo funcional para o prof
 12. três níveis reais de conhecimento prévio, com retirada progressiva dos apoios;
 13. reutilização, no navegador, do último objetivo e dos objetivos já usados por disciplina;
 14. barreira livre com correspondência segura: somente regras existentes podem ser ativadas.
+15. tela inicial reorganizada em uma área de trabalho ampla, com arquivo, contexto e objetivo distribuídos em blocos responsivos, sem a antiga coluna estreita e excessivamente longa.
 
 Perfis são atalhos editáveis para barreiras. Eles não diagnosticam o estudante e não aplicam adaptações automaticamente. O professor continua responsável por confirmar as barreiras e decidir cada mudança.
 

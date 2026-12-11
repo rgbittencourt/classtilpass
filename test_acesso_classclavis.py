@@ -24,7 +24,7 @@ def opener_for(status, body):
     def opener(request, timeout=0):
         assert request.headers["Authorization"].startswith("Bearer ")
         assert request.headers["Accept"] == "application/json"
-        assert request.headers["User-agent"].startswith("ClassTilpass/0.20.0 ")
+        assert request.headers["User-agent"].startswith("ClassTilpass/0.21.0 ")
         assert timeout == 10
         return Response(status, body)
     return opener
