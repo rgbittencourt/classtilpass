@@ -57,6 +57,15 @@ def test_revisao_nomeia_editor_e_decisao_por_proposta():
     assert 'for="validado-por"' in texto
 
 
+def test_rodape_institucional_permanece_fixo_sem_cobrir_o_conteudo():
+    css = (Path(__file__).parent / "prototipo" / "assets" / "class-shell.css").read_text(encoding="utf-8")
+    bloco_rodape = css.split(".class-footer {", 1)[1].split("}", 1)[0]
+    assert "position: fixed" in bloco_rodape
+    assert "bottom: 0" in bloco_rodape
+    assert "left: 0" in bloco_rodape and "right: 0" in bloco_rodape
+    assert "padding-bottom: var(--class-rodape-altura)" in css
+
+
 if __name__ == "__main__":
     import sys
     falhas = 0

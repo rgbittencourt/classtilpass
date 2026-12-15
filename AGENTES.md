@@ -50,6 +50,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Práticas experienciais | v0.22.0: hierarquia, comandos, glossário, figuras acessíveis, formas de resposta, fórmulas/dados, legibilidade e equivalência textual entram com rótulo próprio e limites explícitos |
 | Imagens | v0.22.0: provedor pode sugerir apoio visual; geração PNG pela OpenAI exige autorização separada, fica local e nunca é inserida automaticamente |
 | Restrições e revisão | v0.23.0: práticas experienciais possuem listas explícitas de fazer/não fazer, verificações automáticas e conferências docentes; imagens podem ser regeneradas e substituídas somente na cópia local |
+| Interface persistente | v0.23.1: a barra institucional inferior permanece fixa, com reserva de espaço no conteúdo inclusive em telas estreitas |
 
 ## Plano de construção
 

@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.23.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.23.1 liga as peças já existentes em um fluxo funcional para o professor e mantém as barras superior e inferior visíveis durante a navegação:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
