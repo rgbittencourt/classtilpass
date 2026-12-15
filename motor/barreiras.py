@@ -24,6 +24,13 @@ PADROES = {
         r"conectar.+experien", r"relacionar.+cotidiano", r"ligar.+realidade",
     ),
     "dificuldade_de_leitura": (r"dificuldade.+leitura", r"ler.+dificuldade", r"fluencia.+leitura"),
+    "dificuldade_de_localizar_informacoes": (r"localizar informa", r"achar informa", r"informacao importante"),
+    "dificuldade_de_compreender_linguagem_tecnica": (r"linguagem tecnica", r"termo(?:s)? tecnico", r"vocabulario tecnico"),
+    "dificuldade_de_compreender_graficos": (r"compreender grafic", r"interpretar grafic", r"compreender diagrama", r"interpretar figura"),
+    "baixa_visao_ou_necessidade_de_ampliacao": (r"baixa visao", r"necessidade.+ampli", r"fonte pequena", r"enxerga.+dificuldade"),
+    "dificuldade_motora_para_escrita": (r"dificuldade motora", r"escrever.+dificuldade", r"caligrafia", r"movimento.+mao"),
+    "necessidade_de_forma_alternativa_de_resposta": (r"resposta oral", r"responder.+audio", r"forma alternativa.+resposta"),
+    "dificuldade_de_alternar_instrucao_e_tabela": (r"alternar entre.+instrucao.+tabela", r"instrucao e tabela", r"dados.+separad"),
 }
 
 

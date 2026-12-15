@@ -34,7 +34,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.21.0" in resposta.data
+        assert b"v0.22.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -44,7 +44,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.21.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.22.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -351,6 +351,31 @@ def test_identificador_invalido_retorna_404():
     pasta, cliente = cliente_temporario()
     try:
         assert cliente.get("/trabalhos/invalido/revisao").status_code == 404
+    finally:
+        pasta.cleanup()
+
+
+def test_imagem_so_e_gerada_com_consentimento_e_fica_local():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        base = aplicativo.TRABALHOS / trabalho_id
+        material = aplicativo._ler_json(base, "material.json")
+        material["imagens_sugeridas"] = [{"id": "i1", "bloco_id": "b2", "regra_id": "R-022",
+            "titulo": "Sequência visual", "prompt": "Dois passos simples.",
+            "texto_alternativo": "Dois passos numerados.", "justificativa": "Apoiar sequência.",
+            "alertas": [], "status": "sugerida"}]
+        aplicativo._gravar_json(base, "material.json", material)
+        negada = cliente.post(f"/trabalhos/{trabalho_id}/imagens/i1/gerar", data={})
+        assert negada.status_code == 302 and not (base / "imagem-i1.png").exists()
+        def gerar(_sugestao, destino):
+            Path(destino).write_bytes(b"PNG-sintetico")
+        with patch.object(aplicativo, "gerar_imagem_openai", side_effect=gerar):
+            resposta = cliente.post(f"/trabalhos/{trabalho_id}/imagens/i1/gerar",
+                                    data={"consentimento_imagem": "sim"})
+        assert resposta.status_code == 302 and (base / "imagem-i1.png").read_bytes() == b"PNG-sintetico"
+        download = cliente.get(f"/trabalhos/{trabalho_id}/imagens/i1?baixar=sim")
+        assert download.status_code == 200 and download.data == b"PNG-sintetico"
     finally:
         pasta.cleanup()
 

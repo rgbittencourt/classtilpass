@@ -1,6 +1,6 @@
 # ClassTilpass
 
-Adaptação de materiais, atividades e avaliações **já existentes** por barreiras de aprendizagem, com cada adaptação ligada a uma fonte científica ou normativa.
+Adaptação de materiais, atividades e avaliações **já existentes** por barreiras de aprendizagem, com cada adaptação ligada a evidência científica, orientação normativa ou prática vinda de experiência real de atendimento a estudantes - sempre com a categoria explicitada.
 
 Parte do **Ecossistema Digital de Aprendizagem Class** (INOVALAB · IFSC).
 
@@ -10,7 +10,7 @@ Professores de ensino fundamental, médio e superior recebem alunos com barreira
 
 O professor envia o arquivo (PDF, HTML do ClassAtelier, PPTX ou DOCX), informa nível, objetivo opcional e conhecimento prévio da turma e escolhe condições/perfis ou as barreiras que observa. O objetivo, quando informado ou importado do ClassAtelier, restringe a geração para preservar o que deve ser aprendido; em branco, o aplicativo usa uma proteção conservadora baseada no próprio material. Condições como TDAH, autismo, dislexia e discalculia funcionam como atalhos para barreiras que o professor confirma; não são diagnóstico nem receita automática. Uma barreira escrita livremente só pode ser relacionada a regras já cadastradas. O professor revisa as alterações e baixa o material adaptado no formato original; quando a entrada é PDF, também pode escolher um **DOCX editável reconstruído**. A ferramenta **não cria conteúdo do zero, não avalia alunos, não diagnostica** e não aplica nada silenciosamente. Em prova, qualquer reescrita traz alerta de que pode mudar o que a questão mede.
 
-Hoje o repositório contém a **base de evidências, o modelo interno, leitores e geradores iniciais dos quatro formatos, o motor determinístico e um aplicativo local funcional**. O professor escolhe entre o provedor simulado local, OpenAI ou Anthropic; provedores externos só são acionados com chave configurada e consentimento explícito para aquela adaptação. O fluxo completo já pode ser testado com HTML, DOCX, PPTX e PDF. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado. Quase todas as fontes foram lidas só em resumo ou trecho.
+Hoje o repositório contém a **base de evidências e práticas experienciais, o modelo interno, leitores e geradores dos quatro formatos, o motor determinístico e um aplicativo local funcional**. O professor escolhe entre o provedor simulado local, OpenAI ou Anthropic; provedores externos só são acionados com chave configurada e consentimento explícito para aquela adaptação. Quando autoriza sugestões visuais, pode solicitar à OpenAI a geração de um PNG de apoio, sempre separado do material e sujeito a revisão docente. O fluxo completo já pode ser testado com HTML, DOCX, PPTX e PDF. Nenhum estudo testou uma ferramenta como esta com resultados de aprendizagem; isso exige um piloto controlado.
 
 ## Onde ler
 
@@ -47,7 +47,7 @@ Fluxos de formato: **PDF→PDF ou DOCX editável**, HTML→HTML, PPTX→PPTX e D
 
 1. **Adaptar por barreira, não por rótulo.** A entrada principal é a barreira observada pelo professor. Perfis por condição são atalhos que sugerem barreiras prováveis; o professor confirma, remove ou acrescenta. Laudo é entrada opcional. A política nacional de educação especial inclusiva dispensa laudo para matrícula e apoio (fontes na seção Normas). Numeração e texto legais devem ser conferidos nas fontes oficiais.
 2. **Adaptar o acesso, não rebaixar o currículo.** Toda adaptação é de *acesso* (mesma habilidade avaliada, outro formato) ou *curricular* (muda o que se avalia). A ferramenta avisa quando uma mudança altera o que a questão mede.
-3. **Toda regra tem fonte.** Nenhuma adaptação entra sem referência e nível de evidência (ver `docs/evidence/POLITICA.md`). O embasamento mostrado vem dos dados do repositório, nunca da IA. Opções sem evidência direta podem ser oferecidas, rotuladas com o aviso fixo.
+3. **Toda regra declara sua base.** Evidência científica, prática normativa e prática experiencial são categorias diferentes (ver `docs/evidence/POLITICA.md`). O embasamento mostrado vem dos dados do repositório, nunca da IA. Uma experiência real pode originar uma regra, mas não é anunciada como eficácia científica nem como receita universal.
 4. **Sem estilos de aprendizagem como padrão.** Classificar alunos como visuais, auditivos ou cinestésicos para escolher o formato não tem respaldo em evidência. Por decisão do dono do projeto (2026-12-06), isso só pode aparecer como opção explícita, com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência.
 5. **Professor no circuito.** Nada é aplicado sem revisão e aprovação docente.
 6. **Privacidade.** Dados de saúde são sensíveis (LGPD). Dados de alunos e materiais reais de professores não ficam neste repositório.
@@ -59,6 +59,12 @@ Fluxos de formato: **PDF→PDF ou DOCX editável**, HTML→HTML, PPTX→PPTX e D
 - **Engajamento:** exemplos ligados aos interesses do aluno.
 
 Somam-se verificações técnicas do arquivo (títulos, ordem de leitura, texto alternativo, tabelas, tamanho de fonte), em `data/regras-arquivo.yaml`.
+
+## Práticas experienciais e imagens (R-014 a R-022)
+
+As regras R-014 a R-022 registram práticas vindas de experiência real de atendimento a estudantes: hierarquia de informação, separação de comandos, glossário contextual, figuras acessíveis, formas alternativas de resposta, organização de fórmulas e dados, legibilidade, equivalência textual de gráficos e geração opcional de apoio visual. Elas aparecem com o rótulo próprio `pratica_experiencial` e exigem revisão docente.
+
+A geração de imagem é deliberadamente separada da adaptação textual: o provedor primeiro propõe título, descrição, texto alternativo e justificativa; o professor autoriza uma chamada específica à OpenAI; o PNG fica na pasta local do trabalho e nunca é inserido automaticamente. Imagens geradas podem conter erro conceitual ou pista indevida e precisam ser conferidas antes do uso.
 
 ## Limite honesto da evidência
 

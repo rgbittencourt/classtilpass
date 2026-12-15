@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from motor.motor import carregar_regras, executar, selecionar_regras, validar_resposta, versao_catalogo
+from motor.motor import carregar_regras, executar, selecionar_regras, validar_imagens, validar_resposta, versao_catalogo
 
 BASE = json.loads((Path(__file__).parents[1] / "modelo/exemplos/atividade-fracoes.json").read_text(encoding="utf-8"))
 REGRAS = carregar_regras()
@@ -87,6 +87,26 @@ def test_aviso_de_leitura_e_matematica():
 def test_resposta_ou_gabarito_e_descartado():
     mudancas, erros = validar_resposta(resposta([proposta(depois="A resposta é 1/4.")]), BASE, [next(r for r in REGRAS if r["id"] == "R-003")], versao_catalogo(REGRAS))
     assert not mudancas and "gabarito" in erros[0]
+
+
+def test_imagem_so_e_enviada_com_permissao_explicita():
+    barreiras = ["dificuldade_de_compreender_graficos"]
+    sem = {r["id"] for r in selecionar_regras(REGRAS, barreiras, CONTEXTO)["adaptacoes"]}
+    com = {r["id"] for r in selecionar_regras(REGRAS, barreiras, {**CONTEXTO, "permitir_imagens": True})["adaptacoes"]}
+    assert "R-022" not in sem and "R-022" in com
+
+
+def test_sugestao_de_imagem_exige_regra_bloco_e_texto_alternativo():
+    regra = next(r for r in REGRAS if r["id"] == "R-022")
+    resposta_imagem = {"imagens": [{"bloco_id": "b4", "regra_id": "R-022", "titulo": "Diagrama",
+        "prompt": "Diagrama simples de uma barra dividida em quatro partes.",
+        "texto_alternativo": "Barra dividida em quatro partes iguais.",
+        "justificativa": "Apoiar a representação da fração.", "alertas": []}]}
+    imagens, erros = validar_imagens(resposta_imagem, BASE, [regra])
+    assert not erros and imagens[0]["status"] == "sugerida"
+    assert any("não será inserida" in alerta for alerta in imagens[0]["alertas"])
+    sem_regra, erros = validar_imagens(resposta_imagem, BASE, [])
+    assert not sem_regra and erros
 
 
 if __name__ == "__main__":

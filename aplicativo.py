@@ -24,9 +24,10 @@ from modelo.leitor_docx import ler_docx
 from modelo.leitor_html import OBJETIVO_PADRAO, ler_html
 from modelo.leitor_pdf import ler_pdf
 from modelo.leitor_pptx import ler_pptx
-from motor.motor import executar
+from motor.motor import carregar_regras, executar
 from motor.barreiras import corresponder_barreira
 from motor.provedores import ErroProvedor, obter_provedor, provedores_disponiveis
+from motor.imagens import gerar_imagem_openai
 from qualidade import carregar_rubrica, ler_avaliacao, reprovacoes_criticas
 
 RAIZ = Path(__file__).resolve().parent
@@ -48,12 +49,27 @@ BARREIRAS = {
     "baixo_interesse_na_tarefa": "Baixo interesse na tarefa",
     "dificuldade_de_conectar_o_conteudo_a_experiencias": "Dificuldade de conectar conteúdo a experiências",
     "dificuldade_de_leitura": "Dificuldade de leitura",
+    "dificuldade_de_localizar_informacoes": "Dificuldade de localizar informações importantes",
+    "dificuldade_de_compreender_linguagem_tecnica": "Dificuldade de compreender linguagem técnica",
+    "dificuldade_de_compreender_graficos": "Dificuldade de compreender gráficos, diagramas ou figuras",
+    "baixa_visao_ou_necessidade_de_ampliacao": "Baixa visão ou necessidade de ampliação",
+    "dificuldade_motora_para_escrita": "Dificuldade motora para escrever",
+    "necessidade_de_forma_alternativa_de_resposta": "Necessidade de forma alternativa de resposta",
+    "dificuldade_de_alternar_instrucao_e_tabela": "Dificuldade de alternar entre instrução e tabela",
 }
 PERFIS = {
     "tdah": ["dificuldade_de_manter_o_foco", "perda_do_fio_em_tarefas_longas", "dificuldade_de_acompanhar_o_proprio_progresso"],
     "autismo": ["dificuldade_de_sequenciar_etapas", "sobrecarga_de_instrucao_textual"],
     "dislexia": ["dificuldade_de_leitura", "sobrecarga_de_instrucao_textual"],
     "discalculia": ["dificuldade_com_problemas_de_texto", "dificuldade_de_representar_quantidades", "dificuldade_com_procedimentos_matematicos"],
+    "baixa_visao": ["baixa_visao_ou_necessidade_de_ampliacao", "dificuldade_de_compreender_graficos", "dificuldade_de_localizar_informacoes"],
+    "deficiencia_fisica": ["dificuldade_motora_para_escrita", "necessidade_de_forma_alternativa_de_resposta"],
+    "deficiencia_intelectual": ["dificuldade_de_compreender_linguagem_tecnica", "dificuldade_de_sequenciar_etapas", "sobrecarga_de_instrucao_textual"],
+}
+ROTULOS_PERFIS = {
+    "tdah": "TDAH", "autismo": "Autismo", "dislexia": "Dislexia", "discalculia": "Discalculia",
+    "baixa_visao": "Baixa visão", "deficiencia_fisica": "Deficiência física",
+    "deficiencia_intelectual": "Deficiência intelectual",
 }
 
 app = Flask(__name__, template_folder="templates", static_folder="prototipo/assets", static_url_path="/assets")
@@ -214,7 +230,8 @@ def barreiras(trabalho_id):
     material = _ler_json(pasta, "material.json")
     if request.method == "GET":
         return render_template("barreiras.html", trabalho_id=trabalho_id, contexto=contexto,
-                               barreiras=BARREIRAS, perfis=PERFIS, provedores=provedores_disponiveis(),
+                               barreiras=BARREIRAS, perfis=PERFIS, rotulos_perfis=ROTULOS_PERFIS,
+                               provedores=provedores_disponiveis(),
                                total_blocos=sum(len(u["blocos"]) for u in material["unidades"]))
     perfis = request.form.getlist("perfis")
     escolhidas = set(request.form.getlist("barreiras"))
@@ -239,11 +256,13 @@ def barreiras(trabalho_id):
         argumentos = {"incluir_lacunas": request.form.get("incluir_lacunas") == "sim"}
         if provedor is not None:
             argumentos["provedor"] = provedor
+        contexto_motor["permitir_imagens"] = request.form.get("permitir_imagens") == "sim"
         resultado = executar(material, sorted(escolhidas), contexto_motor, **argumentos)
     except ErroProvedor as erro:
         flash(str(erro), "erro")
         return redirect(url_for("barreiras", trabalho_id=trabalho_id))
     material["mudancas"] = resultado["mudancas"]
+    material["imagens_sugeridas"] = resultado.get("imagens", [])
     barreiras_interesse = {"baixo_interesse_na_tarefa", "dificuldade_de_conectar_o_conteudo_a_experiencias"}
     if not interesses:
         interesses_uso = "nao_informados"
@@ -259,11 +278,49 @@ def barreiras(trabalho_id):
                      "outra_barreira_status": "correspondida" if correspondencias else
                                               "sem_correspondencia" if outra_barreira else "nao_informada",
                      "provedor": nome_provedor,
+                     "permitir_imagens": contexto_motor["permitir_imagens"],
                      "avisos": resultado["avisos"], "descartes": resultado["descartes"],
+                     "descartes_imagens": resultado.get("descartes_imagens", []),
                      "regras_enviadas": resultado["regras_enviadas"], "status": "em_revisao"})
     _gravar_json(pasta, "contexto.json", contexto)
     _gravar_json(pasta, "material.json", material)
     return redirect(url_for("revisao", trabalho_id=trabalho_id))
+
+
+@app.post("/trabalhos/<trabalho_id>/imagens/<imagem_id>/gerar")
+def gerar_imagem(trabalho_id, imagem_id):
+    pasta = _pasta(trabalho_id)
+    material = _ler_json(pasta, "material.json")
+    sugestao = next((i for i in material.get("imagens_sugeridas", []) if i.get("id") == imagem_id), None)
+    if sugestao is None:
+        abort(404)
+    if request.form.get("consentimento_imagem") != "sim":
+        flash("Confirme o envio da descrição visual à OpenAI para gerar a imagem.", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    try:
+        caminho = pasta / f"imagem-{imagem_id}.png"
+        gerar_imagem_openai(sugestao, caminho)
+    except ErroProvedor as erro:
+        flash(str(erro), "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    sugestao.update({"arquivo": caminho.name, "status": "gerada_para_revisao"})
+    _gravar_json(pasta, "material.json", material)
+    flash("Imagem gerada. Revise o conteúdo e o texto alternativo antes de utilizá-la.", "sucesso")
+    return redirect(url_for("revisao", trabalho_id=trabalho_id) + f"#imagem-{imagem_id}")
+
+
+@app.get("/trabalhos/<trabalho_id>/imagens/<imagem_id>")
+def baixar_imagem(trabalho_id, imagem_id):
+    pasta = _pasta(trabalho_id)
+    material = _ler_json(pasta, "material.json")
+    sugestao = next((i for i in material.get("imagens_sugeridas", []) if i.get("id") == imagem_id), None)
+    if sugestao is None or not sugestao.get("arquivo"):
+        abort(404)
+    caminho = pasta / sugestao["arquivo"]
+    if not caminho.is_file():
+        abort(404)
+    return send_file(caminho, as_attachment=request.args.get("baixar") == "sim",
+                     download_name=f"apoio-visual-{imagem_id}.png")
 
 
 @app.route("/trabalhos/<trabalho_id>/revisao", methods=["GET", "POST"])
@@ -274,8 +331,10 @@ def revisao(trabalho_id):
     blocos = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
     rubrica = carregar_rubrica() if _rubrica_ativa() else None
     if request.method == "GET":
+        catalogo = {regra["id"]: regra for regra in carregar_regras()}
         return render_template("revisao.html", trabalho_id=trabalho_id, contexto=contexto,
                                material=material, blocos=blocos, rubrica=rubrica,
+                               catalogo=catalogo, provedores=provedores_disponiveis(),
                                exportavel=contexto["formato"] in EXPORTAVEIS)
     validador = request.form.get("validado_por", "").strip()
     if not validador:

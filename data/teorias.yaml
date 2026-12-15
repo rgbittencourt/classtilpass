@@ -157,6 +157,24 @@ lacunas_teoricas:
     nota: Regra de lacuna de evidência; a base teórica não foi levantada.
   - regra: R-013
     nota: Regra de lacuna de evidência; a base teórica não foi levantada.
+  - regra: R-014
+    nota: Prática vinda de experiência real de atendimento a estudantes; evidência científica específica ainda não levantada.
+  - regra: R-015
+    nota: Prática vinda de experiência real de atendimento a estudantes; evidência científica específica ainda não levantada.
+  - regra: R-016
+    nota: Prática vinda de experiência real de atendimento a estudantes; evidência científica específica ainda não levantada.
+  - regra: R-017
+    nota: Prática vinda de experiência real de atendimento a estudantes; evidência científica específica ainda não levantada.
+  - regra: R-018
+    nota: Acomodação vinda de experiência real; depende do plano e do construto avaliado.
+  - regra: R-019
+    nota: Prática vinda de experiência real de atendimento a estudantes; evidência científica específica ainda não levantada.
+  - regra: R-020
+    nota: Prática vinda de experiência real de atendimento a estudantes; não atribuir eficácia a fonte especial.
+  - regra: R-021
+    nota: Prática vinda de experiência real de atendimento a estudantes; equivalência textual exige revisão humana.
+  - regra: R-022
+    nota: Geração por IA não foi validada; toda imagem exige revisão do professor.
 
 fontes_teoricas:
   sweller2011:

@@ -64,6 +64,8 @@ def selecionar_regras(regras, barreiras, contexto, incluir_lacunas=False):
             continue
         if rid == "R-012" and not interesses:
             continue
+        if rid == "R-022" and not contexto.get("permitir_imagens"):
+            continue
         adaptacoes.append(regra)
     return {"adaptacoes": adaptacoes, "lacunas": lacunas, "restricoes": restricoes, "avisos": avisos}
 
@@ -147,18 +149,51 @@ def validar_resposta(resposta, material, regras_enviadas, versao_regras):
     return mudancas, motivos
 
 
+def validar_imagens(resposta, material, regras_enviadas):
+    """Valida descrições de imagens; a geração continua sendo uma ação posterior."""
+    if isinstance(resposta, str):
+        try:
+            resposta = json.loads(resposta)
+        except (json.JSONDecodeError, TypeError):
+            return [], []
+    propostas = resposta.get("imagens", []) if isinstance(resposta, dict) else []
+    if not isinstance(propostas, list):
+        return [], ["A resposta não contém uma lista válida de imagens."]
+    if "R-022" not in {r["id"] for r in regras_enviadas}:
+        return [], (["Foram propostas imagens sem a regra R-022."] if propostas else [])
+    blocos = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
+    imagens, motivos = [], []
+    for indice, proposta in enumerate(propostas, 1):
+        if not isinstance(proposta, dict) or proposta.get("bloco_id") not in blocos:
+            motivos.append(f"imagem {indice}: bloco inexistente.")
+            continue
+        campos = {k: str(proposta.get(k, "")).strip() for k in
+                  ("titulo", "prompt", "texto_alternativo", "justificativa")}
+        if not all(campos.values()):
+            motivos.append(f"imagem {indice}: descrição incompleta.")
+            continue
+        imagens.append({"id": f"i{len(imagens) + 1}", "bloco_id": proposta["bloco_id"],
+                        "regra_id": "R-022", **campos,
+                        "alertas": list(dict.fromkeys([
+                            *[a for a in proposta.get("alertas", []) if isinstance(a, str) and a.strip()],
+                            "Confira conceitos, números, relações visuais e possíveis pistas para a resposta.",
+                            "A imagem não será inserida automaticamente no material.",
+                        ])), "status": "sugerida"})
+    return imagens, motivos
+
+
 def provedor_simulado(pedido):
     regras = {r["id"] for r in pedido["regras"]}
     if "R-003" not in regras:
-        return {"mudancas": []}
+        return {"mudancas": [], "imagens": []}
     for bloco in pedido["blocos"]:
         partes = [p.strip() for p in re.split(r"(?<=[.!?])\s+", bloco["texto"]) if p.strip()]
         if len(partes) >= 2:
             depois = " ".join(f"Passo {i}. {parte}" for i, parte in enumerate(partes, 1))
             return {"mudancas": [{"bloco_id": bloco["id"], "operacao": "reescrever",
                                    "depois": depois, "regra_id": "R-003",
-                                   "justificativa": "Separar as ações em passos explícitos.", "alertas": []}]}
-    return {"mudancas": []}
+                                   "justificativa": "Separar as ações em passos explícitos.", "alertas": []}], "imagens": []}
+    return {"mudancas": [], "imagens": []}
 
 
 def executar(material, barreiras, contexto, provedor=provedor_simulado, incluir_lacunas=False, regras=None):
@@ -168,6 +203,8 @@ def executar(material, barreiras, contexto, provedor=provedor_simulado, incluir_
     resposta = provedor(pedido)
     enviadas = selecao["adaptacoes"] + selecao["lacunas"]
     mudancas, descartes = validar_resposta(resposta, material, enviadas, versao_catalogo(regras))
+    imagens, descartes_imagens = validar_imagens(resposta, material, enviadas)
     return {"mudancas": mudancas, "descartes": descartes,
+            "imagens": imagens, "descartes_imagens": descartes_imagens,
             "regras_enviadas": [r["id"] for r in enviadas],
             "avisos": [{"regra_id": r["id"], "texto": r["descricao"]} for r in selecao["avisos"]]}

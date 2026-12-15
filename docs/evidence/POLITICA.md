@@ -8,6 +8,7 @@ Nenhuma regra de adaptação entra em `data/rules.yaml` sem pelo menos uma fonte
 - **Moderado:** estudos controlados isolados ou revisões menos robustas.
 - **Preliminar:** estudos pequenos, séries de casos ou evidência indireta (por exemplo, alunos com dificuldade geral em vez de diagnóstico específico).
 - **Prática profissional ou normativa:** orientação de especialistas ou norma, sem teste empírico direto.
+- **Prática experiencial:** estratégia vinda de experiência real de atendimento a estudantes, registrada com origem e limites, mas ainda sem estudo científico anexado. Não é prescrição universal nem deve ser anunciada como eficácia comprovada.
 - **Sem respaldo ou refutado:** registrado de propósito (por exemplo, pareamento por estilo de aprendizagem), para que a ferramenta não o reintroduza.
 
 ## Aplicabilidade
@@ -28,3 +29,4 @@ Regras com aplicabilidade indireta devem informar isso no tooltip.
 5. Onde não houver estudo, declarar o nível e a lacuna; isso aparece no tooltip.
 6. Evidência sobre uma prática pedagógica não prova que a ferramenta de IA que a aplica funciona. A ferramenta é avaliada em separado.
 7. Registrar vieses conhecidos da base de estudos (por exemplo, predomínio de crianças pequenas, de homens e de desenhos de caso único).
+8. Práticas experienciais podem entrar por decisão explícita do proprietário, desde que apareçam com rótulo próprio, revisão obrigatória do professor e proteção do objetivo e do construto avaliado.

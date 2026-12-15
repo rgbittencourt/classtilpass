@@ -13,7 +13,7 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 7. Regras de lacuna (R-005, R-011, R-013) e qualquer adaptação sem evidência só por opção do professor, com o aviso fixo: "A evidência levantada não sustenta esta adaptação."
 8. R-001 e R-006: por decisão do dono (2026-12-06), podem ser oferecidas apenas como opção explícita com o aviso fixo, nunca como padrão nem como adaptação baseada em evidência. Enquanto `rules.yaml` e os testes não forem atualizados (tarefa de M1), o motor as trata como proibição.
 9. Formatos vinculados: HTML→HTML, PPTX→PPTX e DOCX→DOCX; PDF oferece PDF adaptado ou DOCX editável reconstruído. O original nunca é sobrescrito. A única integração de conteúdo possível é com o ClassAtelier, pelo HTML; os demais aplicativos não são origem nem destino.
-10. Não adicionar regra sem fonte nem subir nível de evidência sem ler a fonte primária. Não editar `rules.yaml` sem o dono do projeto.
+10. Regras científicas exigem fonte primária. Por decisão do proprietário em 2026-12-15, práticas vindas de experiência real podem entrar como `pratica_experiencial`, com origem, limites e revisão docente, sem serem apresentadas como evidência científica.
 
 ## Mapa dos documentos
 
@@ -33,12 +33,12 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 | Verificações técnicas do arquivo | `data/regras-arquivo.yaml` |
 | Configurar o Claude Code | `docs/especificacao/CLAUDE-CODE-ESTRUTURA.md` |
 
-## Regras de adaptação R-001 a R-013
+## Regras de adaptação R-001 a R-022
 
 | Regra | Tipo | O que faz | Nível (rules.yaml) |
 |---|---|---|---|
 | R-001 | não aplicar | Não escolher formato por estilo de aprendizagem | sem respaldo |
-| R-002 | acessibilidade | Apoios visuais (sem gerar imagem na v1) | forte, indireta |
+| R-002 | acessibilidade | Apoios visuais | forte, indireta |
 | R-003 | instrução | Passos curtos numerados | forte, indireta |
 | R-004 | instrução | Autoverificação ao fim de cada bloco | moderado, indireta |
 | R-005 | lacuna | Tarefa encurtada ou reorganizada para TDAH | lacuna |
@@ -50,6 +50,15 @@ Este arquivo existe porque o Codex e o Claude Code procuram o nome AGENTS.md. O 
 | R-011 | lacuna | Formato de documento para discalculia | lacuna |
 | R-012 | contexto | Exemplos ligados a interesses validados pelo professor | moderado, indireta |
 | R-013 | lacuna | Reescrita em nível de leitura inferior | lacuna |
+| R-014 | acessibilidade | Destacar pergunta, dados e comando sem dar pistas | prática experiencial |
+| R-015 | instrução | Separar comandos e produtos esperados | prática experiencial |
+| R-016 | linguagem | Glossário contextual, se o termo não for avaliado | prática experiencial |
+| R-017 | acessibilidade | Figura, diagrama ou gráfico acessível | prática experiencial |
+| R-018 | acomodação | Formas alternativas de resposta autorizadas | prática experiencial |
+| R-019 | apresentação | Fórmulas e dados em blocos separados | prática experiencial |
+| R-020 | apresentação | Legibilidade sem alegar fonte especial | prática experiencial |
+| R-021 | acessibilidade | Equivalência textual de informação visual | prática experiencial |
+| R-022 | multimídia | Imagem opcional, gerada só por solicitação do professor | prática experiencial |
 
 Ficha completa de cada uma, com base, limites, níveis de ensino e obrigações: `docs/evidence/BASE-TEORICA-POR-ADAPTACAO.md`.
 

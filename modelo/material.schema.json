@@ -89,6 +89,12 @@
       "items": {
         "$ref": "#/$defs/mudanca"
       }
+    },
+    "imagens_sugeridas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/imagem_sugerida"
+      }
     }
   },
   "$defs": {
@@ -271,6 +277,23 @@
           }
         }
       ]
+    },
+    "imagem_sugerida": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "bloco_id", "regra_id", "titulo", "prompt", "texto_alternativo", "justificativa", "alertas", "status"],
+      "properties": {
+        "id": {"type": "string"},
+        "bloco_id": {"type": "string"},
+        "regra_id": {"const": "R-022"},
+        "titulo": {"type": "string", "minLength": 1},
+        "prompt": {"type": "string", "minLength": 1},
+        "texto_alternativo": {"type": "string", "minLength": 1},
+        "justificativa": {"type": "string", "minLength": 1},
+        "alertas": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["sugerida", "gerada_para_revisao"]},
+        "arquivo": {"type": "string"}
+      }
     },
     "mudanca": {
       "type": "object",

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-NIVEIS = {"forte", "moderado", "preliminar", "pratica_normativa", "sem_respaldo", "lacuna"}
+NIVEIS = {"forte", "moderado", "preliminar", "pratica_normativa", "pratica_experiencial", "sem_respaldo", "lacuna"}
 APLICAB = {"direta", "indireta"}
 STATUS = {"rascunho", "lacuna_registrada"}
 TIPOS = {"nao_aplicar", "aviso_ao_professor", "lacuna"}

@@ -33,7 +33,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Peça | Estado |
 |---|---|
 | `prototipo/` | Maquete de referência visual sincronizada com a versão 0.8.0; o fluxo funcional usa `templates/` e `prototipo/assets/app.css`. Inspeção em 390 px ainda pendente |
-| `data/rules.yaml` | 13 regras em rascunho. O validador e o motor recusam identificadores de regra inexistentes |
+| `data/rules.yaml` | 22 regras em rascunho. R-014 a R-022 são práticas vindas de experiência real de atendimento a estudantes, separadas de evidência científica |
 | `data/teorias.yaml` | 5 teorias e marcos (T-001 a T-005). R-002, R-004 e R-008 estão ligados à aprendizagem multimídia ou à autorregulação, sempre com relação indireta explicitada |
 | `ferramentas/validar_dados.py` | Confere rules, teorias e sources.bib. Rodar antes de qualquer commit de dados |
 | `modelo/material.schema.json` | Consistente com as quatro origens aprovadas e com os metadados usados por leitores, motor e geradores |
@@ -46,7 +46,9 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Geradores | HTML, DOCX, PPTX e PDF implementados e integrados. PDF oferece também DOCX textual reconstruído. A saída recebe verificação textual pós-geração, hashes e alertas; a inspeção visual continua obrigatória |
 | Acessibilidade | Base estrutural automatizada: atalho para o conteúdo, foco visível, rótulos programáticos, regiões de status/alerta, cabeçalhos de tabela e nomes acessíveis na revisão. Leitor de tela real e auditoria manual integral continuam pendentes |
 | Qualidade pedagógica | Rubrica docente de dez dimensões preservada no código, mas desabilitada por decisão do proprietário. Não aparece, não bloqueia e não entra no relatório enquanto `CLASSTILPASS_QUALITY_RUBRIC=false` |
-| Contexto pedagógico | v0.20.0: objetivo opcional chega aos provedores; biblioteca de objetivos fica no navegador; os três níveis de conhecimento prévio retiram apoios progressivamente; interesses só atuam pela R-012; barreira livre só mapeia regras existentes |
+| Contexto pedagógico | objetivo opcional chega aos provedores; biblioteca de objetivos fica no navegador; os três níveis de conhecimento prévio retiram apoios progressivamente; interesses só atuam pela R-012; barreira livre só mapeia regras existentes |
+| Práticas experienciais | v0.22.0: hierarquia, comandos, glossário, figuras acessíveis, formas de resposta, fórmulas/dados, legibilidade e equivalência textual entram com rótulo próprio e limites explícitos |
+| Imagens | v0.22.0: provedor pode sugerir apoio visual; geração PNG pela OpenAI exige autorização separada, fica local e nunca é inserida automaticamente |
 
 ## Plano de construção
 
@@ -66,8 +68,8 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 
 ## Não fazer
 
-- Não adicionar regra sem fonte e nível de evidência. Não subir o nível de uma regra sem ler a fonte primária.
-- Não gerar imagens automaticamente na primeira versão.
+- Não apresentar prática experiencial como evidência científica ou prescrição universal.
+- Não gerar nem inserir imagem automaticamente: proposta, consentimento e revisão docente são obrigatórios.
 - Não usar PDF de slides como entrada.
 - Não gravar materiais dos professores no repositório. Fixtures são sintéticos.
 - Não prometer em texto de interface o que a base teórica não sustenta. Use os textos de limitação das fichas.

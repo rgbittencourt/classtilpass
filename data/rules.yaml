@@ -255,3 +255,154 @@
     direta de que a reescrita automática, sozinha, melhore a aprendizagem.
     Risco de rebaixar o currículo. Lacuna de evidência não significa ineficácia.
   ultima_revisao: 2026-12-11
+
+- id: R-014
+  status: rascunho
+  eixo: acessibilidade
+  adaptacao: >
+    Destacar a pergunta principal, os dados necessarios e o comando da tarefa
+    por hierarquia visual, rotulos, negrito e espacamento, sem depender apenas
+    de cor e sem destacar pistas para a resposta.
+  barreiras_sugeridas: [dificuldade_de_localizar_informacoes, perda_do_fio_em_tarefas_longas, sobrecarga_de_instrucao_textual, dificuldade_de_manter_o_foco]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Pratica vinda de experiencia real de atendimento a estudantes, sem estudo controlado
+    anexado. Em prova, o destaque nao pode indicar a alternativa correta nem
+    eliminar informacoes que facam parte do construto avaliado.
+  ultima_revisao: 2026-12-15
+
+- id: R-015
+  status: rascunho
+  eixo: instrucao
+  adaptacao: >
+    Separar questoes com varios comandos em itens curtos e numerados, deixando
+    explicito o produto esperado em cada item, sem alterar a ordem logica nem
+    fornecer o procedimento de resolucao.
+  barreiras_sugeridas: [dificuldade_de_sequenciar_etapas, dificuldade_de_localizar_informacoes, sobrecarga_de_instrucao_textual, dificuldade_de_alternar_instrucao_e_tabela]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Pratica institucional, nao evidência de eficacia. Em avaliacao, decompor o
+    comando pode revelar uma estrategia que o estudante deveria planejar; o
+    professor deve conferir o construto antes de aceitar.
+  ultima_revisao: 2026-12-15
+
+- id: R-016
+  status: rascunho
+  eixo: linguagem
+  adaptacao: >
+    Oferecer glossario contextual curto para termos tecnicos ou pouco usuais
+    que nao sejam o objeto da avaliacao, mantendo o termo curricular original.
+  barreiras_sugeridas: [dificuldade_de_leitura, dificuldade_de_compreender_linguagem_tecnica, sobrecarga_de_instrucao_textual]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Se conhecer ou inferir o significado do termo fizer parte do objetivo, o
+    glossario pode entregar a resposta ou mudar o construto. Cada termo exige
+    confirmacao do professor.
+  ultima_revisao: 2026-12-15
+
+- id: R-017
+  status: rascunho
+  eixo: acessibilidade
+  adaptacao: >
+    Propor uma versao acessivel de figura, diagrama ou grafico: elementos
+    maiores, contraste suficiente, linhas e setas distinguiveis, rotulos
+    explicitos e descricao textual equivalente.
+  barreiras_sugeridas: [dificuldade_de_compreender_graficos, baixa_visao_ou_necessidade_de_ampliacao, dificuldade_de_localizar_informacoes]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    A descricao e a nova figura precisam ser revisadas pelo professor. Nao se
+    deve descrever a resposta, retirar informacao relevante nem usar cor como
+    unica forma de diferenciacao.
+  ultima_revisao: 2026-12-15
+
+- id: R-018
+  status: rascunho
+  eixo: acomodacao
+  adaptacao: >
+    Registrar no material as formas de resposta autorizadas pelo professor,
+    como digitacao, resposta oral ou gravacao, quando a modalidade de resposta
+    nao for o que a atividade pretende avaliar.
+  barreiras_sugeridas: [dificuldade_motora_para_escrita, necessidade_de_forma_alternativa_de_resposta]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    E uma acomodacao individual, nao uma regra automatica por diagnostico. Nao
+    se aplica quando a escrita, a oralidade ou a execucao manual forem o
+    proprio construto avaliado.
+  ultima_revisao: 2026-12-15
+
+- id: R-019
+  status: rascunho
+  eixo: apresentacao
+  adaptacao: >
+    Separar formulas, conversoes e conjuntos de dados do texto corrido em
+    blocos rotulados e proximos da questao a que pertencem, preservando a
+    notacao e todos os valores originais.
+  barreiras_sugeridas: [dificuldade_com_procedimentos_matematicos, dificuldade_de_localizar_informacoes, dificuldade_de_alternar_instrucao_e_tabela, dificuldade_de_leitura]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Nao inserir formula ou conversao ausente quando sua recordacao ou selecao
+    fizer parte do objetivo. Layout matematico exige conferencia visual.
+  ultima_revisao: 2026-12-15
+
+- id: R-020
+  status: rascunho
+  eixo: apresentacao
+  adaptacao: >
+    Melhorar a legibilidade com fonte comum sem serifa, tamanho ampliado,
+    entrelinha e espacamento adequados, alinhamento a esquerda e linhas de
+    comprimento moderado, sem alegar que uma fonte especifica trata dislexia.
+  barreiras_sugeridas: [dificuldade_de_leitura, baixa_visao_ou_necessidade_de_ampliacao, sobrecarga_de_instrucao_textual]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Preferencias e necessidades variam. Tamanho fixo nao substitui zoom,
+    tecnologia assistiva nem avaliacao individual; mudancas de layout podem
+    causar estouro ou alterar paginacao.
+  ultima_revisao: 2026-12-15
+
+- id: R-021
+  status: rascunho
+  eixo: acessibilidade
+  adaptacao: >
+    Acrescentar representacao textual equivalente para informacao visual,
+    incluindo tabela de dados para graficos e descricao estruturada de
+    diagramas, sem remover a figura original.
+  barreiras_sugeridas: [dificuldade_de_compreender_graficos, baixa_visao_ou_necessidade_de_ampliacao]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    A equivalencia precisa ser conferida por pessoa que domine o conteudo. Em
+    prova, a descricao nao pode explicitar uma relacao que o estudante deveria
+    inferir da figura.
+  ultima_revisao: 2026-12-15
+
+- id: R-022
+  status: rascunho
+  eixo: multimidia
+  adaptacao: >
+    Propor imagem pedagogica funcional, como esquema, diagrama ou sequencia
+    visual, vinculada a um trecho especifico e acompanhada de texto alternativo.
+    Gerar a imagem somente apos pedido explicito do professor.
+  barreiras_sugeridas: [dificuldade_de_compreender_graficos, dificuldade_de_representar_quantidades, sobrecarga_de_instrucao_textual, dificuldade_de_sequenciar_etapas]
+  nivel_evidencia: pratica_experiencial
+  aplicabilidade: indireta
+  fontes: [praticas_reais_questoes_acessiveis2026]
+  limitacoes: >
+    Imagem gerada por IA pode conter erros conceituais, texto ilegivel ou pistas
+    para a resposta. Nunca e inserida automaticamente; professor deve revisar
+    conteudo, acessibilidade e alinhamento ao objetivo antes de usar.
+  ultima_revisao: 2026-12-15

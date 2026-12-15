@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.21.0 liga as peças já existentes em um fluxo funcional para o professor:
+A versão 0.22.0 liga as peças já existentes em um fluxo funcional para o professor:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;
@@ -130,3 +130,4 @@ O teste `test_aplicativo.py` cobre HTML, DOCX, PPTX, PDF→PDF e PDF→DOCX, rec
 O teste `test_acessibilidade.py` verifica a presença do atalho **Pular para o conteúdo principal**, destino de foco em todas as telas funcionais, rótulos associados aos campos, regiões de status e alerta anunciáveis, legenda e cabeçalhos da tabela de histórico e nomes acessíveis dos controles de revisão. O foco de teclado usa contorno sólido de alto contraste. Essa cobertura evita regressões estruturais, mas não substitui a navegação manual com VoiceOver ou NVDA, nem constitui certificação de conformidade WCAG.
 
 Em 7 de dezembro de 2026, a interface foi inspecionada no Chrome em tela larga e com viewport de 390 × 844 px. A validação confirmou a disposição em uma coluna no celular e levou à correção do rodapé para quebrar linhas sem ultrapassar a largura da tela. A capa também passou a explicar explicitamente que uma entrada PDF pode gerar PDF conservador ou DOCX editável reconstruído.
+Além das propostas textuais, o professor pode permitir sugestões de apoio visual. A descrição e o texto alternativo são revisados primeiro. A geração do PNG usa a OpenAI somente após um segundo consentimento, guarda o arquivo na pasta local do trabalho e não o insere automaticamente no material.

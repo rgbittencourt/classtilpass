@@ -1,5 +1,6 @@
 """Troca e revalidação server-side das sessões próprias do ClassTilpass."""
 import json
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -8,6 +9,7 @@ APP = "classtilpass"
 CAPABILITY = "app.launch"
 OFFICIAL_HOST = "classclavis-homologacao.rogerio-bittencourt-1a9.workers.dev"
 DEFAULT_API = f"https://{OFFICIAL_HOST}/api/v1"
+VERSION = (Path(__file__).resolve().parent / "VERSION").read_text(encoding="utf-8").strip()
 
 
 class AcessoNegado(RuntimeError):
@@ -30,7 +32,7 @@ def _post(api, caminho, token, opener=urlopen):
                           "Authorization": f"Bearer {token}",
                           "Content-Type": "application/json",
                           "Accept": "application/json",
-                          "User-Agent": "ClassTilpass/0.21.0 (+https://github.com/rgbittencourt/classtilpass)",
+                          "User-Agent": f"ClassTilpass/{VERSION} (+https://github.com/rgbittencourt/classtilpass)",
                       })
     try:
         with opener(request, timeout=10) as response:

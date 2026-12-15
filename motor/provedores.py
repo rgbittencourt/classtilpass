@@ -11,7 +11,7 @@ class ErroProvedor(RuntimeError):
 ESQUEMA_RESPOSTA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["mudancas"],
+    "required": ["mudancas", "imagens"],
     "properties": {
         "mudancas": {
             "type": "array",
@@ -28,7 +28,24 @@ ESQUEMA_RESPOSTA = {
                     "alertas": {"type": "array", "items": {"type": "string"}},
                 },
             },
-        }
+        },
+        "imagens": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["bloco_id", "regra_id", "titulo", "prompt", "texto_alternativo", "justificativa", "alertas"],
+                "properties": {
+                    "bloco_id": {"type": "string"},
+                    "regra_id": {"const": "R-022"},
+                    "titulo": {"type": "string"},
+                    "prompt": {"type": "string"},
+                    "texto_alternativo": {"type": "string"},
+                    "justificativa": {"type": "string"},
+                    "alertas": {"type": "array", "items": {"type": "string"}},
+                },
+            },
+        },
     },
 }
 
@@ -41,7 +58,9 @@ um alerta quando a alteração puder mudar o que uma prova mede. Se a origem do 
 Obedeça a contexto.orientacao_familiaridade. Interesses só podem contextualizar exemplos quando a regra
 R-012 foi enviada; não podem mudar conceitos, números, resposta, dificuldade nem objetivo.
 Não resolva exercícios, não forneça respostas ou gabaritos e não altere números.
-Cada proposta deve usar reescrever ou adicionar. Seja econômico: proponha apenas mudanças necessárias.
+Cada proposta textual deve usar reescrever ou adicionar. Só proponha imagens quando R-022 for enviada e
+contexto.permitir_imagens for verdadeiro. A imagem deve ser funcional, vinculada a um bloco, ter texto
+alternativo e não revelar resposta, procedimento ou relação que o aluno deve inferir. Seja econômico.
 Retorne exclusivamente o objeto JSON solicitado."""
 
 
