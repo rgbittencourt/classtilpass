@@ -5,17 +5,31 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from motor.provedores import ErroProvedor, _entrada, _extrair_json, _falha_provedor, _tempo_limite, obter_provedor, provedores_disponiveis
+from motor.provedores import ErroProvedor, _entrada, _extrair_json, _falha_provedor, _limite_tokens_anthropic, _tempo_limite, obter_provedor, provedores_disponiveis
 
 
 def test_extrai_json_puro_e_cercado():
     assert _extrair_json('{"mudancas":[]}') == {"mudancas": []}
     assert _extrair_json('```json\n{"mudancas":[]}\n```') == {"mudancas": []}
+    assert _extrair_json('Aqui está:\n```json\n{"mudancas":[],"imagens":[]}\n```\nFim.') == {
+        "mudancas": [], "imagens": []
+    }
+    assert _extrair_json('Resposta: {"mudancas":[],"imagens":[]} concluída.') == {
+        "mudancas": [], "imagens": []
+    }
 
 
 def test_recusa_resposta_invalida():
     try:
         _extrair_json("não é JSON")
+        assert False
+    except ErroProvedor:
+        pass
+
+
+def test_recusa_json_truncado_sem_tentar_completar():
+    try:
+        _extrair_json('{"mudancas":[{"bloco_id":"b1"}')
         assert False
     except ErroProvedor:
         pass
@@ -55,6 +69,13 @@ def test_tempo_do_provedor_e_limitado_para_caber_na_requisicao_web():
         assert _tempo_limite() == 90
     with __import__("unittest.mock").mock.patch.dict(os.environ, {"CLASSTILPASS_PROVIDER_TIMEOUT_SECONDS": "invalido"}):
         assert _tempo_limite() == 70
+
+
+def test_limite_de_tokens_da_anthropic_e_configuravel_e_seguro():
+    with __import__("unittest.mock").mock.patch.dict(os.environ, {"ANTHROPIC_MAX_TOKENS": "20000"}):
+        assert _limite_tokens_anthropic() == 16000
+    with __import__("unittest.mock").mock.patch.dict(os.environ, {"ANTHROPIC_MAX_TOKENS": "invalido"}):
+        assert _limite_tokens_anthropic() == 8000
 
 
 def test_timeout_explica_que_as_escolhas_foram_preservadas():

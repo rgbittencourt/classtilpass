@@ -99,13 +99,42 @@ def _entrada(pedido):
 
 def _extrair_json(texto):
     texto = (texto or "").strip()
-    bloco = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", texto, re.DOTALL | re.IGNORECASE)
-    if bloco:
-        texto = bloco.group(1)
     try:
         return json.loads(texto)
-    except json.JSONDecodeError as erro:
-        raise ErroProvedor("O provedor não devolveu JSON válido.") from erro
+    except json.JSONDecodeError:
+        pass
+
+    # Compatibilidade defensiva com provedores/modelos antigos: aceite um objeto
+    # JSON íntegro cercado por Markdown ou por uma breve explicação. Não tente
+    # completar, corrigir ou adivinhar respostas truncadas.
+    candidatos = re.findall(r"```(?:json)?\s*(.*?)\s*```", texto, re.DOTALL | re.IGNORECASE)
+    candidatos.append(texto)
+    decodificador = json.JSONDecoder()
+    for candidato in candidatos:
+        candidato = candidato.strip()
+        try:
+            valor = json.loads(candidato)
+            if isinstance(valor, dict):
+                return valor
+        except json.JSONDecodeError:
+            pass
+        inicio = candidato.find("{")
+        if inicio >= 0:
+            try:
+                valor, _ = decodificador.raw_decode(candidato[inicio:])
+            except json.JSONDecodeError:
+                valor = None
+            if isinstance(valor, dict):
+                return valor
+    raise ErroProvedor("O provedor não devolveu JSON válido.")
+
+
+def _limite_tokens_anthropic():
+    try:
+        tokens = int(os.environ.get("ANTHROPIC_MAX_TOKENS", "8000"))
+    except ValueError:
+        tokens = 8000
+    return min(max(tokens, 1000), 16000)
 
 
 def provedor_openai(pedido):
@@ -134,10 +163,16 @@ def provedor_anthropic(pedido):
         from anthropic import Anthropic
         resposta = Anthropic(timeout=_tempo_limite(), max_retries=0).messages.create(
             model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
-            max_tokens=5000,
-            system=INSTRUCOES + "\nO JSON deve obedecer a este esquema: " + json.dumps(ESQUEMA_RESPOSTA),
+            max_tokens=_limite_tokens_anthropic(),
+            system=INSTRUCOES,
             messages=[{"role": "user", "content": _entrada(pedido)}],
+            output_config={"format": {"type": "json_schema", "schema": ESQUEMA_RESPOSTA}},
         )
+        if getattr(resposta, "stop_reason", None) == "max_tokens":
+            raise ErroProvedor(
+                "A resposta da Anthropic excedeu o limite antes de terminar. Suas escolhas foram preservadas; "
+                "tente novamente, selecione menos barreiras por vez ou use a OpenAI."
+            )
         texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", "") == "text")
         return _extrair_json(texto)
     except ErroProvedor:
