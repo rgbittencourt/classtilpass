@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.23.3 liga as peças já existentes em um fluxo funcional para o professor, mantém as barras superior e inferior visíveis, preserva todas as escolhas quando um provedor externo falha e exige da Anthropic uma resposta JSON validada pelo esquema do ClassTilpass:
+A versão 0.23.4 liga as peças já existentes em um fluxo funcional para o professor, mantém as barras superior e inferior visíveis, preserva todas as escolhas quando um provedor externo falha, exige da Anthropic uma resposta JSON validada e processa materiais grandes em partes paralelas:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;

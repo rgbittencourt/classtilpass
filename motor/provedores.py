@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 
 class ErroProvedor(RuntimeError):
@@ -137,6 +138,41 @@ def _limite_tokens_anthropic():
     return min(max(tokens, 1000), 16000)
 
 
+def _dividir_pedido(pedido, max_blocos=12, max_caracteres=24_000):
+    """Divide materiais grandes sem separar um bloco nem alterar o contexto."""
+    blocos = pedido.get("blocos", [])
+    if not isinstance(blocos, list) or not blocos:
+        return [pedido]
+    partes, atuais, tamanho = [], [], 0
+    for bloco in blocos:
+        tamanho_bloco = len(json.dumps(bloco, ensure_ascii=False, separators=(",", ":")))
+        if atuais and (len(atuais) >= max_blocos or tamanho + tamanho_bloco > max_caracteres):
+            partes.append({**pedido, "blocos": atuais})
+            atuais, tamanho = [], 0
+        atuais.append(bloco)
+        tamanho += tamanho_bloco
+    if atuais:
+        partes.append({**pedido, "blocos": atuais})
+    return partes
+
+
+def _anthropic_uma_parte(cliente, pedido):
+    resposta = cliente.messages.create(
+        model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+        max_tokens=_limite_tokens_anthropic(),
+        system=INSTRUCOES,
+        messages=[{"role": "user", "content": _entrada(pedido)}],
+        output_config={"format": {"type": "json_schema", "schema": ESQUEMA_RESPOSTA}},
+    )
+    if getattr(resposta, "stop_reason", None) == "max_tokens":
+        raise ErroProvedor(
+            "Uma parte da resposta da Anthropic excedeu o limite antes de terminar. Suas escolhas foram "
+            "preservadas; tente novamente, selecione menos barreiras por vez ou use a OpenAI."
+        )
+    texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", "") == "text")
+    return _extrair_json(texto)
+
+
 def provedor_openai(pedido):
     if not os.environ.get("OPENAI_API_KEY"):
         raise ErroProvedor("A chave da OpenAI não está configurada.")
@@ -161,20 +197,17 @@ def provedor_anthropic(pedido):
         raise ErroProvedor("A chave da Anthropic não está configurada.")
     try:
         from anthropic import Anthropic
-        resposta = Anthropic(timeout=_tempo_limite(), max_retries=0).messages.create(
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
-            max_tokens=_limite_tokens_anthropic(),
-            system=INSTRUCOES,
-            messages=[{"role": "user", "content": _entrada(pedido)}],
-            output_config={"format": {"type": "json_schema", "schema": ESQUEMA_RESPOSTA}},
-        )
-        if getattr(resposta, "stop_reason", None) == "max_tokens":
-            raise ErroProvedor(
-                "A resposta da Anthropic excedeu o limite antes de terminar. Suas escolhas foram preservadas; "
-                "tente novamente, selecione menos barreiras por vez ou use a OpenAI."
-            )
-        texto = "".join(bloco.text for bloco in resposta.content if getattr(bloco, "type", "") == "text")
-        return _extrair_json(texto)
+        cliente = Anthropic(timeout=_tempo_limite(), max_retries=0)
+        partes = _dividir_pedido(pedido)
+        if len(partes) == 1:
+            return _anthropic_uma_parte(cliente, partes[0])
+        trabalhadores = min(4, len(partes))
+        with ThreadPoolExecutor(max_workers=trabalhadores, thread_name_prefix="classtilpass-anthropic") as executor:
+            respostas = list(executor.map(lambda parte: _anthropic_uma_parte(cliente, parte), partes))
+        return {
+            "mudancas": [mudanca for resposta in respostas for mudanca in resposta.get("mudancas", [])],
+            "imagens": [imagem for resposta in respostas for imagem in resposta.get("imagens", [])],
+        }
     except ErroProvedor:
         raise
     except Exception as erro:

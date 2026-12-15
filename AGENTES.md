@@ -53,6 +53,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Interface persistente | v0.23.1: a barra institucional inferior permanece fixa, com reserva de espaço no conteúdo inclusive em telas estreitas |
 | Recuperação de falhas | v0.23.2: o formulário de barreiras é salvo antes da geração, restaurado após falhas e os provedores possuem tempo máximo sem retentativa oculta |
 | Saída estruturada Anthropic | v0.23.3: a resposta usa JSON Schema garantido pela API, distingue truncamento e mantém recuperação conservadora para respostas antigas cercadas por texto |
+| Materiais grandes na Anthropic | v0.23.4: blocos editáveis são divididos em lotes íntegros, processados em paralelo e reunidos antes da validação local |
 
 ## Plano de construção
 
