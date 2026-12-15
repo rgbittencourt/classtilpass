@@ -8,6 +8,7 @@ import yaml
 TIPOS_EDITAVEIS = {"titulo", "paragrafo", "questao", "subitem", "opcao", "alternativa", "lista", "nota", "celula"}
 RE_NUMERO = re.compile(r"(?<!\w)[+-]?(?:\d+[.,]?\d*|\d*[.,]\d+)(?!\w)")
 PADROES_RESPOSTA = re.compile(r"\b(?:a resposta|o resultado|gabarito)\s+(?:é|:)", re.IGNORECASE)
+PADROES_PISTA = re.compile(r"\b(?:alternativa correta|marque a alternativa [a-e]|use a f[oó]rmula|basta aplicar|primeiro calcule)\b", re.IGNORECASE)
 RAIZ = Path(__file__).resolve().parents[1]
 FAMILIARIDADES = {
     "iniciante": "primeiro_contato", "intermediaria": "conhecimentos_basicos", "avancada": "dominio_principal",
@@ -86,6 +87,8 @@ def montar_pedido(material, barreiras, contexto, selecao):
         "barreiras": list(barreiras),
         "blocos": blocos,
         "regras": [{"id": r["id"], "instrucao": r.get("adaptacao", r.get("descricao", "")),
+                    "o_que_fazer": r.get("o_que_fazer", []),
+                    "o_que_nao_fazer": r.get("o_que_nao_fazer", []),
                     "limitacoes": r["limitacoes"]} for r in regras],
         "restricoes": [{"id": r["id"], "descricao": r["descricao"]} for r in selecao["restricoes"]],
     }
@@ -101,7 +104,7 @@ def validar_resposta(resposta, material, regras_enviadas, versao_regras):
     if not isinstance(resposta, dict) or not isinstance(resposta.get("mudancas"), list):
         return [], ["A resposta não contém uma lista 'mudancas'."]
     blocos = {b["id"]: b for u in material["unidades"] for b in u["blocos"]}
-    regras = {r["id"] for r in regras_enviadas}
+    regras = {r["id"]: r for r in regras_enviadas}
     mudancas = []
     for indice, proposta in enumerate(resposta["mudancas"], 1):
         prefixo = f"proposta {indice}"
@@ -132,17 +135,28 @@ def validar_resposta(resposta, material, regras_enviadas, versao_regras):
         if PADROES_RESPOSTA.search(depois):
             motivos.append(f"{prefixo}: parece fornecer resposta ou gabarito.")
             continue
+        if PADROES_PISTA.search(depois):
+            motivos.append(f"{prefixo}: parece fornecer pista ou procedimento de resolução.")
+            continue
         alertas = [a for a in proposta.get("alertas", []) if isinstance(a, str) and a.strip()]
         if proposta["operacao"] == "reescrever" and RE_NUMERO.findall(antes) != RE_NUMERO.findall(depois):
             alertas.append("Os números do texto mudaram; confira.")
         if material["tipo"] == "prova" and proposta["operacao"] == "reescrever":
             alertas.append("Pode alterar o que a questão mede; confira o construto antes de aceitar.")
         alertas.append("Confira se a proposta preserva o objetivo de aprendizagem e o nível de exigência.")
+        regra = regras[proposta["regra_id"]]
+        numeros_preservados = RE_NUMERO.findall(antes) == RE_NUMERO.findall(depois)
+        verificacoes = [
+            {"tipo": "automatica", "status": "aprovada", "texto": "Não foi detectado gabarito explícito nem padrão conhecido de pista de resolução."},
+            {"tipo": "automatica", "status": "aprovada" if numeros_preservados else "atencao",
+             "texto": "Números e valores reconhecidos foram preservados." if numeros_preservados else "Há diferença nos números reconhecidos; a proposta exige conferência."},
+            *[{"tipo": "docente", "status": "conferir", "texto": item} for item in regra.get("o_que_nao_fazer", [])],
+        ]
         mudanca = {"id": f"m{len(mudancas) + 1}", "bloco_id": bloco["id"],
                    "operacao": proposta["operacao"], "depois": depois.strip(),
                    "regra_id": proposta["regra_id"], "versao_regras": versao_regras,
                    "decisao": "pendente", "justificativa": str(proposta.get("justificativa", "")).strip(),
-                   "alertas": list(dict.fromkeys(alertas))}
+                   "alertas": list(dict.fromkeys(alertas)), "verificacoes": verificacoes}
         if proposta["operacao"] == "reescrever":
             mudanca["antes"] = antes
         mudancas.append(mudanca)

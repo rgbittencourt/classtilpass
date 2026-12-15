@@ -263,6 +263,14 @@
     Destacar a pergunta principal, os dados necessarios e o comando da tarefa
     por hierarquia visual, rotulos, negrito e espacamento, sem depender apenas
     de cor e sem destacar pistas para a resposta.
+  o_que_fazer:
+    - Destacar separadamente a pergunta principal, os dados necessários e o comando.
+    - Usar rótulos, negrito, espaçamento e hierarquia visual combinados.
+    - Preservar todas as informações necessárias e o nível de exigência.
+  o_que_nao_fazer:
+    - Não usar somente cor para transmitir significado.
+    - Não destacar a alternativa correta, a resposta ou uma pista de resolução.
+    - Não retirar informação que faça parte do que está sendo avaliado.
   barreiras_sugeridas: [dificuldade_de_localizar_informacoes, perda_do_fio_em_tarefas_longas, sobrecarga_de_instrucao_textual, dificuldade_de_manter_o_foco]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -280,6 +288,12 @@
     Separar questoes com varios comandos em itens curtos e numerados, deixando
     explicito o produto esperado em cada item, sem alterar a ordem logica nem
     fornecer o procedimento de resolucao.
+  o_que_fazer:
+    - Separar comandos múltiplos em itens curtos, numerados e na ordem original.
+    - Explicitar o produto esperado em cada item sem resolver a tarefa.
+  o_que_nao_fazer:
+    - Não fornecer o plano, o método ou a sequência de raciocínio que estiver sendo avaliada.
+    - Não mudar a ordem lógica, os dados, os números ou o objetivo da questão.
   barreiras_sugeridas: [dificuldade_de_sequenciar_etapas, dificuldade_de_localizar_informacoes, sobrecarga_de_instrucao_textual, dificuldade_de_alternar_instrucao_e_tabela]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -296,6 +310,12 @@
   adaptacao: >
     Oferecer glossario contextual curto para termos tecnicos ou pouco usuais
     que nao sejam o objeto da avaliacao, mantendo o termo curricular original.
+  o_que_fazer:
+    - Manter o termo curricular original e acrescentar uma explicação curta no contexto.
+    - Aplicar somente a termos cujo significado não seja o objeto da avaliação.
+  o_que_nao_fazer:
+    - Não substituir sistematicamente o vocabulário curricular por linguagem infantilizada.
+    - Não definir um termo quando inferir seu significado fizer parte da resposta.
   barreiras_sugeridas: [dificuldade_de_leitura, dificuldade_de_compreender_linguagem_tecnica, sobrecarga_de_instrucao_textual]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -313,6 +333,13 @@
     Propor uma versao acessivel de figura, diagrama ou grafico: elementos
     maiores, contraste suficiente, linhas e setas distinguiveis, rotulos
     explicitos e descricao textual equivalente.
+  o_que_fazer:
+    - Ampliar elementos, melhorar contraste e usar rótulos, linhas e setas distinguíveis.
+    - Oferecer descrição textual equivalente e texto alternativo útil.
+  o_que_nao_fazer:
+    - Não depender somente de cor.
+    - Não remover dados relevantes nem representar relações inexistentes.
+    - Não revelar na descrição uma inferência que o estudante deva realizar.
   barreiras_sugeridas: [dificuldade_de_compreender_graficos, baixa_visao_ou_necessidade_de_ampliacao, dificuldade_de_localizar_informacoes]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -330,6 +357,12 @@
     Registrar no material as formas de resposta autorizadas pelo professor,
     como digitacao, resposta oral ou gravacao, quando a modalidade de resposta
     nao for o que a atividade pretende avaliar.
+  o_que_fazer:
+    - Registrar claramente quais formas de resposta foram autorizadas pelo professor.
+    - Confirmar que a modalidade de resposta não é o construto avaliado.
+  o_que_nao_fazer:
+    - Não presumir uma acomodação com base apenas em diagnóstico ou perfil.
+    - Não trocar escrita, oralidade ou execução manual quando essa habilidade estiver sendo avaliada.
   barreiras_sugeridas: [dificuldade_motora_para_escrita, necessidade_de_forma_alternativa_de_resposta]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -347,6 +380,12 @@
     Separar formulas, conversoes e conjuntos de dados do texto corrido em
     blocos rotulados e proximos da questao a que pertencem, preservando a
     notacao e todos os valores originais.
+  o_que_fazer:
+    - Colocar fórmulas, conversões e dados em blocos rotulados próximos da questão.
+    - Preservar integralmente a notação, as unidades e os valores originais.
+  o_que_nao_fazer:
+    - Não acrescentar fórmula ou conversão que o estudante deveria recordar ou selecionar.
+    - Não alterar valores, sinais, unidades ou relações matemáticas.
   barreiras_sugeridas: [dificuldade_com_procedimentos_matematicos, dificuldade_de_localizar_informacoes, dificuldade_de_alternar_instrucao_e_tabela, dificuldade_de_leitura]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -363,6 +402,13 @@
     Melhorar a legibilidade com fonte comum sem serifa, tamanho ampliado,
     entrelinha e espacamento adequados, alinhamento a esquerda e linhas de
     comprimento moderado, sem alegar que uma fonte especifica trata dislexia.
+  o_que_fazer:
+    - Usar fonte comum legível, alinhamento à esquerda, espaçamento adequado e linhas moderadas.
+    - Permitir ampliação e conferir o resultado final em todas as páginas ou telas.
+  o_que_nao_fazer:
+    - Não alegar que uma fonte especial trata ou resolve dislexia.
+    - Não usar texto justificado, blocos excessivamente densos ou somente caixa alta.
+    - Não aceitar que a mudança corte conteúdo, sobreponha elementos ou prejudique a paginação.
   barreiras_sugeridas: [dificuldade_de_leitura, baixa_visao_ou_necessidade_de_ampliacao, sobrecarga_de_instrucao_textual]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -380,6 +426,12 @@
     Acrescentar representacao textual equivalente para informacao visual,
     incluindo tabela de dados para graficos e descricao estruturada de
     diagramas, sem remover a figura original.
+  o_que_fazer:
+    - Manter a figura e oferecer descrição estruturada ou tabela com informação equivalente.
+    - Conferir a equivalência com alguém que domine o conteúdo.
+  o_que_nao_fazer:
+    - Não substituir a figura por uma descrição incompleta.
+    - Não acrescentar interpretação, tendência ou conclusão que o estudante deva inferir.
   barreiras_sugeridas: [dificuldade_de_compreender_graficos, baixa_visao_ou_necessidade_de_ampliacao]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta
@@ -397,6 +449,15 @@
     Propor imagem pedagogica funcional, como esquema, diagrama ou sequencia
     visual, vinculada a um trecho especifico e acompanhada de texto alternativo.
     Gerar a imagem somente apos pedido explicito do professor.
+  o_que_fazer:
+    - Propor imagem somente quando ela acrescentar apoio funcional à barreira selecionada.
+    - Vincular a imagem a um trecho, justificar sua utilidade e fornecer texto alternativo.
+    - Deixar o professor gerar, revisar, rejeitar ou solicitar outra imagem.
+  o_que_nao_fazer:
+    - Não gerar ilustração meramente decorativa como se fosse uma adaptação.
+    - Não incluir resposta, gabarito, procedimento completo ou pista indevida.
+    - Não inserir automaticamente a imagem no material.
+    - Não depender somente de cor nem incluir nome, diagnóstico ou dado de estudante.
   barreiras_sugeridas: [dificuldade_de_compreender_graficos, dificuldade_de_representar_quantidades, sobrecarga_de_instrucao_textual, dificuldade_de_sequenciar_etapas]
   nivel_evidencia: pratica_experiencial
   aplicabilidade: indireta

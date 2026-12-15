@@ -57,6 +57,10 @@ def verificar(regras: list, teorias: dict, bib: set[str]) -> list[str]:
                 erros.append(f"{rid}: regra de adaptação sem texto em adaptacao")
             if not r.get("barreiras_sugeridas"):
                 erros.append(f"{rid}: regra de adaptação sem barreiras_sugeridas")
+            if r.get("nivel_evidencia") == "pratica_experiencial" and not r.get("o_que_fazer"):
+                erros.append(f"{rid}: regra de adaptação sem o_que_fazer")
+            if r.get("nivel_evidencia") == "pratica_experiencial" and not r.get("o_que_nao_fazer"):
+                erros.append(f"{rid}: regra de adaptação sem o_que_nao_fazer")
         elif tipo in TIPOS and not str(r.get("descricao", "")).strip():
             erros.append(f"{rid}: regra do tipo {tipo} sem descricao")
         if tipo == "lacuna" and r.get("nivel_evidencia") != "lacuna":

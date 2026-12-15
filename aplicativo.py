@@ -297,13 +297,22 @@ def gerar_imagem(trabalho_id, imagem_id):
     if request.form.get("consentimento_imagem") != "sim":
         flash("Confirme o envio da descrição visual à OpenAI para gerar a imagem.", "erro")
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
+    prompt = request.form.get("prompt_imagem", sugestao.get("prompt", "")).strip()
+    texto_alternativo = request.form.get("texto_alternativo", sugestao.get("texto_alternativo", "")).strip()
+    if not prompt or not texto_alternativo:
+        flash("Informe a descrição da imagem e o texto alternativo antes de gerar.", "erro")
+        return redirect(url_for("revisao", trabalho_id=trabalho_id) + f"#imagem-{imagem_id}")
     try:
         caminho = pasta / f"imagem-{imagem_id}.png"
-        gerar_imagem_openai(sugestao, caminho)
+        temporario = pasta / f"imagem-{imagem_id}-nova.png"
+        gerar_imagem_openai({**sugestao, "prompt": prompt}, temporario)
+        temporario.replace(caminho)
     except ErroProvedor as erro:
         flash(str(erro), "erro")
         return redirect(url_for("revisao", trabalho_id=trabalho_id))
-    sugestao.update({"arquivo": caminho.name, "status": "gerada_para_revisao"})
+    sugestao.update({"arquivo": caminho.name, "status": "gerada_para_revisao",
+                     "prompt": prompt, "texto_alternativo": texto_alternativo,
+                     "geracoes": int(sugestao.get("geracoes", 0)) + 1})
     _gravar_json(pasta, "material.json", material)
     flash("Imagem gerada. Revise o conteúdo e o texto alternativo antes de utilizá-la.", "sucesso")
     return redirect(url_for("revisao", trabalho_id=trabalho_id) + f"#imagem-{imagem_id}")

@@ -51,6 +51,7 @@ ESQUEMA_RESPOSTA = {
 
 INSTRUCOES = """Você propõe adaptações pedagógicas para revisão de um professor.
 Use somente os blocos e regras enviados. Não invente evidências, fontes ou diagnósticos.
+Para cada regra, cumpra integralmente o_que_fazer e trate cada item de o_que_nao_fazer como proibição.
 O campo contexto.objetivo_aprendizagem é uma restrição obrigatória: preserve o que deve ser aprendido,
 não simplifique abaixo do nível de ensino, mantenha exemplos novos alinhados ao objetivo e acrescente
 um alerta quando a alteração puder mudar o que uma prova mede. Se a origem do objetivo for

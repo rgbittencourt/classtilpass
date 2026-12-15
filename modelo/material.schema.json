@@ -292,7 +292,8 @@
         "justificativa": {"type": "string", "minLength": 1},
         "alertas": {"type": "array", "items": {"type": "string"}},
         "status": {"enum": ["sugerida", "gerada_para_revisao"]},
-        "arquivo": {"type": "string"}
+        "arquivo": {"type": "string"},
+        "geracoes": {"type": "integer", "minimum": 0}
       }
     },
     "mudanca": {
@@ -337,6 +338,19 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "verificacoes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tipo", "status", "texto"],
+            "properties": {
+              "tipo": {"enum": ["automatica", "docente"]},
+              "status": {"enum": ["aprovada", "atencao", "conferir"]},
+              "texto": {"type": "string"}
+            }
           }
         },
         "versao_regras": {

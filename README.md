@@ -62,9 +62,9 @@ Somam-se verificações técnicas do arquivo (títulos, ordem de leitura, texto 
 
 ## Práticas experienciais e imagens (R-014 a R-022)
 
-As regras R-014 a R-022 registram práticas vindas de experiência real de atendimento a estudantes: hierarquia de informação, separação de comandos, glossário contextual, figuras acessíveis, formas alternativas de resposta, organização de fórmulas e dados, legibilidade, equivalência textual de gráficos e geração opcional de apoio visual. Elas aparecem com o rótulo próprio `pratica_experiencial` e exigem revisão docente.
+As regras R-014 a R-022 registram práticas vindas de experiência real de atendimento a estudantes: hierarquia de informação, separação de comandos, glossário contextual, figuras acessíveis, formas alternativas de resposta, organização de fórmulas e dados, legibilidade, equivalência textual de gráficos e geração opcional de apoio visual. Elas aparecem com o rótulo próprio `pratica_experiencial` e exigem revisão docente. Cada regra mantém listas explícitas de **O que fazer** e **O que não fazer**: ambas são enviadas ao provedor, as proibições são tratadas como restrições e a revisão mostra o que foi verificado automaticamente e o que ainda depende do professor.
 
-A geração de imagem é deliberadamente separada da adaptação textual: o provedor primeiro propõe título, descrição, texto alternativo e justificativa; o professor autoriza uma chamada específica à OpenAI; o PNG fica na pasta local do trabalho e nunca é inserido automaticamente. Imagens geradas podem conter erro conceitual ou pista indevida e precisam ser conferidas antes do uso.
+A geração de imagem é deliberadamente separada da adaptação textual: o provedor primeiro propõe título, descrição, texto alternativo e justificativa quando houver utilidade pedagógica; o professor autoriza uma chamada específica à OpenAI; o PNG fica na pasta local do trabalho e nunca é inserido automaticamente. O professor pode baixar a imagem, não a utilizar, editar sua descrição ou gerar outra que substitui a anterior. Imagens geradas podem conter erro conceitual ou pista indevida e precisam ser conferidas antes do uso.
 
 ## Limite honesto da evidência
 

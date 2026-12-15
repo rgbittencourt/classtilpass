@@ -34,7 +34,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.22.0" in resposta.data
+        assert b"v0.23.0" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -44,7 +44,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.22.0"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.23.0"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -374,8 +374,22 @@ def test_imagem_so_e_gerada_com_consentimento_e_fica_local():
             resposta = cliente.post(f"/trabalhos/{trabalho_id}/imagens/i1/gerar",
                                     data={"consentimento_imagem": "sim"})
         assert resposta.status_code == 302 and (base / "imagem-i1.png").read_bytes() == b"PNG-sintetico"
+        material = aplicativo._ler_json(base, "material.json")
+        assert material["imagens_sugeridas"][0]["geracoes"] == 1
+        def gerar_outra(sugestao, destino):
+            assert sugestao["prompt"] == "Nova descrição visual."
+            Path(destino).write_bytes(b"PNG-substituto")
+        with patch.object(aplicativo, "gerar_imagem_openai", side_effect=gerar_outra):
+            resposta = cliente.post(f"/trabalhos/{trabalho_id}/imagens/i1/gerar", data={
+                "consentimento_imagem": "sim", "prompt_imagem": "Nova descrição visual.",
+                "texto_alternativo": "Nova descrição acessível.",
+            })
+        material = aplicativo._ler_json(base, "material.json")
+        assert (base / "imagem-i1.png").read_bytes() == b"PNG-substituto"
+        assert material["imagens_sugeridas"][0]["geracoes"] == 2
+        assert material["imagens_sugeridas"][0]["texto_alternativo"] == "Nova descrição acessível."
         download = cliente.get(f"/trabalhos/{trabalho_id}/imagens/i1?baixar=sim")
-        assert download.status_code == 200 and download.data == b"PNG-sintetico"
+        assert download.status_code == 200 and download.data == b"PNG-substituto"
     finally:
         pasta.cleanup()
 

@@ -73,6 +73,14 @@ def test_pedido_leva_objetivo_e_orientacao_de_familiaridade():
     assert "passos completos" in capturado["contexto"]["orientacao_familiaridade"]
 
 
+def test_pedido_leva_listas_do_que_fazer_e_nao_fazer():
+    capturado = {}
+    executar(BASE, ["dificuldade_de_sequenciar_etapas"], CONTEXTO,
+             provedor=lambda pedido: capturado.update(pedido) or {"mudancas": [], "imagens": []})
+    regra = next(r for r in capturado["regras"] if r["id"] == "R-015")
+    assert regra["o_que_fazer"] and regra["o_que_nao_fazer"]
+
+
 def test_prova_recebe_alerta_de_construto():
     prova = copy.deepcopy(BASE); prova["tipo"] = "prova"
     mudancas, _ = validar_resposta(resposta([proposta()]), prova, [next(r for r in REGRAS if r["id"] == "R-003")], versao_catalogo(REGRAS))
@@ -87,6 +95,12 @@ def test_aviso_de_leitura_e_matematica():
 def test_resposta_ou_gabarito_e_descartado():
     mudancas, erros = validar_resposta(resposta([proposta(depois="A resposta é 1/4.")]), BASE, [next(r for r in REGRAS if r["id"] == "R-003")], versao_catalogo(REGRAS))
     assert not mudancas and "gabarito" in erros[0]
+
+
+def test_pista_de_resolucao_e_descartada():
+    mudancas, erros = validar_resposta(resposta([proposta(depois="Use a fórmula e primeiro calcule o total.")]), BASE,
+                                         [next(r for r in REGRAS if r["id"] == "R-003")], versao_catalogo(REGRAS))
+    assert not mudancas and "pista" in erros[0]
 
 
 def test_imagem_so_e_enviada_com_permissao_explicita():

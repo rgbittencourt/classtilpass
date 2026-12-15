@@ -49,6 +49,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Contexto pedagógico | objetivo opcional chega aos provedores; biblioteca de objetivos fica no navegador; os três níveis de conhecimento prévio retiram apoios progressivamente; interesses só atuam pela R-012; barreira livre só mapeia regras existentes |
 | Práticas experienciais | v0.22.0: hierarquia, comandos, glossário, figuras acessíveis, formas de resposta, fórmulas/dados, legibilidade e equivalência textual entram com rótulo próprio e limites explícitos |
 | Imagens | v0.22.0: provedor pode sugerir apoio visual; geração PNG pela OpenAI exige autorização separada, fica local e nunca é inserida automaticamente |
+| Restrições e revisão | v0.23.0: práticas experienciais possuem listas explícitas de fazer/não fazer, verificações automáticas e conferências docentes; imagens podem ser regeneradas e substituídas somente na cópia local |
 
 ## Plano de construção
 
