@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from motor.provedores import ErroProvedor, _dividir_pedido, _entrada, _extrair_json, _falha_provedor, _limite_tokens_anthropic, _tempo_limite, obter_provedor, provedores_disponiveis
+from motor.provedores import ErroProvedor, _dividir_pedido, _entrada, _extrair_json, _falha_provedor, _limite_tokens_anthropic, _modelo_anthropic, _tempo_limite, obter_provedor, provedores_disponiveis
 
 
 def test_extrai_json_puro_e_cercado():
@@ -85,7 +85,7 @@ def test_material_grande_e_dividido_sem_perder_contexto_regras_ou_blocos():
         "blocos": [{"id": f"b{i}", "tipo": "paragrafo", "texto": "texto" * 20} for i in range(67)],
     }
     partes = _dividir_pedido(pedido)
-    assert len(partes) == 6
+    assert len(partes) == 14
     assert [bloco["id"] for parte in partes for bloco in parte["blocos"]] == [f"b{i}" for i in range(67)]
     assert all(parte["contexto"] == pedido["contexto"] and parte["regras"] == pedido["regras"] for parte in partes)
 
@@ -94,6 +94,15 @@ def test_bloco_longo_nao_e_partido_ao_meio():
     pedido = {"contexto": {}, "regras": [], "blocos": [{"id": "b1", "texto": "x" * 30_000}]}
     partes = _dividir_pedido(pedido)
     assert len(partes) == 1 and partes[0]["blocos"][0]["texto"] == "x" * 30_000
+
+
+def test_anthropic_usa_modelo_de_baixa_latencia_apenas_em_materiais_grandes():
+    with __import__("unittest.mock").mock.patch.dict(
+        os.environ,
+        {"ANTHROPIC_MODEL": "modelo-qualidade", "ANTHROPIC_LARGE_MODEL": "modelo-volume"},
+    ):
+        assert _modelo_anthropic(1) == "modelo-qualidade"
+        assert _modelo_anthropic(2) == "modelo-volume"
 
 
 def test_timeout_explica_que_as_escolhas_foram_preservadas():

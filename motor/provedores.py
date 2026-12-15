@@ -63,6 +63,9 @@ Não resolva exercícios, não forneça respostas ou gabaritos e não altere nú
 Cada proposta textual deve usar reescrever ou adicionar. Só proponha imagens quando R-022 for enviada e
 contexto.permitir_imagens for verdadeiro. A imagem deve ser funcional, vinculada a um bloco, ter texto
 alternativo e não revelar resposta, procedimento ou relação que o aluno deve inferir. Seja econômico.
+Escolha somente a adaptação mais relevante para cada bloco; não gere variações nem aplique todas as regras
+a todos os blocos. Retorne no máximo uma mudança textual por bloco e uma única sugestão de imagem por lote.
+Não proponha mudança para bloco que já esteja adequado às barreiras e regras enviadas.
 Retorne exclusivamente o objeto JSON solicitado."""
 
 
@@ -138,7 +141,7 @@ def _limite_tokens_anthropic():
     return min(max(tokens, 1000), 16000)
 
 
-def _dividir_pedido(pedido, max_blocos=12, max_caracteres=24_000):
+def _dividir_pedido(pedido, max_blocos=5, max_caracteres=12_000):
     """Divide materiais grandes sem separar um bloco nem alterar o contexto."""
     blocos = pedido.get("blocos", [])
     if not isinstance(blocos, list) or not blocos:
@@ -156,9 +159,15 @@ def _dividir_pedido(pedido, max_blocos=12, max_caracteres=24_000):
     return partes
 
 
-def _anthropic_uma_parte(cliente, pedido):
+def _modelo_anthropic(numero_partes):
+    if numero_partes > 1:
+        return os.environ.get("ANTHROPIC_LARGE_MODEL", "claude-haiku-5-5")
+    return os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
+
+
+def _anthropic_uma_parte(cliente, pedido, modelo=None):
     resposta = cliente.messages.create(
-        model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+        model=modelo or os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
         max_tokens=_limite_tokens_anthropic(),
         system=INSTRUCOES,
         messages=[{"role": "user", "content": _entrada(pedido)}],
@@ -199,11 +208,12 @@ def provedor_anthropic(pedido):
         from anthropic import Anthropic
         cliente = Anthropic(timeout=_tempo_limite(), max_retries=0)
         partes = _dividir_pedido(pedido)
+        modelo = _modelo_anthropic(len(partes))
         if len(partes) == 1:
-            return _anthropic_uma_parte(cliente, partes[0])
+            return _anthropic_uma_parte(cliente, partes[0], modelo)
         trabalhadores = min(4, len(partes))
         with ThreadPoolExecutor(max_workers=trabalhadores, thread_name_prefix="classtilpass-anthropic") as executor:
-            respostas = list(executor.map(lambda parte: _anthropic_uma_parte(cliente, parte), partes))
+            respostas = list(executor.map(lambda parte: _anthropic_uma_parte(cliente, parte, modelo), partes))
         return {
             "mudancas": [mudanca for resposta in respostas for mudanca in resposta.get("mudancas", [])],
             "imagens": [imagem for resposta in respostas for imagem in resposta.get("imagens", [])],
