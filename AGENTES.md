@@ -51,6 +51,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Imagens | v0.22.0: provedor pode sugerir apoio visual; geração PNG pela OpenAI exige autorização separada, fica local e nunca é inserida automaticamente |
 | Restrições e revisão | v0.23.0: práticas experienciais possuem listas explícitas de fazer/não fazer, verificações automáticas e conferências docentes; imagens podem ser regeneradas e substituídas somente na cópia local |
 | Interface persistente | v0.23.1: a barra institucional inferior permanece fixa, com reserva de espaço no conteúdo inclusive em telas estreitas |
+| Recuperação de falhas | v0.23.2: o formulário de barreiras é salvo antes da geração, restaurado após falhas e os provedores possuem tempo máximo sem retentativa oculta |
 
 ## Plano de construção
 

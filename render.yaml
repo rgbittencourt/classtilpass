@@ -28,3 +28,5 @@ services:
         value: gpt-6.2-sol
       - key: ANTHROPIC_MODEL
         value: claude-sonnet-5
+      - key: CLASSTILPASS_PROVIDER_TIMEOUT_SECONDS
+        value: "70"

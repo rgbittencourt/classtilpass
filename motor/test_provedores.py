@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from motor.provedores import ErroProvedor, _entrada, _extrair_json, obter_provedor, provedores_disponiveis
+from motor.provedores import ErroProvedor, _entrada, _extrair_json, _falha_provedor, _tempo_limite, obter_provedor, provedores_disponiveis
 
 
 def test_extrai_json_puro_e_cercado():
@@ -48,6 +48,18 @@ def test_nao_entrega_provedor_sem_chave():
         except ErroProvedor: pass
     finally:
         if anterior is not None: os.environ["ANTHROPIC_API_KEY"] = anterior
+
+
+def test_tempo_do_provedor_e_limitado_para_caber_na_requisicao_web():
+    with __import__("unittest.mock").mock.patch.dict(os.environ, {"CLASSTILPASS_PROVIDER_TIMEOUT_SECONDS": "500"}):
+        assert _tempo_limite() == 90
+    with __import__("unittest.mock").mock.patch.dict(os.environ, {"CLASSTILPASS_PROVIDER_TIMEOUT_SECONDS": "invalido"}):
+        assert _tempo_limite() == 70
+
+
+def test_timeout_explica_que_as_escolhas_foram_preservadas():
+    erro = _falha_provedor("Anthropic", TimeoutError("timed out"))
+    assert "demorou" in str(erro) and "escolhas foram preservadas" in str(erro)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import aplicativo
+from bs4 import BeautifulSoup
 from acesso_classclavis import AcessoNegado
 from qualidade import carregar_rubrica
 import pdfplumber
@@ -34,7 +35,7 @@ def test_capa_explica_saida_docx_para_pdf():
         resposta = cliente.get("/")
         assert resposta.status_code == 200
         assert b"PDFs tamb\xc3\xa9m podem gerar um DOCX edit\xc3\xa1vel reconstru\xc3\xaddo" in resposta.data
-        assert b"v0.23.1" in resposta.data
+        assert b"v0.23.2" in resposta.data
     finally:
         pasta.cleanup()
 
@@ -44,7 +45,7 @@ def test_saude_informa_app_e_versao_sem_expor_segredos():
     try:
         resposta = cliente.get("/saude")
         assert resposta.status_code == 200
-        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.23.1"}
+        assert resposta.json == {"status": "ok", "app": "classtilpass", "version": "0.23.2"}
         assert "key" not in resposta.get_data(as_text=True).lower()
     finally:
         pasta.cleanup()
@@ -165,6 +166,43 @@ def test_provedor_externo_exige_consentimento_por_execucao():
         assert "Confirme o envio do conteúdo" in pagina.get_data(as_text=True)
         contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
         assert contexto["status"] == "material_lido" and "provedor" not in contexto
+    finally:
+        pasta.cleanup()
+
+
+def test_falha_do_provedor_preserva_todas_as_escolhas_para_nova_tentativa():
+    pasta, cliente = cliente_temporario()
+    try:
+        trabalho_id = enviar_html(cliente)
+        dados = {
+            "perfis": ["tdah", "dislexia"],
+            "barreiras": ["dificuldade_de_sequenciar_etapas", "baixo_interesse_na_tarefa"],
+            "outra_barreira": "Dificuldade para localizar o comando",
+            "interesses": "Minecraft",
+            "incluir_lacunas": "sim",
+            "permitir_imagens": "sim",
+            "provedor": "anthropic",
+            "consentimento_ia": "sim",
+        }
+        with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "teste-seguro"}), \
+             patch.object(aplicativo, "executar", side_effect=aplicativo.ErroProvedor("Falha controlada")):
+            resposta = cliente.post(f"/trabalhos/{trabalho_id}/barreiras", data=dados)
+        assert resposta.status_code == 302 and resposta.headers["Location"].endswith("/barreiras")
+        with patch.dict("os.environ", {"ANTHROPIC_API_KEY": "teste-seguro"}):
+            pagina = BeautifulSoup(cliente.get(resposta.headers["Location"]).data, "html.parser")
+        assert pagina.select_one('input[name="perfis"][value="tdah"]:checked')
+        assert pagina.select_one('input[name="perfis"][value="dislexia"]:checked')
+        assert pagina.select_one('input[name="barreiras"][value="dificuldade_de_sequenciar_etapas"]:checked')
+        assert pagina.select_one('input[name="barreiras"][value="baixo_interesse_na_tarefa"]:checked')
+        assert pagina.select_one('input[name="incluir_lacunas"]:checked')
+        assert pagina.select_one('input[name="permitir_imagens"]:checked')
+        assert pagina.select_one('input[name="consentimento_ia"]:checked')
+        assert pagina.select_one('option[value="anthropic"]:checked')
+        assert pagina.select_one('#interesses')["value"] == "Minecraft"
+        assert pagina.select_one('#outra-barreira').text == "Dificuldade para localizar o comando"
+        contexto = aplicativo._ler_json(aplicativo.TRABALHOS / trabalho_id, "contexto.json")
+        assert set(dados["barreiras"]).issubset(contexto["rascunho_barreiras"]["barreiras"])
+        assert "dificuldade_de_manter_o_foco" in contexto["rascunho_barreiras"]["barreiras"]
     finally:
         pasta.cleanup()
 

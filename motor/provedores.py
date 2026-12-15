@@ -65,6 +65,23 @@ alternativo e não revelar resposta, procedimento ou relação que o aluno deve 
 Retorne exclusivamente o objeto JSON solicitado."""
 
 
+def _tempo_limite():
+    try:
+        segundos = float(os.environ.get("CLASSTILPASS_PROVIDER_TIMEOUT_SECONDS", "70"))
+    except ValueError:
+        segundos = 70
+    return min(max(segundos, 10), 90)
+
+
+def _falha_provedor(nome, erro):
+    descricao = f"{type(erro).__name__} {erro}".casefold()
+    if "timeout" in descricao or "timed out" in descricao:
+        return ErroProvedor(
+            f"A {nome} demorou mais que o limite seguro. Suas escolhas foram preservadas; tente novamente ou escolha outro provedor."
+        )
+    return ErroProvedor(f"A {nome} não conseguiu gerar as propostas. Suas escolhas foram preservadas; tente novamente.")
+
+
 def provedores_disponiveis():
     return {
         "simulado": True,
@@ -96,7 +113,7 @@ def provedor_openai(pedido):
         raise ErroProvedor("A chave da OpenAI não está configurada.")
     try:
         from openai import OpenAI
-        resposta = OpenAI().responses.create(
+        resposta = OpenAI(timeout=_tempo_limite(), max_retries=0).responses.create(
             model=os.environ.get("OPENAI_MODEL", "gpt-6.2-sol"),
             instructions=INSTRUCOES,
             input=_entrada(pedido),
@@ -107,7 +124,7 @@ def provedor_openai(pedido):
     except ErroProvedor:
         raise
     except Exception as erro:
-        raise ErroProvedor("A OpenAI não conseguiu gerar as propostas. Tente novamente.") from erro
+        raise _falha_provedor("OpenAI", erro) from erro
 
 
 def provedor_anthropic(pedido):
@@ -115,7 +132,7 @@ def provedor_anthropic(pedido):
         raise ErroProvedor("A chave da Anthropic não está configurada.")
     try:
         from anthropic import Anthropic
-        resposta = Anthropic().messages.create(
+        resposta = Anthropic(timeout=_tempo_limite(), max_retries=0).messages.create(
             model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
             max_tokens=5000,
             system=INSTRUCOES + "\nO JSON deve obedecer a este esquema: " + json.dumps(ESQUEMA_RESPOSTA),
@@ -126,7 +143,7 @@ def provedor_anthropic(pedido):
     except ErroProvedor:
         raise
     except Exception as erro:
-        raise ErroProvedor("A Anthropic não conseguiu gerar as propostas. Tente novamente.") from erro
+        raise _falha_provedor("Anthropic", erro) from erro
 
 
 PROVEDORES = {"openai": provedor_openai, "anthropic": provedor_anthropic}

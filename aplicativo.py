@@ -232,6 +232,7 @@ def barreiras(trabalho_id):
         return render_template("barreiras.html", trabalho_id=trabalho_id, contexto=contexto,
                                barreiras=BARREIRAS, perfis=PERFIS, rotulos_perfis=ROTULOS_PERFIS,
                                provedores=provedores_disponiveis(),
+                               rascunho=contexto.get("rascunho_barreiras", {}),
                                total_blocos=sum(len(u["blocos"]) for u in material["unidades"]))
     perfis = request.form.getlist("perfis")
     escolhidas = set(request.form.getlist("barreiras"))
@@ -248,6 +249,20 @@ def barreiras(trabalho_id):
         "objetivo_aprendizagem": contexto["objetivo"], "objetivo_origem": contexto["objetivo_origem"],
     }
     nome_provedor = request.form.get("provedor", "simulado")
+    rascunho = {
+        "perfis": perfis,
+        "barreiras": sorted(escolhidas),
+        "outra_barreira": outra_barreira,
+        "interesses": request.form.get("interesses", "").strip(),
+        "incluir_lacunas": request.form.get("incluir_lacunas") == "sim",
+        "permitir_imagens": request.form.get("permitir_imagens") == "sim",
+        "provedor": nome_provedor,
+        "consentimento_ia": request.form.get("consentimento_ia") == "sim",
+    }
+    # Grava antes da chamada externa: uma falha, demora ou reinício não deve
+    # obrigar o professor a selecionar tudo novamente.
+    contexto["rascunho_barreiras"] = rascunho
+    _gravar_json(pasta, "contexto.json", contexto)
     if nome_provedor != "simulado" and request.form.get("consentimento_ia") != "sim":
         flash("Confirme o envio do conteúdo ao provedor de IA escolhido.", "erro")
         return redirect(url_for("barreiras", trabalho_id=trabalho_id))
@@ -260,6 +275,10 @@ def barreiras(trabalho_id):
         resultado = executar(material, sorted(escolhidas), contexto_motor, **argumentos)
     except ErroProvedor as erro:
         flash(str(erro), "erro")
+        return redirect(url_for("barreiras", trabalho_id=trabalho_id))
+    except Exception:
+        app.logger.exception("Falha inesperada ao gerar propostas", extra={"trabalho_id": trabalho_id})
+        flash("A geração foi interrompida, mas suas escolhas foram preservadas. Tente novamente em alguns instantes ou escolha outro provedor.", "erro")
         return redirect(url_for("barreiras", trabalho_id=trabalho_id))
     material["mudancas"] = resultado["mudancas"]
     material["imagens_sugeridas"] = resultado.get("imagens", [])
@@ -282,6 +301,7 @@ def barreiras(trabalho_id):
                      "avisos": resultado["avisos"], "descartes": resultado["descartes"],
                      "descartes_imagens": resultado.get("descartes_imagens", []),
                      "regras_enviadas": resultado["regras_enviadas"], "status": "em_revisao"})
+    contexto.pop("rascunho_barreiras", None)
     _gravar_json(pasta, "contexto.json", contexto)
     _gravar_json(pasta, "material.json", material)
     return redirect(url_for("revisao", trabalho_id=trabalho_id))
