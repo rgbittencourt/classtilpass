@@ -66,6 +66,14 @@ def test_rodape_institucional_permanece_fixo_sem_cobrir_o_conteudo():
     assert "padding-bottom: var(--class-rodape-altura)" in css
 
 
+def test_salvar_pacote_nao_remove_downloads_sem_acao_explicita():
+    javascript = (Path(__file__).parent / "prototipo" / "assets" / "armazenamento-local.js").read_text(encoding="utf-8")
+    salvamento, remocao = javascript.split('document.querySelectorAll("[data-remove-server-copy]")', 1)
+    assert "fetch(button.dataset.finishUrl" not in salvamento
+    assert "fetch(button.dataset.finishUrl" in remocao
+    assert 'querySelectorAll("[data-server-download]")' in remocao
+
+
 if __name__ == "__main__":
     import sys
     falhas = 0

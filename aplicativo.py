@@ -449,7 +449,7 @@ def baixar(trabalho_id, tipo):
 
 @app.post("/trabalhos/<trabalho_id>/finalizar")
 def finalizar(trabalho_id):
-    """Remove a cópia temporária após o navegador confirmar o salvamento local."""
+    """Remove a cópia temporária somente por ação explícita do professor."""
     pasta = _pasta(trabalho_id)
     contexto = _ler_json(pasta, "contexto.json")
     if contexto.get("status") != "exportado":

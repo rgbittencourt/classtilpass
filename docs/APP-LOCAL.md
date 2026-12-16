@@ -2,7 +2,7 @@
 
 ## O que esta versão entrega
 
-A versão 0.23.5 liga as peças já existentes em um fluxo funcional para o professor, mantém as barras superior e inferior visíveis, preserva todas as escolhas quando um provedor externo falha, exige da Anthropic uma resposta JSON validada e processa materiais grandes com Haiku 5.5 em lotes pequenos e paralelos, priorizando uma adaptação relevante por bloco:
+A versão 0.23.6 liga as peças já existentes em um fluxo funcional para o professor, mantém as barras superior e inferior visíveis, preserva todas as escolhas quando um provedor externo falha, exige da Anthropic uma resposta JSON validada, processa materiais grandes com Haiku 5.5 e mantém os downloads disponíveis depois de guardar o pacote local:
 
 1. envio de PDF, HTML, PPTX ou DOCX, com limite de 25 MB;
 2. registro do tipo de material, nível, objetivo de aprendizagem, disciplina, período e familiaridade da turma;

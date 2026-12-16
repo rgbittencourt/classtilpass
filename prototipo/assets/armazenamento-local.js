@@ -209,12 +209,27 @@
         arquivoOriginal: button.dataset.originalName, arquivoAdaptado: button.dataset.adaptedName,
         status: "guardado_localmente"
       }, null, 2));
-      const finish = await fetch(button.dataset.finishUrl, { method: "POST" });
-      if (!finish.ok) throw new Error("cleanup_failed");
-      status.textContent = "Pacote guardado no computador. A cópia temporária do servidor foi eliminada.";
+      status.textContent = "Pacote guardado no computador. Os downloads continuam disponíveis; remova a cópia temporária somente quando não precisar mais deles.";
       button.textContent = "Pacote guardado";
+      document.querySelector("[data-remove-server-copy]")?.removeAttribute("hidden");
     } catch (_) {
       status.textContent = "Não foi possível gravar diretamente na pasta. Use os dois botões de download abaixo.";
+      button.disabled = false;
+    }
+  }));
+
+  document.querySelectorAll("[data-remove-server-copy]").forEach(button => button.addEventListener("click", async () => {
+    const status = document.querySelector("[data-local-save-status]");
+    button.disabled = true;
+    try {
+      const finish = await fetch(button.dataset.finishUrl, { method: "POST" });
+      if (!finish.ok) throw new Error("cleanup_failed");
+      document.querySelectorAll("[data-server-download]").forEach(link => link.remove());
+      document.querySelector("[data-save-local-package]")?.setAttribute("hidden", "");
+      status.textContent = "Cópia temporária removida do servidor. O pacote permanece na pasta local escolhida.";
+      button.remove();
+    } catch (_) {
+      status.textContent = "Não foi possível remover a cópia temporária agora. Os downloads continuam disponíveis.";
       button.disabled = false;
     }
   }));
