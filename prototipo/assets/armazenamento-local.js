@@ -57,6 +57,22 @@
     await writable.close();
   }
 
+  async function readJsonFile(directory, name) {
+    const handle = await directory.getFileHandle(name);
+    return JSON.parse(await (await handle.getFile()).text());
+  }
+
+  async function downloadLocalFile(directory, name) {
+    const handle = await directory.getFileHandle(name);
+    const file = await handle.getFile();
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function safeStem(name) {
     return name.replace(/\.[^.]+$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "material";
@@ -140,6 +156,64 @@
     }
   }
 
+  function historyAction(label, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "class-button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  async function localHistory(askPermission = false) {
+    const body = document.querySelector("[data-local-history]");
+    if (!body) return;
+    const status = document.querySelector("[data-local-history-status]");
+    const root = await writableRoot(askPermission);
+    if (!root) {
+      status.textContent = "Autorize novamente a pasta para carregar os trabalhos guardados neste computador.";
+      return;
+    }
+    const existing = new Set(Array.from(body.querySelectorAll("[data-history-id]"), row => row.dataset.historyId));
+    let found = existing.size;
+    let works;
+    try { works = await root.getDirectoryHandle("trabalhos"); }
+    catch (_) { status.textContent = "A pasta local ainda não contém trabalhos guardados."; return; }
+    for await (const [, year] of works.entries()) {
+      if (year.kind !== "directory") continue;
+      for await (const [, work] of year.entries()) {
+        if (work.kind !== "directory") continue;
+        let record;
+        try { record = await readJsonFile(work, "registro.json"); }
+        catch (_) { continue; }
+        if (!record.trabalhoId || existing.has(record.trabalhoId)) continue;
+        const row = document.createElement("tr");
+        row.dataset.historyId = record.trabalhoId;
+        const extension = (record.arquivoAdaptado || record.arquivoOriginal || "").split(".").pop().toUpperCase();
+        [record.criadoEm || "—", record.arquivoOriginal || "Material", extension || "—", record.status === "guardado_localmente" ? "Guardado localmente" : "Em processamento"]
+          .forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell); });
+        const actions = document.createElement("td");
+        if (record.arquivoAdaptado) {
+          actions.appendChild(historyAction("Baixar adaptado", async () => {
+            try { await downloadLocalFile(await work.getDirectoryHandle("adaptado"), record.arquivoAdaptado); }
+            catch (_) { status.textContent = "O arquivo adaptado não foi encontrado na pasta local."; }
+          }));
+          actions.append(" ");
+          actions.appendChild(historyAction("Baixar relatório", async () => {
+            try { await downloadLocalFile(await work.getDirectoryHandle("relatorios"), "relatorio-classtilpass.json"); }
+            catch (_) { status.textContent = "O relatório não foi encontrado na pasta local."; }
+          }));
+        }
+        row.appendChild(actions);
+        body.appendChild(row);
+        existing.add(record.trabalhoId);
+        found += 1;
+      }
+    }
+    body.querySelector("[data-history-empty]")?.remove();
+    status.textContent = found ? `${found} trabalho(s) encontrado(s) neste computador.` : "Nenhum trabalho foi encontrado na pasta local.";
+  }
+
   document.querySelectorAll("[data-choose-local-root]").forEach(button => button.addEventListener("click", async () => {
     try {
       await chooseRoot();
@@ -147,6 +221,13 @@
     } catch (error) {
       if (error.name !== "AbortError") updateRootStatus(false, "Não foi possível usar a pasta. Os downloads continuam disponíveis.");
     }
+  }));
+
+  document.querySelectorAll("[data-refresh-local-history]").forEach(button => button.addEventListener("click", async () => {
+    button.disabled = true;
+    try { await localHistory(true); }
+    catch (_) { document.querySelector("[data-local-history-status]").textContent = "Não foi possível ler a pasta local."; }
+    finally { button.disabled = false; }
   }));
 
   document.querySelectorAll("[data-local-work-form]").forEach(form => {
@@ -207,7 +288,7 @@
       await writeFile(work, "registro.json", JSON.stringify({
         trabalhoId: button.dataset.workId, criadoEm: button.dataset.createdAt,
         arquivoOriginal: button.dataset.originalName, arquivoAdaptado: button.dataset.adaptedName,
-        status: "guardado_localmente"
+        formato: button.dataset.adaptedName.split(".").pop().toLowerCase(), status: "guardado_localmente"
       }, null, 2));
       status.textContent = "Pacote guardado no computador. Os downloads continuam disponíveis; remova a cópia temporária somente quando não precisar mais deles.";
       button.textContent = "Pacote guardado";
@@ -235,4 +316,5 @@
   }));
 
   refreshRootStatus();
+  localHistory(false).catch(() => {});
 })();

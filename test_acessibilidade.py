@@ -38,6 +38,9 @@ def test_historico_tem_nome_de_tabela_e_cabecalhos_com_escopo():
         tabela = pagina.select_one("table.tp-table")
         assert tabela.select_one("caption.tp-visually-hidden")
         assert len(tabela.select('th[scope="col"]')) == 5
+        assert pagina.select_one('tbody[data-local-history]')
+        assert pagina.select_one('[data-refresh-local-history]')
+        assert pagina.select_one('[data-local-history-status][role="status"][aria-live="polite"]')
     finally:
         temporario.cleanup()
 
@@ -72,6 +75,14 @@ def test_salvar_pacote_nao_remove_downloads_sem_acao_explicita():
     assert "fetch(button.dataset.finishUrl" not in salvamento
     assert "fetch(button.dataset.finishUrl" in remocao
     assert 'querySelectorAll("[data-server-download]")' in remocao
+
+
+def test_historico_le_pasta_local_e_oferece_arquivo_e_relatorio():
+    javascript = (Path(__file__).parent / "prototipo" / "assets" / "armazenamento-local.js").read_text(encoding="utf-8")
+    assert 'root.getDirectoryHandle("trabalhos")' in javascript
+    assert 'readJsonFile(work, "registro.json")' in javascript
+    assert 'historyAction("Baixar adaptado"' in javascript
+    assert 'historyAction("Baixar relatório"' in javascript
 
 
 if __name__ == "__main__":

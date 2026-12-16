@@ -56,6 +56,7 @@ Construir o ClassTilpass: o professor envia um material que já existe (aula, at
 | Materiais grandes na Anthropic | v0.23.4: blocos editáveis são divididos em lotes íntegros, processados em paralelo e reunidos antes da validação local |
 | Priorização de propostas | v0.23.5: lotes de até cinco blocos, Haiku 5.5 para alto volume e no máximo uma adaptação relevante por bloco evitam explosão combinatória entre blocos e regras; materiais pequenos mantêm o Sonnet configurado |
 | Ciclo de vida dos downloads | v0.23.6: guardar o pacote local não apaga o servidor; a remoção é explícita e, depois dela, os links de download desaparecem |
+| Histórico realmente local | v0.23.7: a tela lê `ClassTilpass/trabalhos/ANO/.../registro.json` pelo File System Access API e oferece o adaptado e o relatório da pasta escolhida |
 
 ## Plano de construção
 
